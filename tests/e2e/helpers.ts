@@ -13,12 +13,13 @@ export async function pixelVariance(el: Locator): Promise<number> {
   return sum2 / n - mean * mean
 }
 
-/** Rewrite one record of public/data/manifest.json for this page only. */
-export async function patchManifest(page: Page, id: string, patch: Record<string, unknown>) {
+/** Rewrite (or, with null, remove) one record of public/data/manifest.json for this page only. */
+export async function patchManifest(page: Page, id: string, patch: Record<string, unknown> | null) {
   await page.route('**/data/manifest.json', async (route) => {
     const res = await route.fetch()
     const rows = (await res.json()) as Record<string, unknown>[]
-    await route.fulfill({ response: res, json: rows.map((r) => (r.id === id ? { ...r, ...patch } : r)) })
+    const json = patch === null ? rows.filter((r) => r.id !== id) : rows.map((r) => (r.id === id ? { ...r, ...patch } : r))
+    await route.fulfill({ response: res, json })
   })
 }
 

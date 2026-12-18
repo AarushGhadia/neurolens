@@ -46,6 +46,8 @@ interface Props {
   label: string
   onLocation?: (loc: ViewerLocation) => void
   onState?: (state: ViewerState, error?: string) => void
+  /** Snap the crosshair to voxel centres (off for a viewer that follows another in world mm). */
+  snap?: boolean
   ref?: Ref<ViewerHandle>
 }
 
@@ -54,7 +56,7 @@ interface Props {
  * Changes to `volumes` are reconciled one at a time on a queue, so rapid switching
  * can never leave an older Scan on screen after a newer one was asked for.
  */
-export default function MriViewer({ volumes, view, label, onLocation, onState, ref }: Props) {
+export default function MriViewer({ volumes, view, label, onLocation, onState, snap = true, ref }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const nvRef = useRef<NiiVue | null>(null)
   const loaded = useRef<string[]>([])
@@ -65,6 +67,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, r
   const [attached, setAttached] = useState(false)
   const [state, setState] = useState<ViewerState>('loading')
   const [overlays, setOverlays] = useState(0)
+  const [loadedUrl, setLoadedUrl] = useState('')
 
   const report = (s: ViewerState, err?: string) => { setState(s); cb.current.onState?.(s, err) }
 
@@ -84,7 +87,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, r
       multiplanarType: MULTIPLANAR_TYPE.AUTO,
       primaryDragMode: DRAG_MODE.crosshair,
       secondaryDragMode: DRAG_MODE.pan,
-      isSnapToVoxelCenters: true,
+      isSnapToVoxelCenters: snap,
       volumeOverlayAlphaBlend: OVERLAY_ALPHA_BLEND.UNION,
       volumeOverlayColorBlend: OVERLAY_COLOR_BLEND.OVER,
     })
@@ -134,6 +137,8 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, r
         await nv.loadVolumes(want.map((v, i) => opts(v, i > 0)))
         if (nvRef.current !== nv) return
         loaded.current = want.map((v) => v.url)
+        // A newer Scan was asked for while this one loaded: the queued run will load it; show nothing stale as ready.
+        if (wanted.current[0]?.url !== want[0].url) return
         nv.setCrosshairPos(nv.getCrosshairPos()) // emit the first location
       } else {
         // Same Scan: drop overlays no longer wanted (from the end), add new ones.
@@ -156,6 +161,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, r
         if (v) await nv.setVolume(i, { calMin: v.calMin, calMax: v.calMax, opacity: v.opacity ?? 1 })
       }
       setOverlays(loaded.current.length - 1)
+      setLoadedUrl(loaded.current[0])
       report('ready')
     } catch (err) {
       loaded.current = []
@@ -205,6 +211,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, r
       data-viewer
       data-state={state}
       data-overlays={overlays}
+      data-loaded={loadedUrl}
       data-slice={view}
       tabIndex={0}
       role="group"

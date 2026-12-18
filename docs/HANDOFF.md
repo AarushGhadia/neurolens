@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–8 complete.
+**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–10 complete.
 
 ## Where things stand
 
@@ -12,7 +12,9 @@
   - The pre-registered analysis has run, and `results/` is committed and pushed. CNR goes 12.1, 11.0, 7.0, 4.7, 3.5, 2.8 for 0–9% noise. NRMSE goes 0 to 0.121. Thickness CNR is 5.7, 4.5 and 3.4 for 3, 5 and 9 mm. INU 20% gives CNR 7.0. No deviations.
   - Display copies are in `public/data/` (git-ignored). The Baseline Scan is 4.0 MB, and sizes are in `docs/performance.md`.
 - **Done: Tasks 7–8.** The React app foundation and the shell (icon rail, citation footer, hash routes, lazy page chunks) are built, and the shell's Playwright tests pass.
-- **Next:** Task 9 (Explore Brain viewer), then Tasks 10–12.
+- **Done: Tasks 9–10.** Explore Brain (three-plane viewer, tissue overlays, geometry check) and Quality Lab (Noise Ladder, linked comparison pair, metrics, charts) are built. Both pass their e2e tests and the design gate.
+- **Next:** Task 11 (Findings), then 12 (About & Methods), then Phase C (Tasks 13–16).
+- **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
 - **App commands:**
   - `npm run build` builds into `dist/`. It copies `public/data`, so run `scripts/export_web.py` first.
   - `npx vitest run` runs the unit tests.
