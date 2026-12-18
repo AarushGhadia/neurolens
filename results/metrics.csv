@@ -1,0 +1,11 @@
+asset_id,comparison_type,modality,thickness_mm,noise_pct,inu_pct,n_gm_voxels,n_wm_voxels,n_mask_voxels,cnr,nrmse,analysis_status
+t1_s01_n00_i00,self,T1,1,0,0,580517,495833,1955621,12.106669,0.0,ok
+t1_s01_n01_i00,noise,T1,1,1,0,580517,495833,1955621,10.95902,0.013529,ok
+t1_s01_n03_i00,noise,T1,1,3,0,580517,495833,1955621,7.000406,0.04057,ok
+t1_s01_n05_i00,noise,T1,1,5,0,580517,495833,1955621,4.731553,0.067597,ok
+t1_s01_n07_i00,noise,T1,1,7,0,580517,495833,1955621,3.513085,0.09451,ok
+t1_s01_n09_i00,noise,T1,1,9,0,580517,495833,1955621,2.778728,0.121406,ok
+t1_s03_n00_i00,thickness,T1,3,0,0,139799,139312,,5.728102,,not_applicable_thickness
+t1_s05_n00_i00,thickness,T1,5,0,0,63346,73536,,4.476256,,not_applicable_thickness
+t1_s09_n00_i00,thickness,T1,9,0,0,20533,31798,,3.422392,,not_applicable_thickness
+t1_s01_n00_i20,inu,T1,1,0,20,580517,495833,1955621,6.966658,0.049834,ok
