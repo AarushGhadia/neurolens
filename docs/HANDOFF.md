@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–10 complete.
+**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–11 complete.
 
 ## Where things stand
 
@@ -13,7 +13,8 @@
   - Display copies are in `public/data/` (git-ignored). The Baseline Scan is 4.0 MB, and sizes are in `docs/performance.md`.
 - **Done: Tasks 7–8.** The React app foundation and the shell (icon rail, citation footer, hash routes, lazy page chunks) are built, and the shell's Playwright tests pass.
 - **Done: Tasks 9–10.** Explore Brain (three-plane viewer, tissue overlays, geometry check) and Quality Lab (Noise Ladder, linked comparison pair, metrics, charts) are built. Both pass their e2e tests and the design gate.
-- **Next:** Task 11 (Findings), then 12 (About & Methods), then Phase C (Tasks 13–16).
+- **Done: Task 11.** Findings is built, every number on it comes from `results/metrics.json`, and H1–H3 are judged in code (`src/lib/findings.ts`).
+- **Next:** Task 12 (About & Methods), then Phase C (Tasks 13–16).
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
 - **App commands:**
   - `npm run build` builds into `dist/`. It copies `public/data`, so run `scripts/export_web.py` first.
