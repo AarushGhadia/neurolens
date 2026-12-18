@@ -103,6 +103,7 @@ def export(assets: list[Asset], processed_dir: Path, out_dir: Path, *, max_bytes
             "url": name, "bytes": size,
             "shape": [int(v) for v in _world_order(img, img.shape[:3])],
             "spacingMm": [round(float(v), 4) for v in _world_order(img, img.header.get_zooms()[:3])],
+            "affine": [[round(float(v), 4) + 0.0 for v in row] for row in img.affine],
             "calMin": None if cal[0] is None else round(cal[0], 4),
             "calMax": None if cal[1] is None else round(cal[1], 4),
         })

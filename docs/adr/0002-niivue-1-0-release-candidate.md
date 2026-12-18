@@ -9,3 +9,12 @@ As of December 2026, NiiVue is midway through a rewrite. 0.69 is the npm `latest
 ## Considered Options
 
 - **0.69 stable:** frozen and older. Its documentation has been replaced by the 1.0 docs, its `cleanup()` is incomplete, and it has no maintained React wrapper. This is the fallback if the pinned release candidate breaks a required feature.
+
+## Addendum (2026-12-18, during Task 9)
+
+We use NiiVue directly, through `@niivue/niivue/webgl2` and a small React wrapper (`src/components/MriViewer.tsx`), and not through `@niivue/nvreact`. The reason is that nvreact's `NvViewer` doesn't expose its NiiVue instance, and the app needs that instance for three things:
+- keyboard and slider slice stepping (`moveCrosshairInVox`, `setCrosshairPos`)
+- reading the crosshair position
+- linking the two Quality Lab viewers (`broadcastTo`)
+
+The WebGL2-only entry also skips the WebGPU code. NiiVue itself stays pinned exactly at `1.0.0-rc.304`.

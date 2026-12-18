@@ -29,7 +29,7 @@
 - **Authorship:** Claude writes everything. The disclosure line is fixed: "Built with Claude (an AI coding assistant). Aarush chose the topic, directed the project, and studied the methods and results." Never write "I built" for Aarush.
 - **BrainWeb permission:** hosting allowed with citation (`DATA_TERMS.md`, ADR-0004). Image data is never committed to this repo.
 - **Vocabulary:** `GLOSSARY.md`. Analysis rules: `docs/preregistration.md` R1–R7. Change them only through its "Deviations" section after the first real run.
-- **Viewer:** NiiVue 1.0 release candidate pinned exactly, plus `@niivue/nvreact` (ADR-0002).
+- **Viewer:** NiiVue `1.0.0-rc.304` pinned exactly, used directly via `@niivue/niivue/webgl2` in `src/components/MriViewer.tsx`. There is no nvreact (ADR-0002 addendum).
 - **Design:** design-taste-frontend `data-terminal` app style, seed 857766266 (`.taste-skill/direction.json`). Figures are set in IBM Plex Mono. The signature element is the Noise Ladder. There's no Plotly; charts use the skill's `charts.js`.
 - **Deploy:** a static copy into the `../AarushGhadia.com` repo under `app/public/neurolens/`, with a `research.ts` entry.
 

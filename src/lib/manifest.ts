@@ -16,6 +16,8 @@ export interface WebAsset {
   bytes: number
   shape: [number, number, number]
   spacingMm: [number, number, number]
+  /** The 4×4 voxel-to-world matrix of the stored array (array axis order, not world order). */
+  affine?: number[][]
   calMin: number | null
   calMax: number | null
 }

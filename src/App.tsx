@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Shell } from './components/Shell'
 import { useRoute, type Route } from './lib/router'
 import './styles/shell.css'
+import './styles/explore.css'
 
 // Each page is its own chunk, so Findings and About never download the viewer (NiiVue).
 const PAGES: Record<Route, ReturnType<typeof lazy>> = {

@@ -1,10 +1,172 @@
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import type { Axis, SliceView, ViewerHandle, ViewerLocation, ViewerState, ViewVolume } from '../components/MriViewer'
+import { ScanMetadata } from '../components/ScanMetadata'
 import { PageHeader } from '../components/Shell'
+import { TissueControls, TISSUES, type Tissue, type TissueSettings } from '../components/TissueControls'
+import { NoWebGL, ViewerOverlay } from '../components/ViewerState'
+import { fmtNum } from '../lib/format'
+import { gridMismatch, worldExtent } from '../lib/geometry'
+import { BASELINE_ID, dataUrl, loadWebManifest, type WebAsset } from '../lib/manifest'
+import { hasWebGL2 } from '../lib/webgl'
+import { usePhone } from '../lib/usePhone'
+
+const MriViewer = lazy(() => import('../components/MriViewer'))
+
+const AXES: { axis: Axis; plane: string; letter: 'x' | 'y' | 'z' }[] = [
+  { axis: 2, plane: 'Axial', letter: 'z' },
+  { axis: 1, plane: 'Coronal', letter: 'y' },
+  { axis: 0, plane: 'Sagittal', letter: 'x' },
+]
 
 export default function ExplorePage() {
+  const phone = usePhone()
+  const [assets, setAssets] = useState<WebAsset[] | null>(null)
+  const [manifestError, setManifestError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
+  const [view, setView] = useState<SliceView>(phone ? 'axial' : 'multiplanar')
+  const [loc, setLoc] = useState<ViewerLocation | null>(null)
+  const [vstate, setVstate] = useState<{ s: ViewerState; err?: string }>({ s: 'loading' })
+  const [tissue, setTissue] = useState<TissueSettings>({ gm: false, wm: false, csf: false, opacity: 0.45 })
+  const [brightness, setBrightness] = useState(0)
+  const [contrast, setContrast] = useState(100)
+  const viewer = useRef<ViewerHandle>(null)
+  const webgl = useMemo(hasWebGL2, [])
+
+  useEffect(() => { if (phone && view === 'multiplanar') setView('axial') }, [phone, view])
+
+  useEffect(() => {
+    setManifestError(null)
+    loadWebManifest().then(setAssets, (e: Error) => setManifestError(e.message))
+  }, [attempt])
+
+  const base = assets?.find((a) => a.id === BASELINE_ID)
+  const maps = Object.fromEntries(TISSUES.map((t) => [t.key, assets?.find((a) => a.id === `tissue_${t.key}`)])) as Record<Tissue, WebAsset | undefined>
+  const problems: Partial<Record<Tissue, string>> = {}
+  for (const t of TISSUES) {
+    const m = maps[t.key]
+    if (base) problems[t.key] = !m ? 'map missing from this build' : gridMismatch(base, m) ?? undefined
+  }
+
+  // Window from brightness (shift) and contrast (narrowing), around the shared default window.
+  const c0 = base ? ((base.calMin ?? 0) + (base.calMax ?? 1)) / 2 : 0
+  const w0 = base ? (base.calMax ?? 1) - (base.calMin ?? 0) : 1
+  const width = (w0 * 100) / contrast
+  const centre = c0 - (brightness / 100) * (w0 / 2)
+  const calMin = centre - width / 2
+  const calMax = centre + width / 2
+
+  const volumes: ViewVolume[] = useMemo(() => {
+    if (!base) return []
+    const list: ViewVolume[] = [{ url: dataUrl(base), name: base.id, calMin, calMax }]
+    for (const t of TISSUES) {
+      const m = maps[t.key]
+      if (tissue[t.key] && m && !problems[t.key])
+        list.push({ url: dataUrl(m), name: m.id, colormap: `nl_${t.key}`, calMin: 0.05, calMax: 1, opacity: tissue.opacity })
+    }
+    return list
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [base?.url, calMin, calMax, tissue, JSON.stringify(problems)])
+
+  const drawn = volumes.length - 1
+  const extent = base?.affine ? worldExtent(base) : null
+  const reset = () => { setBrightness(0); setContrast(100) }
+
   return (
     <>
-      <PageHeader title="Explore Brain" />
-      <p className="finding" data-slot="finding" />
+      <PageHeader
+        title="Explore Brain"
+        status="Simulated normal-brain MRI · BrainWeb Standard Model · T1-weighted, 1 mm slices, no noise"
+        actions={<button type="button" className="btn" onClick={reset}>Reset view</button>}
+      />
+      {manifestError ? (
+        <div className="inline-panel" role="alert">
+          <p>The list of Scans could not load ({manifestError}).</p>
+          <button type="button" className="btn" onClick={() => setAttempt((n) => n + 1)}>Retry</button>
+        </div>
+      ) : (
+        <div className="explore">
+          <section className="viewer-panel" aria-label="Slice viewer">
+            <div className="viewer-bar">
+              <div className="plane-tabs" role="radiogroup" aria-label="Plane">
+                {(phone ? [] : [['multiplanar', 'All three']] as [SliceView, string][]).concat(
+                  [['axial', 'Axial'], ['coronal', 'Coronal'], ['sagittal', 'Sagittal']] as [SliceView, string][],
+                ).map(([v, name]) => (
+                  <label key={v} className="tab">
+                    <input type="radio" name="plane" value={v} checked={view === v} onChange={() => setView(v)} />
+                    <span>{name}</span>
+                  </label>
+                ))}
+              </div>
+              <p className="readout" aria-live="polite">
+                {AXES.slice().reverse().map(({ axis, letter }) => (
+                  <span key={letter}>{letter} <b className="fig" data-coord={letter}>{fmtNum(loc?.mm[axis])}</b></span>
+                ))}
+                <span>mm</span>
+                <span>intensity <b className="fig">{fmtNum(loc?.value, 0)}</b></span>
+              </p>
+            </div>
+            <div className="viewer-stage" data-view={view}>
+              {!webgl ? <NoWebGL /> : base && (
+                <Suspense fallback={<div className="viewer-overlay" role="status">Loading the viewer…</div>}>
+                  <MriViewer
+                    key={attempt}
+                    ref={viewer}
+                    volumes={volumes}
+                    view={view}
+                    label="Baseline Scan: T1-weighted, 1 mm, no noise"
+                    onLocation={setLoc}
+                    onState={(s, err) => setVstate({ s, err })}
+                  />
+                  <ViewerOverlay state={vstate.s} error={vstate.err} onRetry={() => { setVstate({ s: 'loading' }); setAttempt((n) => n + 1) }} />
+                </Suspense>
+              )}
+            </div>
+            <div className="viewer-foot">
+              {drawn > 0 && (
+                <ul className="legend" data-legend aria-label="Overlay legend">
+                  {TISSUES.filter((t) => volumes.some((v) => v.name === `tissue_${t.key}`)).map((t) => (
+                    <li key={t.key}><span className={`swatch swatch-${t.key}`} aria-hidden="true" />{t.name}</li>
+                  ))}
+                </ul>
+              )}
+              {extent && webgl && (
+                <div className="slice-sliders">
+                  {AXES.map(({ axis, plane, letter }) => (
+                    <label key={letter} className="range">
+                      <span>{plane}</span>
+                      <input type="range" aria-label={`${plane} slice (${letter}, mm)`} min={extent[axis][0]} max={extent[axis][1]} step={1}
+                        value={loc ? loc.mm[axis] : (extent[axis][0] + extent[axis][1]) / 2}
+                        disabled={vstate.s !== 'ready'}
+                        onChange={(e) => viewer.current?.setMm(axis, Number(e.target.value))} />
+                      <output className="fig">{fmtNum(loc?.mm[axis])}</output>
+                    </label>
+                  ))}
+                </div>
+              )}
+              <p className="hint">Click to place the crosshair. Scroll or use the arrow keys to move through slices; right-drag to pan.</p>
+            </div>
+            {base && <ScanMetadata asset={base} />}
+          </section>
+
+          <aside className="controls">
+            <section className="panel" aria-labelledby="display-title">
+              <h2 className="panel-title" id="display-title">Display</h2>
+              <label className="range">
+                <span>Brightness</span>
+                <input type="range" min={-100} max={100} step={1} value={brightness} aria-label="Brightness" onChange={(e) => setBrightness(Number(e.target.value))} />
+                <output className="fig">{brightness > 0 ? '+' : ''}{fmtNum(brightness, 0)}</output>
+              </label>
+              <label className="range">
+                <span>Contrast</span>
+                <input type="range" min={25} max={400} step={1} value={contrast} aria-label="Contrast" onChange={(e) => setContrast(Number(e.target.value))} />
+                <output className="fig">{contrast}%</output>
+              </label>
+              <p className="panel-note">Display window <span className="fig" data-testid="window">{fmtNum(calMin, 0)} – {fmtNum(calMax, 0)}</span>. Changing it never changes the data or the measurements.</p>
+            </section>
+            <TissueControls value={tissue} onChange={setTissue} problems={problems} drawn={drawn} />
+          </aside>
+        </div>
+      )}
     </>
   )
 }

@@ -1,6 +1,6 @@
 # NiiVue 1.0 and nvreact: the API we rely on
 
-Pinned versions: `@niivue/niivue@1.0.0-rc.304` and `@niivue/nvreact@1.0.0-rc.305`. nvreact's peer dependency requires that exact niivue release candidate. Source: https://niivue.com/docs/. Check there before using anything not listed here.
+Pinned: `@niivue/niivue@1.0.0-rc.304`, imported from `@niivue/niivue/webgl2`. nvreact was dropped in Task 9 (see the ADR-0002 addendum); its notes below are reference only.
 
 ## Components and hooks
 
@@ -24,3 +24,11 @@ Pinned versions: `@niivue/niivue@1.0.0-rc.304` and `@niivue/nvreact@1.0.0-rc.305
 - Custom colormaps: `nv.addColormap(name, { R, G, B, A?, I?, labels? })`.
 - On an overlay, `calMin` acts as the threshold: values below it are transparent.
 - NiiVue 1.0 **cannot read MINC**, so we serve NIfTI.
+
+## Learned while building (Task 9)
+
+- A custom overlay colormap needs a **transparent first stop**, or the whole volume box is tinted. Values below `calMin` map to index 0. We use `{R:[r,r,r], G:[g,g,g], B:[b,b,b], A:[0,255,255], I:[0,1,255]}`.
+- `isColormapAlphaKept: true` with an alpha ramp also tints the air, so don't use it for tissue maps.
+- `isSnapToVoxelCenters: true` keeps crosshair mm on whole numbers for the 1 mm grid, so `moveCrosshairInVox(0,0,1)` moves z by exactly +1.0.
+- Headless Chromium needs `--use-angle=swiftshader --enable-unsafe-swiftshader` for WebGL2 (see `playwright.config.ts`).
+- The `@niivue/niivue/webgl2` chunk is about 580 KB gzip. Task 17 should check what can be trimmed.

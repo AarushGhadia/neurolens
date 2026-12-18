@@ -54,6 +54,7 @@ def test_affine_preserved(processed, tmp_path):
     recs = export(_assets(processed), processed, tmp_path / "web")
     r = next(r for r in recs if r["id"] == "t1_s03_n00_i00")
     assert np.allclose(nib.load(str(tmp_path / "web" / r["url"])).affine, AFF_ZYX3)
+    assert r["affine"] == AFF_ZYX3.tolist()  # recorded for the app's FR-204 geometry check
 
 
 def test_shape_and_spacing_in_world_xyz_order(processed, tmp_path):
