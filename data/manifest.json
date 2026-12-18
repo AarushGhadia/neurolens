@@ -16,9 +16,21 @@
     "raw_filename": "t1_s01_n00_i00.mnc.gz",
     "sha256": "6145511b4caabb656a67ce018bc5ae039da89ec43dbb02cfcd33f5ff6802bbd9",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -38,9 +50,21 @@
     "raw_filename": "t1_s01_n01_i00.mnc.gz",
     "sha256": "278037db059f3b8e03149cd322318464c476b18298c69206ca4ee7f3a42cb3c1",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -60,9 +84,21 @@
     "raw_filename": "t1_s01_n03_i00.mnc.gz",
     "sha256": "4b4da73ab99f163f39810bc60681609cbd6fcdf50116f53ea7e250f30350d4fb",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -82,9 +118,21 @@
     "raw_filename": "t1_s01_n05_i00.mnc.gz",
     "sha256": "92eac46a8a28073eccc3893191dffaf5bf2f997eeecdf67c3ef3d1a949368c2d",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -104,9 +152,21 @@
     "raw_filename": "t1_s01_n07_i00.mnc.gz",
     "sha256": "09f376e7bc1a83e48c20d1102de577f04e1d9b35ad23fbfabe48561e1de43758",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -126,9 +186,21 @@
     "raw_filename": "t1_s01_n09_i00.mnc.gz",
     "sha256": "53f4416060ed2c35d1076c6d0fa1839efa2867644dfda50fb21bc080c727f0c5",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -148,9 +220,21 @@
     "raw_filename": "t1_s03_n00_i00.mnc.gz",
     "sha256": "e3089d68c1d91bc68450491a23794f049b9a33a63a6030138fbabb0c869d77ca",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      60,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      3.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -170,9 +254,21 @@
     "raw_filename": "t1_s05_n00_i00.mnc.gz",
     "sha256": "3a38215882084c1087ee3de7d4ece43ed5ff3a62cc46b49518a0788f87d19b07",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      36,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      5.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -192,9 +288,21 @@
     "raw_filename": "t1_s09_n00_i00.mnc.gz",
     "sha256": "0133c5eb770351104c0c560a1cc9e4d8381641798409fd6a6c77109956d9568c",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      20,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      9.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -214,9 +322,21 @@
     "raw_filename": "t1_s01_n00_i20.mnc.gz",
     "sha256": "70f3e8bc8681d7c7dc19a38c199998826f9be4f868aaa25583b28a214f8411f8",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -236,9 +356,21 @@
     "raw_filename": "t2_s01_n00_i00.mnc.gz",
     "sha256": "43a845121fcc0ca82c09f5f52b061818dd22c0c5a45f7bb16678dfbdd067e75a",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -258,9 +390,21 @@
     "raw_filename": "pd_s01_n00_i00.mnc.gz",
     "sha256": "e9a00185bff62fc2c1fd3ef24365bc58c0ebde07e0b498a7961cefce4e00c182",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -280,9 +424,21 @@
     "raw_filename": "tissue_discrete.mnc.gz",
     "sha256": "85563b6eb252413c21211d37207e9d4eaadaa9e5e4f7955f62041640025e1d5a",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -302,9 +458,21 @@
     "raw_filename": "tissue_gm.mnc.gz",
     "sha256": "f5b63bcb300cd1b2872e9e039a7c514720d92e2dd0404287157ebc9f14f7eb43",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -324,9 +492,21 @@
     "raw_filename": "tissue_wm.mnc.gz",
     "sha256": "c4cb871436d35972b7dd0554e9d3a80d5f4fc085d799568ef27e728fa579c2b0",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -346,9 +526,21 @@
     "raw_filename": "tissue_csf.mnc.gz",
     "sha256": "55759ff60848586fb1c421c7ff7452735af41eb9a3c02a1e0473a69162b1aba0",
     "minc_version": "MINC1",
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -361,16 +553,28 @@
     "inu_pct": null,
     "tissue": "gm",
     "download_alias": "phantom_3.0mm_normal.tar",
-    "archive_member": null,
+    "archive_member": "phantom_3.0mm_normal_gry.mnc.gz",
     "priority": "P0",
     "output_filename": "tissue_gm_s03.nii.gz",
     "retrieved_on": "2026-12-18",
     "raw_filename": "phantom_3.0mm_normal.tar",
     "sha256": "614081d9bf49e31527cad630fcceaf14f6e6d8d4c77913c7fc602af205eaf655",
     "minc_version": null,
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      60,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      3.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -383,16 +587,28 @@
     "inu_pct": null,
     "tissue": "wm",
     "download_alias": "phantom_3.0mm_normal.tar",
-    "archive_member": null,
+    "archive_member": "phantom_3.0mm_normal_wht.mnc.gz",
     "priority": "P0",
     "output_filename": "tissue_wm_s03.nii.gz",
     "retrieved_on": "2026-12-18",
     "raw_filename": "phantom_3.0mm_normal.tar",
     "sha256": "614081d9bf49e31527cad630fcceaf14f6e6d8d4c77913c7fc602af205eaf655",
     "minc_version": null,
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      60,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      3.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -405,16 +621,28 @@
     "inu_pct": null,
     "tissue": "gm",
     "download_alias": "phantom_5.0mm_normal.tar",
-    "archive_member": null,
+    "archive_member": "phantom_5.0mm_normal_gry.mnc.gz",
     "priority": "P1",
     "output_filename": "tissue_gm_s05.nii.gz",
     "retrieved_on": "2026-12-18",
     "raw_filename": "phantom_5.0mm_normal.tar",
     "sha256": "22039ebb0aa54b32819a93d18828250d146d3115e56012f0984cd9af6fcadac5",
     "minc_version": null,
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      36,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      5.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -427,16 +655,28 @@
     "inu_pct": null,
     "tissue": "wm",
     "download_alias": "phantom_5.0mm_normal.tar",
-    "archive_member": null,
+    "archive_member": "phantom_5.0mm_normal_wht.mnc.gz",
     "priority": "P1",
     "output_filename": "tissue_wm_s05.nii.gz",
     "retrieved_on": "2026-12-18",
     "raw_filename": "phantom_5.0mm_normal.tar",
     "sha256": "22039ebb0aa54b32819a93d18828250d146d3115e56012f0984cd9af6fcadac5",
     "minc_version": null,
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      36,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      5.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -449,16 +689,28 @@
     "inu_pct": null,
     "tissue": "gm",
     "download_alias": "phantom_9.0mm_normal.tar",
-    "archive_member": null,
+    "archive_member": "phantom_9.0mm_normal_gry.mnc.gz",
     "priority": "P1",
     "output_filename": "tissue_gm_s09.nii.gz",
     "retrieved_on": "2026-12-18",
     "raw_filename": "phantom_9.0mm_normal.tar",
     "sha256": "740408884682b04ffe6b8719c20283700ed2fcb69002d69e92894d5bf56698a8",
     "minc_version": null,
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      20,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      9.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
@@ -471,16 +723,28 @@
     "inu_pct": null,
     "tissue": "wm",
     "download_alias": "phantom_9.0mm_normal.tar",
-    "archive_member": null,
+    "archive_member": "phantom_9.0mm_normal_wht.mnc.gz",
     "priority": "P1",
     "output_filename": "tissue_wm_s09.nii.gz",
     "retrieved_on": "2026-12-18",
     "raw_filename": "phantom_9.0mm_normal.tar",
     "sha256": "740408884682b04ffe6b8719c20283700ed2fcb69002d69e92894d5bf56698a8",
     "minc_version": null,
-    "shape": null,
-    "voxel_spacing_mm": null,
-    "start_mm": null,
+    "shape": [
+      20,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      9.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
     "public_redistribution_status": "permitted_with_citation"
   },
   {
