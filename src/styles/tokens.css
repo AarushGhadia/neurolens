@@ -1,0 +1,59 @@
+/* NeuroLens tokens: the "data-terminal" app style (.taste-skill/direction.json, seed 857766266).
+   Imported after app.css so these values win. */
+@font-face { font-family: "Public Sans"; font-weight: 400; font-display: swap; src: url("/fonts/public-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 500; font-display: swap; src: url("/fonts/public-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 600; font-display: swap; src: url("/fonts/public-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Public Sans"; font-weight: 700; font-display: swap; src: url("/fonts/public-sans-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 400; font-display: swap; src: url("/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+
+:root, :root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #171719;
+  --surface: #131217;
+  --raised: #212023;
+  --active: #212023;
+  --border: #222224;
+  --rule: #1b1a1f;
+  --control: #3a3a3e;
+  --text: #ffffff;
+  --muted: #8a8c92;
+  --faint: #8a8c92;
+  --accent: #4a8ad6;
+  --primary: #ffffff;
+  --primary-ink: #131217;
+  --positive: #44a282; --negative: #e5566f; --warning: #d9a441;
+  --pill-positive-bg: #1b2828; --pill-positive-ink: #5fc39c;
+  --pill-negative-bg: #2c1a20; --pill-negative-ink: #e5566f;
+  --pill-warning-bg: #2a2416; --pill-warning-ink: #d9a441;
+  --pill-neutral-bg: #212023; --pill-neutral-ink: #bdbdc0;
+
+  /* charts: one series that matters (white), the rest muted; the accent marks a selection */
+  --chart-1: #f2f2f3; --chart-2: #e5566f; --chart-3: #4a8ad6; --chart-muted: #4a4a50;
+  --chart-mark: #ffffff; --chart-span: 0.12; --chart-track: #212023;
+  --grid: #222224; --axis-ink: #8a8c92; --ink: #ffffff;
+
+  /* tissue overlays: GM orange, WM blue, CSF teal. WM blue is deliberately not the accent. */
+  --tissue-gm: #f0883e;
+  --tissue-wm: #8db4ff;
+  --tissue-csf: #39c5bb;
+
+  --font: "Public Sans", Inter, system-ui, sans-serif;
+  --font-figures: "IBM Plex Mono", ui-monospace, monospace;
+  --fs-title: 26px; --fs-section: 20px; --fs-kpi: 20px; --fs-body: 13px; --fs-small: 12px;
+
+  --sidebar-width: 50px;
+  --pad: 32px;
+  --gap: 24px;
+  --card-pad: 20px;
+  --radius-card: 6px;
+  --radius-control: 999px;
+  --control-height: 34px;
+  --row-height: 42px;
+  --shadow-float: 0 12px 28px rgba(0, 0, 0, .2);
+}
+
+html, body { background: var(--ground); color: var(--text); }
+body { margin: 0; font: 400 var(--fs-body)/1.5 var(--font); -webkit-font-smoothing: antialiased; }
+/* Every figure is set in IBM Plex Mono: digits that stack (the style's identity). */
+.fig, td.num, th.num { font-family: var(--font-figures); font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
