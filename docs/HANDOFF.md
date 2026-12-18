@@ -1,20 +1,19 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, after Task 5 code.
+**Read this first in any new session.** Last updated: 2026-12-18, Phase A complete.
 
 ## Where things stand
 
 - **Goal:** NeuroLens is live at `aarushghadia.com/neurolens/` before the UNC PRIMES **priority deadline, 2026-12-31 11:59 PM ET**, with the full SRS scope (P0+P1+P2).
 - **Plan:** `docs/superpowers/plans/2026-12-18-neurolens.md` has 19 tasks on a dated schedule. It is being executed natively (superpowers:executing-plans) on branch **`build/neurolens-v1`**, which is pushed to `AarushGhadia/neurolens`.
-- **Ledger** (git-ignored, the source of truth for task status): `.superpowers/sdd/2026-12-18-neurolens/progress.md`. Tasks with a `Task N: complete` line are done. Don't redo them; trust `git log` too.
-- **Progress:**
-  - Done: Task 1 (manifest), Task 4 (metrics).
-  - Code done and tested on synthetic data:
-    - Task 2 (download). The real run is blocked: waiting for the user's OK.
-    - Task 3 (convert/validate). Step 4 needs the real data.
-    - Task 5 (analysis runner). Steps 6–7, the real run and committing the results, need the data.
-  - Next after the data: Task 6 (web export), then Phase B (the app).
-- **Python:** `.venv` (Python 3.13). Run tests with `.venv/bin/pytest`; 43 pass at last count.
+- **Ledger** (git-ignored, the source of truth for task status, including every ruling): `.superpowers/sdd/2026-12-18-neurolens/progress.md`. Tasks with a `Task N: complete` line are done. Don't redo them; trust `git log` too.
+- **Done: Phase A, Tasks 1–6.**
+  - 19 BrainWeb files downloaded (all MINC1) and 22 Assets converted and validated.
+  - The pre-registered analysis has run, and `results/` is committed and pushed. CNR goes 12.1, 11.0, 7.0, 4.7, 3.5, 2.8 for 0–9% noise. NRMSE goes 0 to 0.121. Thickness CNR is 5.7, 4.5 and 3.4 for 3, 5 and 9 mm. INU 20% gives CNR 7.0. No deviations.
+  - Display copies are in `public/data/` (git-ignored). The Baseline Scan is 4.0 MB, and sizes are in `docs/performance.md`.
+- **Next:** Task 7 (app foundation), then the rest of Phase B.
+- **Rebuilding the data on a fresh machine:** create the venv with `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt`. Then run `scripts/download_brainweb.py` (contacts McGill: ask first), `scripts/convert_minc.py`, `scripts/validate_data.py`, `scripts/analyze_quality.py` and `scripts/export_web.py`.
+- **Python:** `.venv` (Python 3.13). Run tests with `.venv/bin/pytest`; 51 pass.
 
 ## Decisions already made (don't relitigate)
 
@@ -27,7 +26,7 @@
 
 ## Ask the user before
 
-1. The first BrainWeb download run (Task 2 Step 6) and the P2 subject downloads (Task 15).
+1. The P2 subject downloads (Task 15). The P0+P1 download is done, approved 2026-12-18.
 2. The AAL3 atlas download (Task 16).
 3. Any push to the website repo `AarushGhadia/aarushghadia.com` (Task 18).
 4. Merging `build/neurolens-v1` into `main`.
