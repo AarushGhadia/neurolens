@@ -66,6 +66,15 @@ These are predictions to test, and they may be wrong. Results that go against th
 
 - Comparing the Baseline Scan with itself must give RMSE = NRMSE = 0 within numeric tolerance (1e-9). If it doesn't, the analysis stops.
 
+### R7: Region atlas alignment gate (P2, FR-207)
+
+- The candidate atlas is AAL3 at 1 mm (GPL; Tzourio-Mazoyer 2002, Rolls 2015, Rolls 2020). It is drawn on the same individual (Colin27) as the Standard Model.
+- **Gate 1 (geometry):** the atlas grid and affine must match the Standard Model's 1 mm grid exactly (181×217×181, start −90, −126, −72). No resampling is done to make them match.
+- **Gate 2 (overlap):** at least **85%** of the voxels in AAL3's cortical regions must fall inside Standard Model GM or WM (Discrete Tissue Map labels 2 or 3).
+- **Gate 3 (visual):** three saved orthogonal-slice overlays show no visible offset.
+- If any gate fails, the atlas is not shipped. The result is reported as "attempted, alignment insufficient", with the measured overlap.
+- If it passes, regions are labeled "approximate region (AAL3 atlas)" and shown on the Standard Model only.
+
 ## Limitations (fixed in advance)
 
 - One simulated normal brain is not a population. The noise levels are repeated conditions of the same model, not independent subjects.

@@ -1,5 +1,5 @@
 ---
-status: accepted
+status: superseded by ADR-0004
 ---
 
 # Local-first data loading; hosted scans only with BrainWeb permission
@@ -12,6 +12,6 @@ BrainWeb publishes no license or redistribution terms. It asks only for citation
 
 ## Consequences
 
-- The viewer's default state is "no data loaded". Every page must be useful, or at least explanatory, before a file is chosen.
+- The viewer's default state is the **Demo Phantom** (see GLOSSARY.md). It is generated in the browser and labeled on every pane as not BrainWeb data. Visitors without BrainWeb files can therefore still use Explore Brain and the Quality Lab. Findings show only metrics computed from real BrainWeb Scans.
 - The manifest describes what *can* be loaded, not what *is* loaded. The UI checks which manifest entries the user has actually supplied.
 - Whether derived figures and screenshots can be published on the site or in the write-up is part of the same permission request. Until that is answered, treat them like the scans.

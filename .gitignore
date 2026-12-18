@@ -1,5 +1,5 @@
-# BrainWeb data: redistribution permission unverified (see docs/adr/0001).
-# Never commit original or converted scans or tissue maps.
+# BrainWeb data is hosted on the website (permitted with citation, docs/adr/0004)
+# but never committed here: scripts/ rebuild it from BrainWeb downloads.
 data/raw/
 data/processed/
 public/data/

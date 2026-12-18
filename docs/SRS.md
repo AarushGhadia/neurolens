@@ -116,7 +116,7 @@ BrainWeb supplies simulated MR intensities from anatomical models. The standard 
 8. Confirm that NiBabel reads the files and record their actual dimensions, voxel spacing and hash.
 9. Record source URLs, retrieval date, simulator settings and applicable terms in the dataset manifest.
 
-The download pages are public, with information requests for downloaders. No explicit minimum age was found on the pages reviewed. Neither permission for public redistribution nor the end-to-end download process has been verified. Before hosting any original scans or derived image assets publicly, check applicable terms and obtain clarification from the resource owner if needed. Do not treat the absence of a stated restriction as a redistribution license.
+The download pages are public, with information requests for downloaders. No explicit minimum age was found on the pages reviewed. Redistribution permission was obtained on 2026-12-18. The only obligation is to cite the references listed on the BrainWeb main page (see Data access and permission below).
 
 ### Scan inventory
 
@@ -151,6 +151,10 @@ INU = intensity non-uniformity. For the standard BrainWeb scans, available thick
 | tissue_gm_s05, tissue_wm_s05 | 5 mm fuzzy maps | Native-grid CNR for the 5 mm Scan (P1) |
 | tissue_gm_s09, tissue_wm_s09 | 9 mm fuzzy maps | Native-grid CNR for the 9 mm Scan (P1) |
 
+### Additional Anatomical Models (P2, Explore Brain only)
+
+Four of BrainWeb's 20 normal anatomical models (subjects 04, 05, 06, 18): each one's single T1-weighted Scan, discrete Tissue Map and CSF/GM/WM fuzzy maps (0.5 mm label grid; the T1 is on its own 1 mm 181×256×256 grid). They use their own 0–11 label scheme (no glial matter; vessels, dura and bone marrow are separate labels), and the legend follows each model's scheme. They are never used in the Quality Lab or Findings. When one is selected, the UI states that experiments use the Standard Model only. Cite Aubert-Broche et al., IEEE TMI 25(11):1410–6, 2006.
+
 The standard discrete model uses label 0 for background, 1 for CSF, 2 for gray matter and 3 for white matter. Other values represent other tissues. Never show every nonzero voxel as brain tissue. Tissue labels do not identify the hippocampus, individual ventricles or other anatomical regions.
 
 ### Dataset manifest requirements
@@ -173,22 +177,15 @@ Store one record per asset in `data/manifest.json`.
   "shape": null,
   "voxel_spacing_mm": null,
   "output_filename": "t1_s01_n00_i00.nii.gz",
-  "public_redistribution_status": "unverified"
+  "public_redistribution_status": "permitted_with_citation"
 }
 ```
 
 Populate null fields from actual downloaded files. Do not invent metadata, checksums or measurement results. For tissue assets, use the appropriate model/source and omit inapplicable image-acquisition settings.
 
-### Data access fallback
+### Data access and permission
 
-If public redistribution is not confirmed by launch:
-
-- Deploy code and explanatory content with a local-file loading option.
-- Link to official BrainWeb download pages and provide conversion instructions.
-- Load selected student-downloaded NIfTI files in the browser without transmitting them to a server.
-- Demonstrate the preloaded assets locally.
-- Do not place original or derived image assets in a public Git repository, CDN or public website without permission.
-- Clearly label any student-created schematic fallback as a schematic, not a BrainWeb scan.
+On 2026-12-18 a BrainWeb maintainer at McGill's BIC/MNI replied to Aarush's request: "your only obligation is to include the references listed on the main page (https://brainweb.bic.mni.mcgill.ca/) in any published work." NeuroLens therefore hosts converted NIfTI Scans and Tissue Maps on the public site and may publish derived images, provided every page and published work carries the BrainWeb citations (see DATA_TERMS.md and docs/adr/0004). The source repository still does not commit image data; the download and conversion scripts rebuild it.
 
 ## 6. Functional requirements
 
@@ -216,7 +213,7 @@ If public redistribution is not confirmed by launch:
 | FR-204 | P0 | Verify that anatomical overlays share compatible physical geometry with the reference scan. Never silently overlay misaligned volumes. |
 | FR-205 | P1 | Show reference tissue volumes in mL, and percentages of the sum of GM, WM and CSF. |
 | FR-206 | P1 | Explain one basic function of each tissue. |
-| FR-207 | P2 | Display an optional region atlas only if its source, spatial alignment and labels are independently verified. |
+| FR-207 | P2 | Display an optional region atlas only if its source, spatial alignment and labels are independently verified. Candidate: AAL3 1 mm, on the Standard Model only, shipped only if it passes the pre-registered gate (docs/preregistration.md R7). |
 
 Tissue masks are supplied by BrainWeb, not inferred by NeuroLens. The same reference tissue volumes should not change when scan noise changes.
 
@@ -236,7 +233,7 @@ Tissue masks are supplied by BrainWeb, not inferred by NeuroLens. The same refer
 | FR-310 | P1 | Use a consistent display intensity mapping for fair image comparison. Label automatic independent contrast scaling if offered. |
 | FR-311 | P2 | Add client-generated blur/noise experiments as separate approximations, never relabeling them as actual BrainWeb acquisitions or physical scanner simulations. |
 
-Only expose combinations present in the manifest. A Comparison Scan selector listing only Scans in the manifest is preferable to three unrestricted sliders that imply every combination exists.
+Only expose combinations present in the manifest. Comparison Scans are T1 only and differ from the Baseline Scan in exactly one Imaging Condition (noise, thickness or INU). T2 and PD appear only in Explore Brain (FR-108). A Comparison Scan selector listing only Scans in the manifest is preferable to three unrestricted sliders that imply every combination exists.
 
 ### 6.4 Scientific Findings and Education
 
@@ -248,7 +245,8 @@ Only expose combinations present in the manifest. A Comparison Scan selector lis
 | FR-404 | P0 | Present brief explanations of MRI, voxels, brain tissues, scan noise and imaging resolution. |
 | FR-405 | P0 | Provide source links, attribution, method summary and reproducibility instructions. |
 | FR-406 | P1 | Export the generated metric table as CSV and optionally download chart images. |
-| FR-407 | P2 | Include a one-page project poster or demonstration video. |
+| FR-407 | P2 | Include a one-page project poster and a ~2-minute captioned demonstration video (scripted browser recording). Images are real BrainWeb slices and charts come from real metrics; both carry the BrainWeb citations. |
+| FR-408 | P2 | Provide a downloadable report: a printable HTML page (question, methods, metrics table, CNR/NRMSE charts, limitations). It includes representative BrainWeb slice comparisons and the BrainWeb citations. |
 
 ## 7. Scientific experiment
 
@@ -408,7 +406,7 @@ neurolens/
   data/
     manifest.json
     raw/                 # local only, excluded from git
-    processed/           # local only unless redistribution permitted
+    processed/           # local only; never committed (rebuilt by scripts)
   scripts/
     validate_data.py
     convert_minc.py
@@ -434,7 +432,7 @@ neurolens/
       viewer.ts
     App.tsx
   public/
-    data/                # only permitted public assets
+    data/                # converted NIfTI for the build; git-ignored, shipped via the site build
   tests/
   package.json
 ```
@@ -507,7 +505,7 @@ For categorical masks, preserve integer data type and label values, rather than 
 | AC-12 | CNR zero denominator | Metric calculation returns a defined missing value and explanatory status, not infinity. |
 | AC-13 | Missing/corrupt file | A clear error appears, with retry or local-file selection. |
 | AC-14 | Chart accuracy | Plotted values are identical to generated metrics files; missing values are not drawn as zero. |
-| AC-15 | Public build and licensing | Public build includes only allowed assets. Local-only mode and source links work when required. |
+| AC-15 | Public build and licensing | Public build includes the hosted Scans and Tissue Maps with BrainWeb citations visible on every page; source links work. |
 | AC-16 | Mobile and keyboard | Essential navigation, scan choice and comparison work without inaccessible controls or horizontal overflow. |
 | AC-17 | Scientific honesty | All data, labels and findings are correctly attributed; no disease classification, fabricated result or implied clinical validation. |
 | AC-18 | Reproduction | A fresh checkout plus documented permitted data downloads can run conversion and analysis and reproduce the reported results within stated numeric tolerance. |
