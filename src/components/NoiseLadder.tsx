@@ -7,7 +7,7 @@ interface Rung { id: string; noisePct: number; url: string; width: number; heigh
  * The signature: one patch of cortex at z = 0 mm, at every noise level, side by side on one display window,
  * each with its measured gray–white CNR. Choosing a rung opens it as the Comparison Scan.
  */
-export function NoiseLadder({ selected, onSelect }: { selected: string; onSelect: (id: string) => void }) {
+export function NoiseLadder({ selected, onSelect }: { selected?: string; onSelect?: (id: string) => void }) {
   const [rungs, setRungs] = useState<Rung[] | null>(null)
   const [failed, setFailed] = useState(false)
   useEffect(() => {
@@ -26,7 +26,7 @@ export function NoiseLadder({ selected, onSelect }: { selected: string; onSelect
           const cnr = metricFor(r.id)?.cnr ?? null
           return (
             <li key={r.id}>
-              <button type="button" className="rung" aria-pressed={selected === r.id} onClick={() => onSelect(r.id)}
+              <button type="button" className="rung" aria-pressed={selected === r.id} disabled={!onSelect} onClick={() => onSelect?.(r.id)}
                 aria-label={`${r.noisePct}% noise, CNR ${formatMetric(cnr, 1)}`}>
                 <img src={`${import.meta.env.BASE_URL}data/${r.url}`} width={r.width} height={r.height} alt="" />
                 <span className="rung-label"><span className="fig">{r.noisePct}%</span> noise</span>

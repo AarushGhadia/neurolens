@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { BarChart } from '../components/BarChart'
+import { BarChart } from '../components/charts/BarChart'
 import { ComparisonPair, type PairHandle, type Which } from '../components/ComparisonPair'
 import { ComparisonSelector } from '../components/ComparisonSelector'
 import { MetricReadout } from '../components/MetricReadout'
@@ -119,13 +119,13 @@ export default function QualityPage() {
             </div>
             <div className="panel">
               <h2 className="panel-title">CNR by noise level</h2>
-              <BarChart label="Gray–white CNR at 0, 1, 3, 5, 7 and 9% noise" labels={noiseRows.map((r) => `${r.noise_pct}%`)}
-                values={noiseRows.map((r) => r.cnr ?? 0)} highlight={selectedNoise >= 0 ? selectedNoise : null} digits={1} />
+              <BarChart title="CNR by noise level" labels={noiseRows.map((r) => `${r.noise_pct}%`)} values={noiseRows.map((r) => r.cnr)}
+                highlight={selectedNoise >= 0 ? selectedNoise : null} format={(v) => v.toFixed(1)} tickFormat={(v) => v.toFixed(0)} yLabel="CNR" />
             </div>
             <div className="panel">
               <h2 className="panel-title">NRMSE by noise level</h2>
-              <BarChart label="NRMSE against the Baseline at 0, 1, 3, 5, 7 and 9% noise" labels={noiseRows.map((r) => `${r.noise_pct}%`)}
-                values={noiseRows.map((r) => r.nrmse ?? 0)} highlight={selectedNoise >= 0 ? selectedNoise : null} digits={2} />
+              <BarChart title="NRMSE by noise level" labels={noiseRows.map((r) => `${r.noise_pct}%`)} values={noiseRows.map((r) => r.nrmse)}
+                highlight={selectedNoise >= 0 ? selectedNoise : null} format={(v) => v.toFixed(3)} tickFormat={(v) => v.toFixed(2)} yLabel="NRMSE" />
             </div>
           </section>
         </>

@@ -66,6 +66,13 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, o
     if (w === 'baseline' || single) lastMm.current = loc.mm
     setLocs((p) => ({ ...p, [w]: loc }))
     onLocation(w, loc)
+    // broadcastTo moves the other viewer on redraw but fires no locationChange there, so pass the point on
+    // explicitly; the other viewer then reports its own value at that point. Skipped when already there.
+    if (!single) {
+      const other = (w === 'baseline' ? b : a).current?.instance()
+      const at = other?.getCrosshairPos()
+      if (other && at && at.some((v, i) => Math.abs(v - loc.mm[i]) > 1e-3)) other.setCrosshairPos(loc.mm)
+    }
   }
   const stated = (w: Which) => (s: ViewerState, err?: string) => setStates((p) => ({ ...p, [w]: { s, err } }))
 
