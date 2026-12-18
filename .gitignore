@@ -1,0 +1,28 @@
+# BrainWeb data: redistribution permission unverified (see docs/adr/0001).
+# Never commit original or converted scans or tissue maps.
+data/raw/
+data/processed/
+public/data/
+*.mnc
+*.mnc.gz
+*.mnc.bz2
+*.nii
+*.nii.gz
+*.rawb
+*.raws
+
+# Node / Vite
+node_modules/
+dist/
+.vite/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
