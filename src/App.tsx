@@ -1,7 +1,25 @@
-import { useRoute } from './lib/router'
+import { lazy, Suspense } from 'react'
+import { Shell } from './components/Shell'
+import { useRoute, type Route } from './lib/router'
+import './styles/shell.css'
 
-/** Placeholder until Task 8 builds the shell; proves routing and tokens wire up. */
+// Each page is its own chunk, so Findings and About never download the viewer (NiiVue).
+const PAGES: Record<Route, ReturnType<typeof lazy>> = {
+  explore: lazy(() => import('./pages/ExplorePage')),
+  quality: lazy(() => import('./pages/QualityPage')),
+  findings: lazy(() => import('./pages/FindingsPage')),
+  about: lazy(() => import('./pages/AboutPage')),
+  report: lazy(() => import('./pages/ReportPage')),
+}
+
 export function App() {
   const route = useRoute()
-  return <main data-route={route}><h1>NeuroLens</h1></main>
+  const Page = PAGES[route]
+  return (
+    <Shell route={route}>
+      <Suspense fallback={<p className="status" role="status">Loading…</p>}>
+        <Page />
+      </Suspense>
+    </Shell>
+  )
 }

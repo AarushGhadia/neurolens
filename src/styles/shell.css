@@ -1,0 +1,44 @@
+/* The shell: a 55px icon rail on the ground with a 1px edge; the canvas beside it. */
+.shell { min-height: 100vh; display: grid; grid-template-columns: 55px minmax(0, 1fr); }
+.skip { position: absolute; left: -999px; top: 8px; z-index: 10; background: var(--surface); color: var(--text); padding: 8px 12px; }
+.skip:focus { left: 64px; }
+
+.rail { position: sticky; top: 0; height: 100vh; border-right: 1px solid var(--border); display: flex; flex-direction: column; align-items: center; }
+.rail-mark { display: grid; place-items: center; width: 55px; height: 58px; }
+.rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.rail li a { position: relative; display: grid; place-items: center; width: 55px; height: 42px; color: var(--muted); transition: color var(--t-hover) var(--ease-out); }
+.rail li a:hover { color: var(--text); }
+.rail li a[aria-current="page"] { color: var(--text); }
+/* The signature: the selection is a 1px accent line exactly as long as the icon, on the rail's own edge. */
+.rail li a[aria-current="page"]::after { content: ""; position: absolute; right: -1px; top: 13px; width: 1px; height: 16px; background: var(--accent); }
+.rail-label { display: none; }
+
+.canvas { min-width: 0; padding: 0; display: flex; flex-direction: column; }
+main { flex: 1; padding: 28px var(--pad) 48px; outline: none; }
+
+.page-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+.page-header h1 { margin: 0; font-size: var(--fs-title); font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.page-header .status { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.page-actions { display: flex; gap: 8px; }
+
+.citations { padding: 20px var(--pad) 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: var(--fs-small); line-height: 1.55; display: grid; gap: 6px; }
+.citations p { max-width: 120ch; }
+.citations p { margin: 0; }
+.citations a { color: var(--text); text-decoration: underline; text-decoration-color: var(--control); text-underline-offset: 2px; }
+.citations a:hover { text-decoration-color: var(--text); }
+
+.finding { font-size: 16px; line-height: 1.5; max-width: 70ch; margin: 0 0 24px; }
+
+@media (max-width: 720px) {
+  .shell { grid-template-columns: minmax(0, 1fr); padding-bottom: 60px; }
+  .rail { position: fixed; inset: auto 0 0 0; height: 60px; width: 100%; flex-direction: row; justify-content: center; border-right: 0; border-top: 1px solid var(--border); background: var(--ground); z-index: 5; }
+  .rail-mark { display: none; }
+  .rail ul { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: 100%; }
+  .rail li a { width: 100%; height: 60px; gap: 3px; align-content: center; }
+  .rail-label { display: block; font-size: 11px; }
+  .rail li a[aria-current="page"]::after { right: auto; left: 50%; top: -1px; width: 16px; height: 1px; margin-left: -8px; }
+  main { padding: 20px 16px 32px; }
+  .canvas { padding: 0; }
+  .citations { padding: 16px; }
+  .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
