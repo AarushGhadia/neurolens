@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, Phase A complete.
+**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–8 complete.
 
 ## Where things stand
 
@@ -11,7 +11,16 @@
   - 19 BrainWeb files downloaded (all MINC1) and 22 Assets converted and validated.
   - The pre-registered analysis has run, and `results/` is committed and pushed. CNR goes 12.1, 11.0, 7.0, 4.7, 3.5, 2.8 for 0–9% noise. NRMSE goes 0 to 0.121. Thickness CNR is 5.7, 4.5 and 3.4 for 3, 5 and 9 mm. INU 20% gives CNR 7.0. No deviations.
   - Display copies are in `public/data/` (git-ignored). The Baseline Scan is 4.0 MB, and sizes are in `docs/performance.md`.
-- **Next:** Task 7 (app foundation), then the rest of Phase B.
+- **Done: Tasks 7–8.** The React app foundation and the shell (icon rail, citation footer, hash routes, lazy page chunks) are built, and the shell's Playwright tests pass.
+- **Next:** Task 9 (Explore Brain viewer), then Tasks 10–12.
+- **App commands:**
+  - `npm run build` builds into `dist/`. It copies `public/data`, so run `scripts/export_web.py` first.
+  - `npx vitest run` runs the unit tests.
+  - `npx playwright test` runs the browser tests and builds and serves on port 4173 itself.
+  - Design gate:
+    - `node ~/.claude/skills/design-taste-frontend/scripts/lint.mjs --app src`
+    - `node ~/.claude/skills/design-taste-frontend/scripts/inspect.mjs --app "http://localhost:4173/neurolens/#/<route>"` (run `npx vite preview --port 4173` first)
+- **NiiVue API notes:** `docs/notes/niivue-api.md`. Read them instead of re-fetching the docs.
 - **Rebuilding the data on a fresh machine:** create the venv with `python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt`. Then run `scripts/download_brainweb.py` (contacts McGill: ask first), `scripts/convert_minc.py`, `scripts/validate_data.py`, `scripts/analyze_quality.py` and `scripts/export_web.py`.
 - **Python:** `.venv` (Python 3.13). Run tests with `.venv/bin/pytest`; 51 pass.
 
