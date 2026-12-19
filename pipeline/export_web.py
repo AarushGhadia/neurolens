@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import nibabel as nib
@@ -95,6 +96,9 @@ def _write(out_dir: Path, asset: Asset, data: np.ndarray, affine, slope: float, 
     level, nib.openers.Opener.default_compresslevel = nib.openers.Opener.default_compresslevel, 9
     try:
         nib.save(img, str(tmp))
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
     finally:
         nib.openers.Opener.default_compresslevel = level
     size = tmp.stat().st_size
@@ -110,8 +114,27 @@ def _write(out_dir: Path, asset: Asset, data: np.ndarray, affine, slope: float, 
 def export(assets: list[Asset], processed_dir: Path, out_dir: Path, *, max_bytes: int = MAX_BYTES) -> list[dict]:
     processed, out = Path(processed_dir), Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    for old in out.glob("*.nii.gz"):
-        old.unlink()
+    # Nothing already published is touched until every new display copy is written: new copies go in beside the
+    # old ones (names carry a content hash), the manifest is swapped in whole, and only then are old copies removed.
+    before = {p.name for p in out.glob("*.nii.gz")}
+    try:
+        records = _export(assets, processed, out, max_bytes)
+    except BaseException:
+        for p in out.glob("*.nii.gz"):
+            if p.name not in before:
+                p.unlink()
+        raise
+    tmp = out / "manifest.json.tmp"
+    tmp.write_text(json.dumps(records, indent=2) + "\n")
+    os.replace(tmp, out / "manifest.json")
+    listed = {r["url"] for r in records}
+    for p in out.glob("*.nii.gz"):
+        if p.name not in listed:
+            p.unlink()
+    return records
+
+
+def _export(assets: list[Asset], processed: Path, out: Path, max_bytes: int) -> list[dict]:
     present = [a for a in assets if (processed / a.output_filename).exists()]
     load = lambda a: nib.load(str(processed / a.output_filename))  # noqa: E701,E731
 
@@ -168,5 +191,4 @@ def export(assets: list[Asset], processed_dir: Path, out_dir: Path, *, max_bytes
             "calMin": None if cal[0] is None else round(cal[0], 4),
             "calMax": None if cal[1] is None else round(cal[1], 4),
         })
-    (out / "manifest.json").write_text(json.dumps(records, indent=2) + "\n")
     return records

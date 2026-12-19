@@ -89,6 +89,28 @@ def test_size_guard_raises(processed, tmp_path):
         export(_assets(processed), processed, tmp_path / "web", max_bytes=100)
 
 
+
+def test_failed_export_leaves_the_previous_manifest_and_its_files_intact(processed, tmp_path):
+    web = tmp_path / "web"
+    export(_assets(processed), processed, web)
+    before = (web / "manifest.json").read_text()
+    # A re-export with new data that fails partway must not break what is already published.
+    rng = np.random.default_rng(9)
+    _save(processed, "t1_s01_n09_i00.nii.gz", rng.uniform(0, 1200, (8, 8, 8)))
+    with pytest.raises(ValueError):
+        export(_assets(processed), processed, web, max_bytes=100)
+    assert (web / "manifest.json").read_text() == before
+    assert all((web / r["url"]).exists() for r in json.loads(before))
+    assert not list(web.glob("*.tmp*"))
+
+
+def test_successful_export_removes_display_copies_it_no_longer_lists(processed, tmp_path):
+    web = tmp_path / "web"
+    export(_assets(processed), processed, web)
+    _save(processed, "t1_s01_n09_i00.nii.gz", np.random.default_rng(9).uniform(0, 1200, (8, 8, 8)))
+    recs = export(_assets(processed), processed, web)
+    assert sorted(p.name for p in web.glob("*.nii.gz")) == sorted(r["url"] for r in recs)
+
 # --- P2 subjects (Task 15) ---------------------------------------------------------------------------------------
 from pipeline.export_web import block_average_2x, labels_on_grid  # noqa: E402
 
