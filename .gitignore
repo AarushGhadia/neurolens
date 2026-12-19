@@ -13,6 +13,7 @@ public/data/
 
 # Node / Vite
 node_modules/
+*.tsbuildinfo
 dist/
 .vite/
 
@@ -27,10 +28,12 @@ venv/
 .idea/
 .vscode/
 
-# Design skill working files (direction.json is kept)
-.taste-skill/inspect/
-.taste-skill/before/
-.taste-skill/after/
+# Design skill working files (only the direction.json files are kept)
+.taste-skill/*
+!.taste-skill/direction.json
+!.taste-skill/poster/
+.taste-skill/poster/*
+!.taste-skill/poster/direction.json
 
 # Playwright
 test-results/
