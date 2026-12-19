@@ -17,9 +17,10 @@ import { usePhone } from '../lib/usePhone'
 
 // Start the network work as soon as this page's code arrives, before the first render: the viewer's code, the
 // manifest and the Baseline Scan download in parallel instead of one after another (NFR: drawn within 3 s).
-const viewerModule = import('../components/MriViewer')
-const MriViewer = lazy(() => viewerModule)
-loadWebManifest().then((all) => { const b = all.find((a) => a.id === BASELINE_ID); if (b) warmScan(b) }, () => {})
+// A browser without WebGL2 cannot draw them, so it downloads neither.
+const viewerModule = hasWebGL2() ? import('../components/MriViewer') : null
+const MriViewer = lazy(() => viewerModule ?? import('../components/MriViewer'))
+if (hasWebGL2()) loadWebManifest().then((all) => { const b = all.find((a) => a.id === BASELINE_ID); if (b) warmScan(b) }, () => {})
 
 const AXES: { axis: Axis; plane: string; letter: 'x' | 'y' | 'z' }[] = [
   { axis: 2, plane: 'Axial', letter: 'z' },
@@ -141,7 +142,7 @@ export default function ExplorePage() {
                     ref={viewer}
                     volumes={volumes}
                     view={view}
-                    label={`${modName} Scan, 1 mm, no noise`}
+                    label={standard ? `Standard Model ${modName} Scan, 1 mm, no noise` : `${modelName(model)} ${modName} Scan, 1 mm`}
                     onLocation={setLoc}
                     onState={(s, err, drawn) => setVstate({ s, err, drawn })}
                   />

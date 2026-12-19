@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-19, **Tasks 1–19 complete, final review done and fixed, merged into main**. **NeuroLens is live at https://aarushghadia.com/neurolens/** with the final-review fixes (site commit c2b1d30, deployed 2026-12-18; 51 live e2e tests passed, 3 skipped). Every later website push needs the user's approval.
+**Read this first in any new session.** Last updated: 2026-12-19 (all 13 deferred minors fixed on branch `fix/deferred-minors`; not yet merged or deployed), **Tasks 1–19 complete, final review done and fixed, merged into main**. **NeuroLens is live at https://aarushghadia.com/neurolens/** with the final-review fixes (site commit c2b1d30, deployed 2026-12-18; 51 live e2e tests passed, 3 skipped). Every later website push needs the user's approval.
 
 ## Where things stand
 
@@ -56,6 +56,7 @@
   Two notes, neither changed:
   1. The first visit after a deploy is slow (about 5 s to the first Scan). Netlify's CDN cache hadn't stored the new file names yet; once warm, the files arrive in about 25 ms.
   2. A mouse wheel over a viewer zooms the image rather than scrolling the page. This is by design and stated on the page, but the large Quality Lab viewer can trap a page scroll.
+- **Deferred minors (2026-12-19):** all 13 are fixed on branch `fix/deferred-minors` (pushed). `docs/decisions-log.md` lists each with its commit. Suite: vitest 54, pytest 74, Playwright 117 passed / 24 skipped / 0 failed, all under the new CSP. The matching CSP and `nosniff` headers for `/neurolens/*` are committed locally in the website repo's `netlify.toml` but **not pushed**. Next, needs the user's approval: merge the branch into main, rebuild, and push the website (app files plus `netlify.toml`).
 - **Settled 2026-12-19:** the user said no to installing Playwright WebKit and no to saving the Chrome test GIF. Don't offer them again. The fixed build was redeployed with approval on 2026-12-18 (site c2b1d30).
 - **(old) Next:** the final whole-branch review. Use `review-package` from the subagent-driven-development scripts with merge-base `git merge-base main HEAD`, and a fresh reviewer on the most capable model following code-reviewer.md. Fix Critical/Important findings with TDD, then use finishing-a-development-branch. Ask before merging into main.
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
@@ -72,7 +73,7 @@
 
 ## Decisions already made (don't relitigate)
 
-- **Authorship:** Claude writes everything. The disclosure line is fixed: "Built with Claude (an AI coding assistant). Aarush chose the topic, directed the project, and studied the methods and results." Never write "I built" for Aarush.
+- **Authorship:** Claude writes everything. The disclosure line is fixed: "Built with Claude (an AI coding assistant). Aarush Ghadia chose the topic, directed the project, and studied the methods and results." Never write "I built" for Aarush.
 - **BrainWeb permission:** hosting allowed with citation (`DATA_TERMS.md`, ADR-0004). Image data is never committed to this repo.
 - **Vocabulary:** `GLOSSARY.md`. Analysis rules: `docs/preregistration.md` R1–R7. Change them only through its "Deviations" section after the first real run.
 - **Viewer:** NiiVue `1.0.0-rc.304` pinned exactly, used directly via `@niivue/niivue/webgl2` in `src/components/MriViewer.tsx`. There is no nvreact (ADR-0002 addendum).

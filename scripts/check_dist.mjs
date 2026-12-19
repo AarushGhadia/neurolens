@@ -1,11 +1,12 @@
-// Budget check on the production build (Task 17). Run after `npm run build`: node scripts/check_dist.mjs
-// Fails if the Findings route loads more than 120 KB of gzipped JavaScript or any NiiVue chunk,
+// Budget check on the production build (Task 17). Run after `npm run build`: node scripts/check_dist.mjs [dist]
+// Fails if a reading page (Findings, About & Methods, Report) loads more than 120 KB of gzipped JavaScript or any
+// NiiVue chunk,
 // if any display file is over 12 MB, or if any MINC file was copied into the build.
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
-const DIST = 'dist'
+const DIST = process.argv[2] ?? 'dist'
 const JS_BUDGET = 120 * 1024
 const FILE_BUDGET = 12_000_000
 const problems = []
@@ -27,16 +28,17 @@ function closure(roots) {
 
 const html = readFileSync(join(DIST, 'index.html'), 'utf8')
 const entry = /src="\/neurolens\/assets\/([^"]+\.js)"/.exec(html)?.[1]
-const findings = readdirSync(assets).find((f) => /^FindingsPage-.*\.js$/.test(f))
-if (!entry || !findings) problems.push(`could not find the entry (${entry}) or the Findings chunk (${findings})`)
-else {
-  const route = closure([entry, findings])
+const READING_PAGES = [['Findings', 'FindingsPage'], ['About & Methods', 'AboutPage'], ['Report', 'ReportPage']]
+if (!entry) problems.push('could not find the entry script in index.html')
+else for (const [title, chunk] of READING_PAGES) {
+  const page = readdirSync(assets).find((f) => new RegExp(`^${chunk}-.*\\.js$`).test(f))
+  if (!page) { problems.push(`could not find the ${title} chunk`); continue }
+  const route = closure([entry, page])
   const gz = [...route].reduce((n, f) => n + gzipSync(readFileSync(join(assets, f))).length, 0)
-  console.log(`Findings route: ${route.size} chunks, ${(gz / 1024).toFixed(1)} KB gzip (budget ${JS_BUDGET / 1024} KB)`)
-  for (const f of route) console.log(`  ${f}`)
-  if (gz > JS_BUDGET) problems.push(`Findings route is ${(gz / 1024).toFixed(1)} KB gzip, over ${JS_BUDGET / 1024} KB`)
+  console.log(`${title} route: ${route.size} chunks, ${(gz / 1024).toFixed(1)} KB gzip (budget ${JS_BUDGET / 1024} KB)`)
+  if (gz > JS_BUDGET) problems.push(`${title} route is ${(gz / 1024).toFixed(1)} KB gzip, over ${JS_BUDGET / 1024} KB`)
   const niivue = [...route].filter((f) => /niivue|MriViewer/i.test(f) || /niivue/i.test(read(f)))
-  if (niivue.length) problems.push(`Findings route pulls in NiiVue: ${niivue.join(', ')}`)
+  if (niivue.length) problems.push(`${title} route pulls in NiiVue: ${niivue.join(', ')}`)
 }
 
 function walk(dir) {

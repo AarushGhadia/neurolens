@@ -66,18 +66,20 @@ Every judgment call made while building NeuroLens, in order, each with what it c
 - Final: Ruling: no separate RED run for the video assertion — a RED run is a 2.5-minute recording of the old cards that would only show the citation was missing, which the reviewer already showed — cost if wrong: none material.
 - Final: merged build/neurolens-v1 into main (e1fe77e), pushed. Ruling: this workspace (ledger) is kept, not deleted — HANDOFF and memory point at it and the user asked for records that survive token loss — cost if wrong: a git-ignored folder stays on disk.
 
-## Deferred minor findings (final review)
+## Deferred minor findings (final review), all fixed 2026-12-19
 
-- Review Focus 1 Quality test is weak (data-loaded already 9% before clicks; no ready/3%-request assertion).
-- subject viewer's screen-reader label says "no noise" though subject noise_pct is null.
-- a browser without WebGL2 still warms the viewer chunk and Baseline Scan on Explore.
-- truncated-MINC fallback pads any ValueError'd netCDF by 8 bytes without checking the cut lies past the image data.
-- check_dist.mjs budgets Findings JS only, not About.
-- docs/performance.md run figures differ from the latest performance.json; first cold run is >3 s in every set and should be stated plainly.
-- HANDOFF.md and the plan use "Aarush chose…" instead of the full name.
-- README reproduction steps stop at P0,P1 (no P2 subject models or atlas-gate steps).
-- export_web deletes old display copies before writing; a mid-run failure leaves a stale manifest (write to temp, swap).
-- website netlify.toml has no CSP / X-Content-Type-Options for /neurolens/* (allow blob: and data: if added).
-- Findings verbs ("fell at every step") are typed, not derived from falling().
-- Noise Ladder pictures have no Retry on failure.
-- `.taste-skill/` subfolders (poster, t17-*) are untracked and not ignored.
+The final review left these 13 minor findings. Each was fixed on 2026-12-19 on branch `fix/deferred-minors`; code fixes have a test that failed first.
+
+- The Review Focus 1 Quality test was weak: 9% was already loaded before the clicks, and nothing checked the slow request happened. **Fixed in de52ae7:** the test ends on a different Scan and waits for the slow request to start and finish. With the race guard removed, it fails.
+- The subject viewer's screen-reader label said "no noise", though subjects have no noise setting. **Fixed in 23343cb.**
+- A browser without WebGL2 still downloaded the viewer code and the Baseline Scan on Explore. **Fixed in 17dfb9b and 21b3a39** (the page's own warm-up needed the same guard).
+- The cut-MINC fallback padded any netCDF file by 8 bytes without checking that the cut lay past the image data. **Fixed in fd5a4f5:** the stored image is read with two different stand-in bytes, and the file is refused if they differ. All 12 real subject maps that use the fallback still match `data/processed`.
+- `check_dist.mjs` budgeted only the Findings JavaScript. **Fixed in 34edeb5:** it now also checks About & Methods and Report.
+- `docs/performance.md` figures differed from `performance.json`, and the slow first cold load was not stated plainly. **Fixed in ee805f7.**
+- HANDOFF.md and the plan quoted the authorship line as "Aarush chose…". **Fixed in ad9dfdc:** they now use the full name.
+- The README reproduction steps stopped at P0 and P1. **Fixed in ee805f7:** they now cover the P2 subject models and the manual atlas-gate steps.
+- `export_web` deleted the old display copies before writing new ones, so a failure partway left a stale manifest. **Fixed in 181a032:** new copies are written first, the manifest is swapped in whole, and only then are old copies removed.
+- The website's `netlify.toml` had no CSP or X-Content-Type-Options for `/neurolens/*`. **Fixed in d08f905** (the policy, tested across the whole app) and in the website repo's `netlify.toml`.
+- The Findings verbs ("fell at every step") were typed rather than derived from the data. **Fixed in 4902138:** `change()` and `everyStep()` now choose the words.
+- The Noise Ladder pictures had no Retry. **Fixed in ac40724.**
+- The `.taste-skill/` subfolders were untracked and not ignored. **Fixed in ad9dfdc:** they are now ignored, and the poster's `direction.json` is tracked.

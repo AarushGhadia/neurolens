@@ -4,7 +4,7 @@ import { NoiseLadder } from '../components/NoiseLadder'
 import { PageHeader } from '../components/Shell'
 import { LIMITATIONS } from '../content/limitations'
 import { toCsv } from '../lib/csv'
-import { hypothesisOutcomes, pureVolumeMl, series } from '../lib/findings'
+import { change, everyStep, hypothesisOutcomes, pureVolumeMl, series } from '../lib/findings'
 import { fmtNum } from '../lib/format'
 import { formatMetric, metrics } from '../lib/metrics'
 import { href } from '../lib/router'
@@ -35,8 +35,8 @@ export default function FindingsPage() {
     <>
       <PageHeader title="Findings" />
       <p className="finding">
-        In BrainWeb's simulated normal brain, gray–white contrast-to-noise ratio fell from {formatMetric(first.cnr, 1)} at {first.noise_pct}% noise
-        to {formatMetric(last.cnr, 1)} at {last.noise_pct}%, and it fell again at every step in between.
+        In BrainWeb's simulated normal brain, gray–white contrast-to-noise ratio {change(first.cnr!, last.cnr!)} from {formatMetric(first.cnr, 1)} at {first.noise_pct}% noise
+        to {formatMetric(last.cnr, 1)} at {last.noise_pct}%, {everyStep(noise.map((r) => r.cnr))}.
       </p>
 
       <section className="intro-grid" aria-labelledby="q-title">
@@ -70,7 +70,7 @@ export default function FindingsPage() {
       <section className="finding-section" aria-labelledby="thick-title">
         <div className="prose">
           <h2 id="thick-title">Slice thickness</h2>
-          <p>Going from {thin.thickness_mm} mm to {thickest.thickness_mm} mm slices, CNR fell from {formatMetric(thin.cnr, 1)} to {formatMetric(thickest.cnr, 1)}, and the volume of tissue that stayed pure shrank from {fmtNum(pureMl(thin), 0)} mL to {fmtNum(pureMl(thickest), 0)} mL: thick slices average neighbouring tissues together (partial-volume averaging).</p>
+          <p>Going from {thin.thickness_mm} mm to {thickest.thickness_mm} mm slices, CNR {change(thin.cnr!, thickest.cnr!)} from {formatMetric(thin.cnr, 1)} to {formatMetric(thickest.cnr, 1)}, and the volume of tissue that stayed pure {change(pureMl(thin)!, pureMl(thickest)!, ['shrank', 'grew', 'stayed the same'])} from {fmtNum(pureMl(thin), 0)} mL to {fmtNum(pureMl(thickest), 0)} mL: thick slices average neighbouring tissues together (partial-volume averaging).</p>
           <p className="note">NRMSE is not applicable here: comparing a thick-slice Scan with the 1 mm Baseline would require resampling one onto the other's grid. Each thickness was measured on its own grid with BrainWeb's matching tissue maps.</p>
         </div>
         <div className="chart-pair">
@@ -84,7 +84,7 @@ export default function FindingsPage() {
       <section className="finding-section" aria-labelledby="inu-title">
         <div className="prose">
           <h2 id="inu-title">Intensity non-uniformity</h2>
-          <p>A {inu20.inu_pct}% slow brightness drift across the head lowered CNR from {formatMetric(inu0.cnr, 1)} to {formatMetric(inu20.cnr, 1)} with no added noise at all, because the same tissue no longer has the same brightness everywhere. NRMSE against the Baseline was {formatMetric(inu20.nrmse, 3)}.</p>
+          <p>A {inu20.inu_pct}% slow brightness drift across the head {change(inu0.cnr!, inu20.cnr!, ['lowered', 'raised', 'did not change'])} CNR from {formatMetric(inu0.cnr, 1)} to {formatMetric(inu20.cnr, 1)} with no added noise at all, because the same tissue no longer has the same brightness everywhere. NRMSE against the Baseline was {formatMetric(inu20.nrmse, 3)}.</p>
         </div>
         <div className="chart-pair">
           <BarChart title="CNR with and without intensity non-uniformity" labels={inu.map((r) => `INU ${r.inu_pct}%`)} values={inu.map((r) => r.cnr)}

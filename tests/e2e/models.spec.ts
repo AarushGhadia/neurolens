@@ -8,6 +8,9 @@ test('P2: a subject model loads in Explore, with its own labels, a citation and 
   await expect(page.locator('[data-labels]')).toContainText('Glial matter')
   await models.getByText('Subject 04', { exact: true }).click()
   await expect(page.locator('[data-viewer]')).toHaveAttribute('data-loaded', /subj04_t1/, { timeout: 60_000 })
+  // Subject models have no noise setting, so the screen-reader label names the model and says nothing about noise.
+  await expect(page.locator('[data-viewer]')).toHaveAttribute('aria-label', /Subject 04/)
+  await expect(page.locator('[data-viewer]')).not.toHaveAttribute('aria-label', /noise/)
   await expect(page.locator('main')).toContainText('Experiments use the Standard Model only')
   await expect(page.locator('main')).toContainText('Aubert-Broche')
   await expect(page.getByRole('radiogroup', { name: 'Weighting' }).getByRole('radio', { name: 'T2-weighted' })).toBeDisabled()
@@ -17,5 +20,6 @@ test('P2: a subject model loads in Explore, with its own labels, a citation and 
   await expect(page.locator('[data-viewer]')).toHaveAttribute('data-overlays', '1', { timeout: 60_000 })
   await models.getByText('Standard Model', { exact: true }).click()
   await expect(page.locator('[data-viewer]')).toHaveAttribute('data-loaded', /t1_s01_n00_i00/, { timeout: 60_000 })
+  await expect(page.locator('[data-viewer]')).toHaveAttribute('aria-label', /Standard Model.*no noise/)
   await expect(page.locator('main')).not.toContainText('Experiments use the Standard Model only')
 })

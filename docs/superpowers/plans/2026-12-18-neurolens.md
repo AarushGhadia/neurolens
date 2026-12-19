@@ -38,7 +38,7 @@ Build in this order. If something slips, P2 slips first, and P0 is never left ha
 - **Analysis rules** are R1–R7 in `docs/preregistration.md`. No analysis may run on real data while that file has uncommitted changes. Any later change goes in its "Deviations" section.
 - **Missing or inapplicable values** are blank in CSV, `null` in JSON, and a grey dash in the UI. Never 0.
 - **Citations:** every page footer, and the report, poster and video, carry the BrainWeb citations from `DATA_TERMS.md`. That is the condition of the permission.
-- **Authorship line** (README, About & Methods, footer): "Built with Claude (an AI coding assistant). Aarush chose the topic, directed the project, and studied the methods and results." Never "I built" or "I developed".
+- **Authorship line** (README, About & Methods, footer): "Built with Claude (an AI coding assistant). Aarush Ghadia chose the topic, directed the project, and studied the methods and results." Never "I built" or "I developed".
 - **No image data in this repo:** `.mnc*` and `.nii*` files never get committed. Display copies reach the public site only through the website repo.
 - **NiiVue:** pin `@niivue/niivue` and `@niivue/nvreact` to one exact `1.0.0-rc.N` (no `^`, no `@next`). Check every API name against https://niivue.com/docs/ (the guide, sync and nv-react pages) before using it. Don't invent method names (SRS §9).
 - **Base path:** Vite `base: '/neurolens/'`. Routes are hash routes (`#/explore`, `#/quality`, `#/findings`, `#/about`, `#/report`), so a refresh works on a static host (NFR-08).

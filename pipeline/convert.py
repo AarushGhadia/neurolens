@@ -30,7 +30,8 @@ def load_real(path: Path):
     Some BrainWeb MINC1 files (the 20-subject fuzzy maps) declare a final scalar variable that starts exactly
     at the end of the file, so its few bytes are missing; the image data before it is complete. nibabel's netCDF
     reader refuses such a file, so it is read again from memory with zero bytes standing in for the missing
-    scalar. Nothing in the image is changed, and the result is validated like any other file.
+    scalar. The file is read twice with different stand-in bytes and refused if the image differs, so a file cut
+    short inside the image itself is never accepted. The result is validated like any other file.
     """
     try:
         return nib.load(str(path))
@@ -38,9 +39,18 @@ def load_real(path: Path):
         raw = gzip.open(path).read() if str(path).endswith(".gz") else Path(path).read_bytes()
         if not raw.startswith(b"CDF"):
             raise
+        from nibabel.externals.netcdf import netcdf_file
+
+        def stored_image(fill: bytes) -> np.ndarray:
+            return netcdf_file(io.BytesIO(raw + fill * 8), "r", mmap=False).variables["image"].data.copy()
+
+        # The stand-in bytes must not reach the image: read its stored values with two different stand-ins and compare.
+        if not np.array_equal(stored_image(b"\0"), stored_image(b"\xff")):
+            raise ValueError(f"{Path(path).name}: file is cut short inside its image data")
         holder = nib.FileHolder(fileobj=io.BytesIO(raw + b"\0" * 8))
         img = nib.Minc1Image.from_file_map({"image": holder}, mmap=False)
-        return nib.Nifti1Image(np.asarray(img.get_fdata(dtype=np.float32)), img.affine)
+        data, affine = np.asarray(img.get_fdata(dtype=np.float32)), img.affine
+        return nib.Nifti1Image(data, affine)
 
 
 def min_corner_mm(img) -> np.ndarray:

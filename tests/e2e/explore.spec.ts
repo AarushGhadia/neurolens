@@ -86,8 +86,13 @@ test('Review Focus 4: without WebGL2 a fallback appears and Findings still works
     }
     HTMLCanvasElement.prototype.getContext = stub as typeof orig
   })
+  const wasted: string[] = []
+  page.on('request', (r) => { if (/MriViewer-|\.nii\.gz/.test(r.url())) wasted.push(r.url()) })
   await page.goto('#/explore')
   await expect(page.getByText(/needs WebGL2/)).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  // Nothing can draw, so the viewer's code and the Baseline Scan are never downloaded.
+  expect(wasted).toEqual([])
   await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Findings' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Findings')
 })

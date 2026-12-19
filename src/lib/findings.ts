@@ -19,6 +19,19 @@ export function pureVolumeMl(r: MetricRow, tissue: 'gm' | 'wm'): number | null {
 const falling = (v: (number | null)[]) => v.every((x) => x !== null) && v.every((x, i) => i === 0 || x! < v[i - 1]!)
 const rising = (v: (number | null)[]) => v.every((x) => x !== null) && v.every((x, i) => i === 0 || x! > v[i - 1]!)
 
+/** The verb for a change from `from` to `to`, so the copy can never say "fell" about a value that rose. */
+export function change(from: number, to: number, [down, up, same]: [string, string, string] = ['fell', 'rose', 'did not change']): string {
+  return to < from ? down : to > from ? up : same
+}
+
+/** How a series moved between its ends: only claims "every step" when every step moved the same way. */
+export function everyStep(v: (number | null)[]): string {
+  if (!v.every((x) => x !== null)) return 'though not every step was measured'
+  if (falling(v)) return 'and it fell again at every step in between'
+  if (rising(v)) return 'and it rose again at every step in between'
+  return 'though not at every step in between'
+}
+
 export interface Outcome { supported: boolean | null }
 
 /** Pre-registered H1–H3, judged only by direction (no significance test; docs/preregistration.md). */

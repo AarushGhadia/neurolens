@@ -35,17 +35,28 @@ test.describe('desktop', () => {
   })
 
   test('Review Focus 1: a slow earlier choice never replaces a later one', async ({ page }) => {
+    let slowDone!: () => void
+    const slowFinished = new Promise<void>((r) => { slowDone = r })
     await page.route('**/data/t1_s01_n03_i00.*.nii.gz', async (route) => {
-      await new Promise((r) => setTimeout(r, 800))
+      await new Promise((r) => setTimeout(r, 2500))
       await route.continue()
+      slowDone()
     })
     await page.goto('#/quality')
     await loaded(page, 'comparison', /t1_s01_n09_i00/)
+    const slowStarted = page.waitForRequest(/t1_s01_n03_i00\..*\.nii\.gz/)
     await choose(page, 't1_s01_n03_i00')
-    await choose(page, 't1_s01_n09_i00')
-    await page.waitForTimeout(1500)
-    await loaded(page, 'comparison', 't1_s01_n09_i00')
-    await expect(pane(page, 'comparison').locator('[data-settings]')).toContainText('noise 9%')
+    await slowStarted                                   // the slow 3% download really is under way
+    await choose(page, 't1_s01_n05_i00')
+    await loaded(page, 'comparison', 't1_s01_n05_i00')
+    await slowFinished                                  // ...and has now arrived, after the later choice
+    await page.waitForTimeout(500)                      // time for any stale result to be drawn
+    const viewer = pane(page, 'comparison').locator('[data-viewer]')
+    await expect(viewer).toHaveAttribute('data-state', 'ready')
+    await expect(viewer).toHaveAttribute('data-loaded', /t1_s01_n05_i00/)
+    await expect(viewer).not.toHaveAttribute('data-loaded', /t1_s01_n03_i00/)
+    await expect(pane(page, 'comparison').locator('[data-settings]')).toContainText('noise 5%')
+    await expect(page.locator('[data-option="t1_s01_n05_i00"] input')).toBeChecked()
   })
 
   test('Reset returns to the default comparison, the axial plane and the centre slice', async ({ page }) => {
