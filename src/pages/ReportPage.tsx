@@ -4,7 +4,7 @@ import { NoiseLadder } from '../components/NoiseLadder'
 import { PageHeader } from '../components/Shell'
 import { AUTHORSHIP, CITATIONS } from '../content/credits'
 import { LIMITATIONS } from '../content/limitations'
-import { hypothesisOutcomes, pureVolumeMl, series } from '../lib/findings'
+import { change, hypothesisOutcomes, pureVolumeMl, series } from '../lib/findings'
 import { fmtNum } from '../lib/format'
 import { formatMetric, metrics } from '../lib/metrics'
 
@@ -30,7 +30,7 @@ export default function ReportPage() {
         status={`How scan settings change brain MRI quality · BrainWeb Standard Model · Aarush Ghadia, Grade 10, Green Hope High School · ${today}`}
         actions={<button type="button" className="btn" onClick={() => window.print()}>Print or save as PDF</button>} />
       <p className="finding">
-        Gray–white contrast-to-noise ratio fell from {formatMetric(first.cnr, 1)} at {first.noise_pct}% noise to {formatMetric(last.cnr, 1)} at {last.noise_pct}%, in one simulated normal brain.
+        Gray–white contrast-to-noise ratio {change(first.cnr!, last.cnr!)} from {formatMetric(first.cnr, 1)} at {first.noise_pct}% noise to {formatMetric(last.cnr, 1)} at {last.noise_pct}%, in one simulated normal brain.
       </p>
 
       <div className="report-pair">
@@ -60,7 +60,7 @@ export default function ReportPage() {
           <BarChart title="NRMSE by noise level" labels={noise.map((r) => `${r.noise_pct}%`)} values={noise.map((r) => r.nrmse)}
             format={(v) => v.toFixed(3)} tickFormat={(v) => v.toFixed(2)} xLabel="Noise (% of white-matter signal)" yLabel="NRMSE" height={190} />
         </div>
-        <p>Slice thickness: from {thin.thickness_mm} mm to {thickest.thickness_mm} mm, CNR fell from {formatMetric(thin.cnr, 1)} to {formatMetric(thickest.cnr, 1)} and pure gray and white matter shrank from {fmtNum(pure(thin), 0)} mL to {fmtNum(pure(thickest), 0)} mL. Intensity non-uniformity: {inu20.inu_pct}% lowered CNR from {formatMetric(inu0.cnr, 1)} to {formatMetric(inu20.cnr, 1)}.</p>
+        <p>Slice thickness: from {thin.thickness_mm} mm to {thickest.thickness_mm} mm, CNR {change(thin.cnr!, thickest.cnr!)} from {formatMetric(thin.cnr, 1)} to {formatMetric(thickest.cnr, 1)} and pure gray and white matter {change(pure(thin)!, pure(thickest)!, ['shrank', 'grew', 'stayed the same'])} from {fmtNum(pure(thin), 0)} mL to {fmtNum(pure(thickest), 0)} mL. Intensity non-uniformity: {inu20.inu_pct}% {change(inu0.cnr!, inu20.cnr!, ['lowered', 'raised', 'did not change'])} CNR from {formatMetric(inu0.cnr, 1)} to {formatMetric(inu20.cnr, 1)}.</p>
       </section>
 
       <section className="report-section" aria-labelledby="r-t">
