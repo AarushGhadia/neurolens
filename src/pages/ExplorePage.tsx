@@ -34,7 +34,7 @@ export default function ExplorePage() {
   const [attempt, setAttempt] = useState(0)
   const [view, setView] = useState<SliceView>(phone ? 'axial' : 'multiplanar')
   const [loc, setLoc] = useState<ViewerLocation | null>(null)
-  const [vstate, setVstate] = useState<{ s: ViewerState; err?: string }>({ s: 'loading' })
+  const [vstate, setVstate] = useState<{ s: ViewerState; err?: string; drawn?: boolean }>({ s: 'loading' })
   const [tissue, setTissue] = useState<TissueSettings>({ gm: false, wm: false, csf: false, opacity: 0.45 })
   const [brightness, setBrightness] = useState(0)
   const [contrast, setContrast] = useState(100)
@@ -143,16 +143,17 @@ export default function ExplorePage() {
                     view={view}
                     label={`${modName} Scan, 1 mm, no noise`}
                     onLocation={setLoc}
-                    onState={(s, err) => setVstate({ s, err })}
+                    onState={(s, err, drawn) => setVstate({ s, err, drawn })}
                   />
-                  <ViewerOverlay state={vstate.s} error={vstate.err} onRetry={() => { setVstate({ s: 'loading' }); setAttempt((n) => n + 1) }} />
+                  <ViewerOverlay state={vstate.s} error={vstate.err} drawn={vstate.drawn}
+                    onRetry={() => { if (!viewer.current?.retry()) { setVstate({ s: 'loading' }); setAttempt((n) => n + 1) } }} />
                 </Suspense>
               )}
             </div>
             <div className="viewer-foot">
               {drawn > 0 && (
                 <ul className="legend" data-legend aria-label="Overlay legend">
-                  {TISSUES.filter((t) => volumes.some((v) => v.name === `tissue_${t.key}`)).map((t) => (
+                  {TISSUES.filter((t) => volumes.some((v) => v.name === maps[t.key]?.id)).map((t) => (
                     <li key={t.key}><span className={`swatch swatch-${t.key}`} aria-hidden="true" />{t.name}</li>
                   ))}
                 </ul>

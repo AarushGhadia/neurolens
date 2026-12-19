@@ -4,6 +4,16 @@ import { expect, test, type Page } from '@playwright/test'
 // FR-407 deliverable: a captioned walk-through video, about 2 minutes, 1440×900, no voiceover.
 // Slow on purpose, so it runs only when asked: DEMO_VIDEO=1 npx playwright test demo-video --project desktop
 const OUT = 'docs/video/neurolens-demo.webm'
+// The fixed authorship line and the six citations, as in src/content/credits.tsx (DATA_TERMS.md requires them in the video).
+const AUTHORSHIP = 'Built with Claude (an AI coding assistant). Aarush Ghadia chose the topic, directed the project, and studied the methods and results.'
+const CITATIONS = [
+  'BrainWeb: Simulated Brain Database, brainweb.bic.mni.mcgill.ca',
+  'Cocosco, Kollokian, Kwan, Evans. NeuroImage 5(4), part 2/4, S425, 1997.',
+  'Kwan, Evans, Pike. IEEE Transactions on Medical Imaging 18(11):1085–1097, 1999.',
+  'Kwan, Evans, Pike. Visualization in Biomedical Computing, LNCS 1131:135–140, 1996.',
+  'Collins, Zijdenbos, Kollokian, Sled, Kabani, Holmes, Evans. IEEE Transactions on Medical Imaging 17(3):463–468, 1998.',
+  'Aubert-Broche, Griffin, Pike, Evans, Collins. IEEE Transactions on Medical Imaging 25(11):1410–1416, 2006.',
+].join('\n')
 test.use({ viewport: { width: 1440, height: 900 }, video: { mode: 'on', size: { width: 1440, height: 900 } } })
 
 /** Show a caption bar at the bottom of the page (on-page text, so it is part of the recording). */
@@ -13,7 +23,9 @@ async function caption(page: Page, text: string, holdMs: number) {
     if (!bar) {
       bar = document.createElement('div')
       bar.id = 'demo-caption'
+      bar.dataset.caption = ''
       Object.assign(bar.style, {
+        whiteSpace: 'pre-line',
         position: 'fixed', left: '50%', bottom: '28px', transform: 'translateX(-50%)', maxWidth: '1000px',
         padding: '14px 22px', background: '#0b0b0c', color: '#f2f2f3', font: '500 22px/1.4 "Public Sans", sans-serif',
         zIndex: '1000', textAlign: 'center',
@@ -89,7 +101,11 @@ test('demo walk-through video', async ({ page }, info) => {
   for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 380); await page.waitForTimeout(1600) }
   await caption(page, 'Contrast-to-noise ratio falls as noise rises; the error against the clean scan grows.', 8000)
   for (let i = 0; i < 6; i++) { await page.mouse.wheel(0, 380); await page.waitForTimeout(1600) }
-  await caption(page, 'Simulated images from BrainWeb (McConnell Brain Imaging Centre, McGill). Built with Claude, an AI coding assistant; Aarush Ghadia chose the topic and directed the project.', 9000)
+  await caption(page, 'Simulated images from BrainWeb (McConnell Brain Imaging Centre, McGill).', 6000)
+  await caption(page, AUTHORSHIP, 6000)
+  await page.evaluate(() => { document.getElementById('demo-caption')!.style.fontSize = '17px' })
+  await caption(page, CITATIONS, 12000)
+  await expect(page.locator('[data-caption]')).toContainText('Aubert-Broche')
 
   const video = page.video()
   await page.close()

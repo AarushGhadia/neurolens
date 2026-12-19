@@ -64,10 +64,10 @@ h1 { font-size: clamp(34px, 5.6vw, 84px); line-height: 1.0; letter-spacing: -0.0
   font-size: var(--s-xs); line-height: 1.3; background: rgba(0, 0, 0, .72); }
 .frame figcaption b { font-weight: 600; white-space: nowrap; }
 body:has(.ledger [data-for]:is(:hover, :focus-visible)) .frame { opacity: .3; }
+body:has(.ledger [data-for="t1_s01_n00_i00"]:is(:hover, :focus-visible)) .frame[data-frame="t1_s01_n00_i00"] { opacity: 1; outline: 4px solid var(--accent); outline-offset: 4px; }
 body:has(.ledger [data-for="t1_s01_n09_i00"]:is(:hover, :focus-visible)) .frame[data-frame="t1_s01_n09_i00"] { opacity: 1; outline: 4px solid var(--accent); outline-offset: 4px; }
 body:has(.ledger [data-for="t1_s01_n00_i20"]:is(:hover, :focus-visible)) .frame[data-frame="t1_s01_n00_i20"] { opacity: 1; outline: 4px solid var(--accent); outline-offset: 4px; }
 body:has(.ledger [data-for="t1_s09_n00_i00"]:is(:hover, :focus-visible)) .frame[data-frame="t1_s09_n00_i00"] { opacity: 1; outline: 4px solid var(--accent); outline-offset: 4px; }
-body:has(.ledger [data-for="t1_s01_n00_i00"]:is(:hover, :focus-visible)) .frame[data-frame="t1_s01_n00_i00"] { opacity: 1; outline: 4px solid var(--accent); outline-offset: 4px; }
 
 .results { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
 .results > h2 { grid-column: 1 / 6; font-size: var(--s-l); line-height: 1.15; align-self: center; }
@@ -164,7 +164,7 @@ body:has(.ledger [data-for="t1_s01_n00_i00"]:is(:hover, :focus-visible)) .frame[
     </div>
     <dl class="facts">
       <div class="reveal" style="--i:3"><dt>1 brain</dt><dd class="soft">BrainWeb’s simulated normal adult brain, 181 × 217 × 181 voxels of 1 mm.</dd></div>
-      <div class="reveal" style="--i:4"><dt>10 Scans</dt><dd class="soft">Each differs from the clean Baseline Scan in exactly one setting.</dd></div>
+      <div class="reveal" style="--i:4"><dt>10 Scans</dt><dd class="soft">The clean Baseline Scan and 9 more, each changed in exactly one setting.</dd></div>
       <div class="reveal" style="--i:5"><dt>0 patients</dt><dd class="soft">Every image is simulated. No one was scanned.</dd></div>
       <div class="reveal" style="--i:6"><dt>Rules first</dt><dd class="soft">How to measure was committed to git before any real data was analysed.</dd></div>
     </dl>
@@ -244,7 +244,7 @@ body:has(.ledger [data-for="t1_s01_n00_i00"]:is(:hover, :focus-visible)) .frame[
 </svg>
     </div>
     <ul class="verdicts">
-      <li class="reveal" style="--i:0"><b>H1 noise: Supported</b><span class="soft">CNR fell and NRMSE rose at every step from 0% to 9%.</span></li><li class="reveal" style="--i:1"><b>H2 thickness: Supported</b><span class="soft">Pure-tissue voxels fell from 1,076,350 at 1 mm to 52,331 at 9 mm. CNR fell too; its direction was not predicted.</span></li><li class="reveal" style="--i:2"><b>H3 non-uniformity: Supported</b><span class="soft">20% non-uniformity lowered CNR from 12.1 to 7.0.</span></li>
+      <li class="reveal" style="--i:0"><b>H1 noise: Supported</b><span class="soft">CNR fell and NRMSE rose at every step from 0% to 9%.</span></li><li class="reveal" style="--i:1"><b>H2 thickness: Supported</b><span class="soft">Pure gray and white matter fell from 1,076 mL at 1 mm to 471 mL at 9 mm, 56% less (judged by volume, a choice made after the results; see Deviations). CNR fell too; its direction was not predicted.</span></li><li class="reveal" style="--i:2"><b>H3 non-uniformity: Supported</b><span class="soft">20% non-uniformity lowered CNR from 12.1 to 7.0.</span></li>
     </ul>
   </section>
 

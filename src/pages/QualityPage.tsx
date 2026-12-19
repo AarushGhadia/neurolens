@@ -64,7 +64,10 @@ export default function QualityPage() {
     ? `At 9% noise the gray–white contrast-to-noise ratio falls from ${formatMetric(base.cnr, 1)} to ${formatMetric(worst.cnr, 1)}, about a ${fmtNum((1 - worst.cnr / base.cnr) * 100, 0)}% drop.`
     : null
 
+  // Bumped on every Scan choice and reset, so an approximation still being made then is dropped (Review Focus 1).
+  const [choiceNo, setChoiceNo] = useState(0)
   const reset = () => {
+    setChoiceNo((n) => n + 1)
     setChoice(DEFAULT_COMPARISON)
     setPlane('axial')
     setShowing('baseline')
@@ -74,7 +77,7 @@ export default function QualityPage() {
     pair.current?.resetZoom()
     if (extent) pair.current?.centre(extent.map(([lo, hi]) => (lo + hi) / 2) as [number, number, number])
   }
-  const select = (id: string) => { setChoice(id); setApprox(null); if (phone) setShowing('comparison') }
+  const select = (id: string) => { setChoiceNo((n) => n + 1); setChoice(id); setApprox(null); if (phone) setShowing('comparison') }
   const selectedNoise = approx ? -1 : noiseRows.findIndex((r) => r.asset_id === comparison?.id)
 
   return (
@@ -93,7 +96,7 @@ export default function QualityPage() {
             <div className="lab-side">
               <ComparisonSelector entries={catalogue} value={approx ? '' : comparison?.id ?? ''} onSelect={select} />
               {webgl && baseline && wmMap && (
-                <ApproximationPanel scanUrl={dataUrl(baseline)} wmUrl={dataUrl(wmMap)} active={approx !== null}
+                <ApproximationPanel scanUrl={dataUrl(baseline)} wmUrl={dataUrl(wmMap)} active={approx !== null} choice={choiceNo}
                   onShow={(a) => { setApprox(a); if (phone) setShowing('comparison') }} onClear={() => setApprox(null)} />
               )}
             </div>

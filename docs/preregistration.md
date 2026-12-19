@@ -83,4 +83,8 @@ These are predictions to test, and they may be wrong. Results that go against th
 
 ## Deviations
 
-None yet.
+Choices made after these rules were committed, recorded here so every one can be checked. Times are git commit times on 2026-12-18.
+
+1. **H2 is also judged on pure-tissue volume (added after the results were seen).** The rule above says H2 is supported if thicker slices leave fewer voxels that are at least 90% gray or white matter. Grid size alone meets that: a 9 mm grid has about a ninth as many voxels as a 1 mm grid. So the Findings page (commit e5414fd, 18:09, after the results in 912cadb at 17:05) also reports pure gray and white matter **volume**, voxels × voxel volume, which removes that confound: 1,076 mL at 1 mm against 471 mL at 9 mm, 56% less. H2 is reported as supported on both. The volume criterion was not pre-registered.
+2. **"Cortical regions" for the atlas gate (R7, Gate 2).** The rule did not list which AAL3 regions count as cortical. The code excludes the cerebellum, vermis, thalamus, caudate, putamen, pallidum, nucleus accumbens, ventral tegmental area, substantia nigra, red nucleus, locus coeruleus and raphe nuclei, and keeps the hippocampus and amygdala, which BrainWeb labels as gray matter. This list was fixed in commit 0f07fec (19:37), before the gate was run (e1854c4, 19:44). The result was 84.0% against the 85% threshold, close enough that a different list could change the outcome; the atlas was not shipped.
+3. **"Exactly the same grid" for the atlas gate (R7, Gate 1).** BrainWeb's converted files store their axes in the order z, y, x and AAL3 in x, y, z. Both are reoriented to the nearest standard orientation before their grids are compared. That is a lossless transpose or flip, not the resampling R7 forbids. This was also fixed in 0f07fec, before the gate ran.

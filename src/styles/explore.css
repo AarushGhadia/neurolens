@@ -53,6 +53,10 @@ input[type="range"]:disabled { opacity: .4; }
 .viewer-overlay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 24px; color: var(--muted); background: rgba(0, 0, 0, .78); }
 .viewer-overlay[role="status"] { background: #000; }
 .viewer-overlay[role="alert"] { color: var(--text); }
+/* Over a drawn Scan: a strip along the foot of the stage, so the Scan stays in view. */
+.viewer-strip { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 14px; color: var(--text); background: rgba(0, 0, 0, .78); }
+.viewer-strip p { margin: 0; }
 .no-webgl { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; padding: 32px; max-width: 60ch; margin: 0 auto; font-size: 15px; }
 .no-webgl p { margin: 0; }
 .no-webgl a, .inline-panel a { color: var(--text); }

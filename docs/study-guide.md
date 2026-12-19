@@ -87,7 +87,11 @@ This one is yours to answer in your own words. Some directions to think about:
 
 ### Pure-tissue voxel counts
 
-These count the voxels that are at least 90% one tissue. Thick slices mix tissues, so fewer voxels are pure: about 1.08 million pure gray and white voxels at 1 mm, but only about 52,000 at 9 mm. That is part of why thick slices hurt.
+These count the voxels that are at least 90% one tissue. Thick slices mix tissues, so less of the brain is pure.
+
+Be careful with the raw counts. At 1 mm there are about 1.08 million pure gray and white voxels, and at 9 mm only about 52,000. But a 9 mm grid has only about a ninth as many voxels in total, so most of that drop is just bigger boxes, not more mixing. The fair comparison is volume: voxels × the volume of one voxel. Pure gray and white matter fill 1,076 mL at 1 mm and 471 mL at 9 mm, 56% less. That drop is the mixing, and it is part of why thick slices hurt.
+
+If a reviewer asks "how many voxels does a 9 mm grid even have?", this is the answer, and it is why NeuroLens shows volume beside the counts. Judging H2 on volume was added after the results were seen, and the pre-registration's Deviations section says so.
 
 ---
 
@@ -115,7 +119,7 @@ These count the voxels that are at least 90% one tissue. Thick slices mix tissue
 ## Part 5. The results in plain words
 
 - **Noise (H1, supported):** as noise went from 0% to 9%, CNR fell at every step (12.1 → 11.0 → 7.0 → 4.7 → 3.5 → 2.8), and NRMSE rose at every step (0 → 0.121). At 9% noise, CNR is about 77% lower than in the clean scan.
-- **Slice thickness (H2, supported):** thicker slices left far fewer pure-tissue voxels. CNR also fell (12.1 at 1 mm, then 5.7, 4.5 and 3.4 at 3, 5 and 9 mm). The direction wasn't predicted in advance, so it is reported as an observation, not a confirmed prediction.
+- **Slice thickness (H2, supported):** thicker slices left less pure tissue: 1,076 mL of pure gray and white matter at 1 mm, 471 mL at 9 mm. CNR also fell (12.1 at 1 mm, then 5.7, 4.5 and 3.4 at 3, 5 and 9 mm). The direction wasn't predicted in advance, so it is reported as an observation, not a confirmed prediction.
 - **Non-uniformity (H3, supported):** 20% intensity non-uniformity cut CNR from 12.1 to 7.0, even with no noise at all. Uneven brightness across the head means the same tissue looks different in different places.
 
 ---
@@ -141,7 +145,7 @@ Yes, and the project says so. The noise levels are repeated conditions of the sa
 - The rules were fixed before the data was analysed.
 
 **What surprised you?**
-Yours to answer. Possible candidates: that non-uniformity alone, with zero noise, cut CNR almost in half; or that the atlas missed the threshold by just 1%.
+Yours to answer. Possible candidates: that non-uniformity alone, with zero noise, cut CNR by about two-fifths (42%); or that the atlas missed the threshold by just 1%.
 
 **Why didn't thin slices fix everything? What's the trade-off?**
 Thinner slices reduce partial-volume mixing, but on a real scanner they take longer and collect less signal per voxel, which means more noise. NeuroLens tests each effect separately, but in a real scanner they pull against each other.

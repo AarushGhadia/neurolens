@@ -20,27 +20,33 @@ interface Props {
   scanUrl: string
   wmUrl: string
   active: boolean
+  /** Changes whenever a Scan is chosen or the page is reset: an approximation started before that is dropped. */
+  choice: number
   onShow: (a: Approximation) => void
   onClear: () => void
 }
 
 /** FR-311: rough, clearly labelled imitations made from the Baseline Scan in a Web Worker. Never measured. */
-export function ApproximationPanel({ scanUrl, wmUrl, active, onShow, onClear }: Props) {
+export function ApproximationPanel({ scanUrl, wmUrl, active, choice, onShow, onClear }: Props) {
   const [kind, setKind] = useState<ApproxKind>('noise')
   const [amounts, setAmounts] = useState<Record<ApproxKind, number>>({ noise: 5, blur: 5, inu: 20 })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const alive = useRef(true)
   useEffect(() => () => { alive.current = false }, [])
+  const latest = useRef(choice)
+  latest.current = choice
   const k = KINDS.find((x) => x.kind === kind)!
   const amount = amounts[kind]
 
   const run = async () => {
     setBusy(true)
     setError(null)
+    const startedAt = latest.current
     try {
       const r = await approximate({ scanUrl, wmUrl, kind, amount, seed: 1 })
-      if (alive.current) onShow({ url: r.url, label: describe(kind, amount, r.sigma) })
+      // Review Focus 1: a Scan chosen while this was being made wins; the late approximation is discarded.
+      if (alive.current && latest.current === startedAt) onShow({ url: r.url, label: describe(kind, amount, r.sigma) })
       else URL.revokeObjectURL(r.url)
     } catch (e) {
       if (alive.current) setError(e instanceof Error ? e.message : String(e))

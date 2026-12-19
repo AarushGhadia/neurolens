@@ -28,7 +28,7 @@ The Baseline Scan is T1-weighted, 1 mm slices, 0% noise and 0% intensity non-uni
 | INU 20% | 6.97 | 0.050 |
 
 - **H1 (noise):** supported. CNR fell and NRMSE rose at every step.
-- **H2 (thickness):** supported. Pure-tissue voxels fell from about 1.08 million at 1 mm to about 52,000 at 9 mm. Thickness changed CNR too, though its direction was not predicted: it fell.
+- **H2 (thickness):** supported. The volume of pure gray and white matter (voxels at least 90% one tissue) fell from 1,076 mL at 1 mm to 471 mL at 9 mm, 56% less. The raw voxel counts fall much further (about 1.08 million to 52,000), but most of that is only because a 9 mm grid has about a ninth as many voxels, so volume is the fair comparison. Judging H2 on volume was added after the results were seen; see Deviations in `docs/preregistration.md`. Thickness changed CNR too, though its direction was not predicted: it fell.
 - **H3 (INU):** supported. CNR fell from 12.1 to 7.0.
 
 All of this is one simulated brain. These are repeated conditions of the same model, not independent subjects, so there is no significance test and no claim about any person or disease.

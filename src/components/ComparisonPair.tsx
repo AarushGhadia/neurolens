@@ -75,7 +75,7 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
   const a = useRef<ViewerHandle>(null)
   const b = useRef<ViewerHandle>(null)
   const [locs, setLocs] = useState<Record<Which, ViewerLocation | null>>({ baseline: null, comparison: null })
-  const [states, setStates] = useState<Record<Which, { s: ViewerState; err?: string }>>({ baseline: { s: 'loading' }, comparison: { s: 'loading' } })
+  const [states, setStates] = useState<Record<Which, { s: ViewerState; err?: string; drawn?: boolean }>>({ baseline: { s: 'loading' }, comparison: { s: 'loading' } })
   const [attempt, setAttempt] = useState(0)
   const lastMm = useRef<[number, number, number] | null>(null)
 
@@ -97,7 +97,7 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
       if (other && at && at.some((v, i) => Math.abs(v - loc.mm[i]) > 1e-3)) other.setCrosshairPos(loc.mm)
     }
   }
-  const stated = (w: Which) => (s: ViewerState, err?: string) => setStates((p) => ({ ...p, [w]: { s, err } }))
+  const stated = (w: Which) => (s: ViewerState, err?: string, drawn?: boolean) => setStates((p) => ({ ...p, [w]: { s, err, drawn } }))
 
   // Link the two viewers once both have a Scan; re-sync the comparison whenever it loads a new one.
   useEffect(() => {
@@ -122,7 +122,8 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
     resetZoom: () => a.current?.resetZoom(),
   }), [])
 
-  const retry = () => setAttempt((n) => n + 1)
+  // Retry reloads on the same viewer, keeping the last good Scan drawn; a viewer that cannot (lost context) is rebuilt.
+  const retry = (h: typeof a) => () => { if (!h.current?.retry()) setAttempt((n) => n + 1) }
 
   if (single) {
     const asset = showing === 'baseline' ? baseline : compAsset
@@ -134,7 +135,7 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
             <MriViewer key={attempt} ref={a} volumes={showing === 'baseline' ? vol(baseline) : compVol} view={plane}
               label={approx ? 'Browser Approximation' : `${showing} Scan`}
               onLocation={located(showing)} onState={stated('baseline')} />
-            <ViewerOverlay state={states.baseline.s} error={states.baseline.err} onRetry={retry} />
+            <ViewerOverlay state={states.baseline.s} error={states.baseline.err} drawn={states.baseline.drawn} onRetry={retry(a)} />
           </Suspense>
         </Pane>
       </div>
@@ -152,14 +153,14 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
         <Suspense fallback={<div className="viewer-overlay" role="status">Loading the viewer…</div>}>
           <MriViewer key={`a${attempt}`} ref={a} volumes={vol(baseline)} view={plane} label="Baseline Scan"
             onLocation={located('baseline')} onState={stated('baseline')} />
-          <ViewerOverlay state={states.baseline.s} error={states.baseline.err} onRetry={retry} />
+          <ViewerOverlay state={states.baseline.s} error={states.baseline.err} drawn={states.baseline.drawn} onRetry={retry(a)} />
         </Suspense>
       </Pane>
       <Pane which="comparison" asset={compAsset} plane={plane} loc={locs.comparison} approximation={approximation}>
         <Suspense fallback={<div className="viewer-overlay" role="status">Loading the viewer…</div>}>
           <MriViewer key={`b${attempt}`} ref={b} volumes={compVol} view={plane} label={approximation ? 'Browser Approximation' : 'Comparison Scan'} snap={false}
             onLocation={located('comparison')} onState={stated('comparison')} />
-          <ViewerOverlay state={states.comparison.s} error={states.comparison.err} onRetry={retry} />
+          <ViewerOverlay state={states.comparison.s} error={states.comparison.err} drawn={states.comparison.drawn} onRetry={retry(b)} />
         </Suspense>
       </Pane>
       {wiping && <div className="wipe-line" aria-hidden="true" />}

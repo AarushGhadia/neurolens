@@ -88,12 +88,15 @@ ledger = "\n".join([
 
 pure1 = rows[BASE]["n_gm_voxels"] + rows[BASE]["n_wm_voxels"]
 pure9 = rows["t1_s09_n00_i00"]["n_gm_voxels"] + rows["t1_s09_n00_i00"]["n_wm_voxels"]
+# Pure gray and white matter volume (mL): a 9 mm grid has about a ninth as many voxels, so counts alone overstate the drop.
+ml1 = pure1 * rows[BASE]["thickness_mm"] / 1000
+ml9 = pure9 * rows["t1_s09_n00_i00"]["thickness_mm"] / 1000
 noise_ok = all(rows[a]["cnr"] > rows[b]["cnr"] for a, b in zip(NOISE, NOISE[1:])) and \
     all(rows[a]["nrmse"] < rows[b]["nrmse"] for a, b in zip(NOISE, NOISE[1:]))
 verdicts = [
     ("H1 noise", "Supported" if noise_ok else "Not supported", "CNR fell and NRMSE rose at every step from 0% to 9%."),
-    ("H2 thickness", "Supported" if pure9 < pure1 else "Not supported",
-     f"Pure-tissue voxels fell from {pure1:,} at 1 mm to {pure9:,} at 9 mm. CNR fell too; its direction was not predicted."),
+    ("H2 thickness", "Supported" if ml9 < ml1 else "Not supported",
+     f"Pure gray and white matter fell from {ml1:,.0f} mL at 1 mm to {ml9:,.0f} mL at 9 mm, {100 * (1 - ml9 / ml1):.0f}% less (judged by volume, a choice made after the results; see Deviations). CNR fell too; its direction was not predicted."),
     ("H3 non-uniformity", "Supported" if rows[INU]["cnr"] < rows[BASE]["cnr"] else "Not supported",
      f"20% non-uniformity lowered CNR from {cnr(BASE, 1)} to {cnr(INU, 1)}."),
 ]
@@ -274,7 +277,7 @@ body:has(.ledger [data-for]:is(:hover, :focus-visible)) .frame {{ opacity: .3; }
     </div>
     <dl class="facts">
       <div class="reveal" style="--i:3"><dt>1 brain</dt><dd class="soft">BrainWeb’s simulated normal adult brain, 181 × 217 × 181 voxels of 1 mm.</dd></div>
-      <div class="reveal" style="--i:4"><dt>{len(rows)} Scans</dt><dd class="soft">Each differs from the clean Baseline Scan in exactly one setting.</dd></div>
+      <div class="reveal" style="--i:4"><dt>{len(rows)} Scans</dt><dd class="soft">The clean Baseline Scan and {len(rows) - 1} more, each changed in exactly one setting.</dd></div>
       <div class="reveal" style="--i:5"><dt>0 patients</dt><dd class="soft">Every image is simulated. No one was scanned.</dd></div>
       <div class="reveal" style="--i:6"><dt>Rules first</dt><dd class="soft">How to measure was committed to git before any real data was analysed.</dd></div>
     </dl>

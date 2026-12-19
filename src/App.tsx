@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { PageBoundary } from './components/PageBoundary'
 import { Shell } from './components/Shell'
 import { BASELINE_ID, loadWebManifest, warmScan } from './lib/manifest'
 import { parseRoute, useRoute, type Route } from './lib/router'
@@ -30,9 +31,11 @@ export function App() {
   const Page = PAGES[route]
   return (
     <Shell route={route}>
-      <Suspense fallback={<p className="status" role="status">Loading…</p>}>
-        <Page />
-      </Suspense>
+      <PageBoundary key={route}>
+        <Suspense fallback={<p className="status" role="status">Loading…</p>}>
+          <Page />
+        </Suspense>
+      </PageBoundary>
     </Shell>
   )
 }

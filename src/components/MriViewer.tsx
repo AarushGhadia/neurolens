@@ -3,11 +3,13 @@ import NiiVue, {
 } from '@niivue/niivue/webgl2'
 import { useEffect, useImperativeHandle, useRef, useState, type KeyboardEvent, type Ref } from 'react'
 import { warmedBlobUrl } from '../lib/manifest'
+import { CONTEXT_LOST } from '../lib/viewerErrors'
 
 export type Plane = 'axial' | 'coronal' | 'sagittal'
 export type SliceView = Plane | 'multiplanar' | 'render'
 export type Axis = 0 | 1 | 2 // world x (sagittal), y (coronal), z (axial)
 export type ViewerState = 'loading' | 'ready' | 'error'
+let created = 0 // viewers created on this page; a viewer shows its number as data-mounts (tests check Retry keeps it)
 
 export interface ViewVolume {
   url: string
@@ -31,6 +33,8 @@ export interface ViewerHandle {
   resetZoom(): void
   /** The underlying NiiVue instance, for linking viewers. */
   instance(): NiiVue | null
+  /** Load the wanted volumes again on this same viewer, keeping what is drawn. False when the viewer must be rebuilt. */
+  retry(): boolean
 }
 
 export const ZOOM_MIN = 1
@@ -57,7 +61,8 @@ interface Props {
   view: SliceView
   label: string
   onLocation?: (loc: ViewerLocation) => void
-  onState?: (state: ViewerState, error?: string) => void
+  /** `drawn` is true while an earlier Scan is still on the canvas (so a status need not cover it). */
+  onState?: (state: ViewerState, error?: string, drawn?: boolean) => void
   /** Snap the crosshair to voxel centres (off for a viewer that follows another in world mm). */
   snap?: boolean
   ref?: Ref<ViewerHandle>
@@ -81,8 +86,11 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
   const [overlays, setOverlays] = useState(0)
   const [loadedUrl, setLoadedUrl] = useState('')
   const [zoom, setZoom] = useState(1)
+  const [mountNo] = useState(() => ++created)
+  const drawn = useRef(false)
+  const lost = useRef(false)
 
-  const report = (s: ViewerState, err?: string) => { setState(s); cb.current.onState?.(s, err) }
+  const report = (s: ViewerState, err?: string) => { setState(s); cb.current.onState?.(s, err, drawn.current) }
 
   // Create the viewer once per mount.
   useEffect(() => {
@@ -105,6 +113,14 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       volumeOverlayColorBlend: OVERLAY_COLOR_BLEND.OVER,
     })
     let alive = true
+    // A lost context leaves a blank canvas: say so, so Retry appears (it rebuilds the viewer on a fresh context).
+    const onLost = (e: Event) => {
+      e.preventDefault()
+      lost.current = true
+      drawn.current = false
+      report('error', CONTEXT_LOST)
+    }
+    canvas.addEventListener('webglcontextlost', onLost)
     nv.addEventListener('locationChange', (e) => {
       const d = e.detail
       const v = d.values?.[0]?.value
@@ -123,6 +139,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
     }, (err) => alive && report('error', String(err)))
     return () => {
       alive = false
+      canvas.removeEventListener('webglcontextlost', onLost)
       nvRef.current = null
       loaded.current = []
       setAttached(false)
@@ -147,6 +164,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       url: v.url, name: v.name, colormap: v.colormap ?? 'gray', opacity: v.opacity ?? 1,
       calMin: v.calMin, calMax: v.calMax, isTransparentBelowCalMin: overlay ? true : undefined,
     })
+    const before = loaded.current
     try {
       if (loaded.current[0] !== want[0].url) {
         report('loading')
@@ -186,10 +204,12 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       }
       setOverlays(loaded.current.length - 1)
       setLoadedUrl(loaded.current[0])
+      drawn.current = true
       report('ready')
     } catch (err) {
-      loaded.current = []
-      setOverlays(0)
+      // NiiVue's loadVolumes is all-or-nothing: a failed new Scan leaves the previous volumes drawn.
+      if (loaded.current.length === 0) loaded.current = before
+      setOverlays(Math.max(0, loaded.current.length - 1))
       report('error', err instanceof Error ? err.message : String(err))
     }
   }
@@ -230,6 +250,12 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       if (nvRef.current) nvRef.current.pan2Dxyzmm = [0, 0, 0, 1]
     },
     instance: () => nvRef.current,
+    retry() {
+      if (!nvRef.current || lost.current) return false
+      queue.current = queue.current.then(() => reconcile()).catch(() => undefined)
+      return true
+    },
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [])
 
   function onKeyDown(e: KeyboardEvent) {
@@ -256,6 +282,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       data-loaded={loadedUrl}
       data-slice={view}
       data-zoom={zoomText(zoom)}
+      data-mounts={mountNo}
       tabIndex={0}
       role="group"
       aria-label={`${label}. Arrow keys move through slices.`}
