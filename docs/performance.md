@@ -8,6 +8,7 @@ Measured 2026-12-18 on branch `build/neurolens-v1`. Every check below is a scrip
 
 **Result:** median **2.32 s** over three cold loads (2.29, 2.32 and 3.05 s; in an earlier run 2.29, 2.33 and 2.74 s). The latest numbers are in `docs/performance.json`, which the test rewrites.
 
+- **Live site:** on 2026-12-18, against https://aarushghadia.com/neurolens/ over the real internet with the same throttling: median **2.42 s** (3.27, 2.42 and 2.41 s). The live server sends the Scans unchanged (`application/octet-stream`, 3.83 MB, cached for a year). `manifest.json` revalidates on every visit.
 - **How it is measured:** `tests/e2e/perf.spec.ts` in Chromium with software WebGL (SwiftShader). It sets Chrome DevTools network throttling (20 Mbps down, 40 ms latency), clears the cache, and times from navigation start until the viewer reports the Scan drawn. It also checks the canvas is not blank.
 - **Why the median of three, run alone:** one load on a shared machine varies by about ±0.15 s. Run alongside the other tests, which also render WebGL in software, the same page measured over 5 s. So the test has its own Playwright project that starts only after every other test has finished.
 - **What made it fast:**

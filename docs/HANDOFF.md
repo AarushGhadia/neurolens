@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–17 complete; Task 18 prepared locally and **waiting for the user's approval to push the website repo**.
+**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–18 complete; **NeuroLens is live at https://aarushghadia.com/neurolens/**. Next is Task 19 (docs).
 
 ## Where things stand
 
@@ -27,14 +27,8 @@
   - AC-18 fresh-clone reproduction: passes with a difference of 0.
 
   Timing tests need an idle machine: check `uptime` first.
-- **Task 18 (BASE 45f40f2), waiting for approval.** In `../AarushGhadia.com`, uncommitted:
-  - `app/public/neurolens/` (copy of `dist/`, 88 MB)
-  - `app/src/data/research.ts` (entry 02)
-  - `app/public/home/thumbs/neurolens.webp`
-  - `netlify.toml` headers: immutable caching only for content-hashed files, plus octet-stream for `.nii.gz`
-
-  The site builds, and 42 e2e tests pass against it. Open question for the user: as a research entry with a link, NeuroLens also shows in the homepage Writing shelf as a "Paper". The alternative is to move it to `builds.ts`. After approval: commit, push with the gh auth switch method, check that the Netlify deploy is `ready`, run the smoke tests against the live URL, and record the live performance in `docs/performance.md`.
-- **Deploy details:** Task 18 It must include the Netlify `_headers` for `/neurolens/data/*` and `/neurolens/assets/*`: `Cache-Control: public, max-age=31536000, immutable`, plus `Content-Type: application/octet-stream` for `*.nii.gz`, so no `Content-Encoding` is added. Ask before pushing to the website repo. Then Task 19 docs, then the final whole-branch review.
+- **Done: Task 18.** Live at https://aarushghadia.com/neurolens/ (site commit 065821f, Netlify deploy ready). The homepage lists it in `research.ts` (the user kept it there, so it also shows as a working paper in Writing). The live headers were checked. 42 e2e tests pass against the live URL, and the live cold load has a median of 2.42 s. **To update the live site:** build, run `node scripts/check_dist.mjs`, `rsync -a --delete dist/ ../AarushGhadia.com/app/public/neurolens/`, then commit and push the site repo. Ask the user first; approval is needed for each push.
+- **Next:** Task 19 (README, poster, video, study guide), then the final whole-branch review, then finishing-a-development-branch (ask before merging into main).
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
 - **App commands:**
   - `npm run build` builds into `dist/`. It copies `public/data`, so run `scripts/export_web.py` first.
@@ -60,7 +54,7 @@
 
 1. ~~The P2 subject downloads (Task 15).~~ Approved 2026-12-18.
 2. ~~The AAL3 atlas download (Task 16).~~ Approved 2026-12-18.
-3. Any push to the website repo `AarushGhadia/aarushghadia.com` (Task 18).
+3. Any push to the website repo `AarushGhadia/aarushghadia.com`. The first deploy was approved and pushed on 2026-12-18; ask again for every later push.
 4. Merging `build/neurolens-v1` into `main`.
 
 Routine pushes to `AarushGhadia/neurolens` are pre-approved. To push, run `gh auth switch -h github.com -u AarushGhadia`, then `git -c credential.helper='!gh auth git-credential' push`, then switch back with `gh auth switch -h github.com -u vishalghadia`.
