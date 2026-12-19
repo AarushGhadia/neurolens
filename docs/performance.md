@@ -10,6 +10,8 @@ Measured 2026-12-18 and 2026-12-19 on the code now on `main`. Every check below 
 
 **The first load in every set is slower and twice went over the budget** (3.14 s and 3.05 s; 2.74 s in the other set). The later loads in a set start with the browser and the test server already running. So the 3 s budget is met by the median, not by every single load.
 
+A further run on 2026-12-19, while other programs kept the machine heavily loaded (load average 34 to 88), still met the budget: 3.52, 2.42 and 2.38 s, median 2.42 s. Again the first load was the slow one.
+
 - **Live site:** on 2026-12-18, against https://aarushghadia.com/neurolens/ over the real internet with the same throttling: median **2.42 s** (3.27, 2.42 and 2.41 s); the first load was again the slowest and over 3 s. The live server sends the Scans unchanged (`application/octet-stream`, 3.83 MB, cached for a year). `manifest.json` revalidates on every visit.
 - **How it is measured:** `tests/e2e/perf.spec.ts` in Chromium with software WebGL (SwiftShader). It sets Chrome DevTools network throttling (20 Mbps down, 40 ms latency), clears the cache, and times from navigation start until the viewer reports the Scan drawn. It also checks the canvas is not blank.
 - **Why the median of three, run alone:** one load on a shared machine varies by about ±0.15 s. Run alongside the other tests, which also render WebGL in software, the same page measured over 5 s. So the test has its own Playwright project that starts only after every other test has finished.
@@ -66,6 +68,7 @@ The new `results/metrics.json` equals the committed one: 10 rows and 17 numbers,
 
 ## Test totals
 
-- Vitest: 48 passed.
-- pytest: all passed.
-- Playwright: 102 passed, 21 skipped. Skipped tests are ones that run on only one of the desktop and phone projects.
+On 2026-12-19, after the deferred-minor fixes:
+- Vitest: 54 passed.
+- pytest: 74 passed.
+- Playwright: 117 passed, 24 skipped, 0 failed. The skipped tests run on only one of the desktop and phone projects (or only when asked, such as the demo video). Every browser test now runs under the site's Content Security Policy.
