@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, **Tasks 1–19 complete, final review done and fixed, merged into main**. **NeuroLens is live at https://aarushghadia.com/neurolens/**, but the live copy predates the final-review fixes (commit bd95ea0). Redeploy only with the user's approval.
+**Read this first in any new session.** Last updated: 2026-12-18, **Tasks 1–19 complete, final review done and fixed, merged into main**. **NeuroLens is live at https://aarushghadia.com/neurolens/** with the final-review fixes (site commit c2b1d30, deployed 2026-12-18; 51 live e2e tests passed, 3 skipped). Every later website push needs the user's approval.
 
 ## Where things stand
 
@@ -47,7 +47,7 @@
   - the video's end cards carry the six citations
 
   Suite: vitest 48/48, pytest all pass, e2e 110 passed / 24 skipped. Deferred minors are listed in the ledger (`Final: minor (deferred)`).
-- **Open questions for the user:** redeploy the fixed build to the website (needs a website push), and whether to install Playwright WebKit for an iPhone test project (a new download).
+- **Open question for the user:** whether to install Playwright WebKit for an iPhone test project (a new download). The fixed build was redeployed with approval on 2026-12-18 (site c2b1d30).
 - **(old) Next:** the final whole-branch review. Use `review-package` from the subagent-driven-development scripts with merge-base `git merge-base main HEAD`, and a fresh reviewer on the most capable model following code-reviewer.md. Fix Critical/Important findings with TDD, then use finishing-a-development-branch. Ask before merging into main.
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
 - **App commands:**
