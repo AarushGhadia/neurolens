@@ -11,11 +11,15 @@ import { ZoomControls } from '../components/ZoomControls'
 import { fmtNum } from '../lib/format'
 import { gridMismatch, sameSpace, worldExtent } from '../lib/geometry'
 import { modelName } from '../lib/labels'
-import { BASELINE_ID, dataUrl, loadWebManifest, type WebAsset } from '../lib/manifest'
+import { BASELINE_ID, dataUrl, loadWebManifest, warmScan, type WebAsset } from '../lib/manifest'
 import { hasWebGL2 } from '../lib/webgl'
 import { usePhone } from '../lib/usePhone'
 
-const MriViewer = lazy(() => import('../components/MriViewer'))
+// Start the network work as soon as this page's code arrives, before the first render: the viewer's code, the
+// manifest and the Baseline Scan download in parallel instead of one after another (NFR: drawn within 3 s).
+const viewerModule = import('../components/MriViewer')
+const MriViewer = lazy(() => viewerModule)
+loadWebManifest().then((all) => { const b = all.find((a) => a.id === BASELINE_ID); if (b) warmScan(b) }, () => {})
 
 const AXES: { axis: Axis; plane: string; letter: 'x' | 'y' | 'z' }[] = [
   { axis: 2, plane: 'Axial', letter: 'z' },

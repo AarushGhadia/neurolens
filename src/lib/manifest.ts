@@ -24,10 +24,24 @@ export interface WebAsset {
 
 export const BASELINE_ID = 't1_s01_n00_i00'
 
-export async function loadWebManifest(): Promise<WebAsset[]> {
-  const res = await fetch(`${import.meta.env.BASE_URL}data/manifest.json`)
-  if (!res.ok) throw new Error(`Could not load the data manifest (HTTP ${res.status})`)
-  return res.json()
+let pending: Promise<WebAsset[]> | null = null
+
+/** The display manifest, fetched once and shared; a failed fetch is forgotten so "Try again" refetches. */
+export function loadWebManifest(): Promise<WebAsset[]> {
+  pending ??= fetch(`${import.meta.env.BASE_URL}data/manifest.json`).then((res) => {
+    if (!res.ok) throw new Error(`Could not load the data manifest (HTTP ${res.status})`)
+    return res.json() as Promise<WebAsset[]>
+  }).catch((e) => { pending = null; throw e })
+  return pending
+}
+
+/** Start downloading a Scan so the viewer finds it in the HTTP cache (or in flight) when it asks. */
+const warmed = new Set<string>()
+export function warmScan(a: WebAsset): void {
+  const url = dataUrl(a)
+  if (warmed.has(url)) return
+  warmed.add(url)
+  fetch(url).then((r) => r.arrayBuffer()).catch(() => warmed.delete(url))
 }
 
 export function dataUrl(a: WebAsset): string {

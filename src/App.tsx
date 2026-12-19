@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { Shell } from './components/Shell'
-import { useRoute, type Route } from './lib/router'
+import { BASELINE_ID, loadWebManifest, warmScan } from './lib/manifest'
+import { parseRoute, useRoute, type Route } from './lib/router'
 import './styles/shell.css'
 import './styles/explore.css'
 import './styles/quality.css'
@@ -15,6 +16,13 @@ const PAGES: Record<Route, ReturnType<typeof lazy>> = {
   findings: lazy(() => import('./pages/FindingsPage')),
   about: lazy(() => import('./pages/AboutPage')),
   report: lazy(() => import('./pages/ReportPage')),
+}
+
+// A visit that opens on Explore Brain starts its three big downloads now, side by side, before the first render:
+// the viewer's code, the manifest and the Baseline Scan (NFR: Baseline drawn within 3 s at 20 Mbps).
+if (typeof location !== 'undefined' && parseRoute(location.hash) === 'explore') {
+  void import('./components/MriViewer').catch(() => {})
+  loadWebManifest().then((all) => { const b = all.find((a) => a.id === BASELINE_ID); if (b) warmScan(b) }, () => {})
 }
 
 export function App() {
