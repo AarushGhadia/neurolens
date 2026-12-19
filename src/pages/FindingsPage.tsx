@@ -2,6 +2,7 @@ import { BarChart } from '../components/charts/BarChart'
 import { MetricsTable } from '../components/MetricsTable'
 import { NoiseLadder } from '../components/NoiseLadder'
 import { PageHeader } from '../components/Shell'
+import { LIMITATIONS } from '../content/limitations'
 import { toCsv } from '../lib/csv'
 import { hypothesisOutcomes, pureVolumeMl, series } from '../lib/findings'
 import { fmtNum } from '../lib/format'
@@ -106,7 +107,10 @@ export default function FindingsPage() {
       <section className="finding-section stacked" aria-labelledby="table-title">
         <div className="section-head">
           <h2 id="table-title">All measurements</h2>
-          <a className="btn" href={csvHref} download="neurolens-metrics.csv">Download CSV</a>
+          <div className="section-actions">
+            <a className="btn" href={href('report')}>Printable report</a>
+            <a className="btn" href={csvHref} download="neurolens-metrics.csv">Download CSV</a>
+          </div>
         </div>
         <MetricsTable rows={[...noise, ...thick.slice(1), ...inu.slice(1)]} />
       </section>
@@ -117,10 +121,7 @@ export default function FindingsPage() {
           <p>These results describe image quality in one simulated normal brain. They say nothing about Alzheimer's disease or any person; the Alzheimer's background is in <a href={href('about')}>About &amp; Methods</a>.</p>
         </div>
         <ul className="limits">
-          <li>One simulated brain is not a population, and the noise levels are repeated conditions of the same model, not independent subjects.</li>
-          <li>There is no significance test and no clinical claim of any kind.</li>
-          <li>The metrics depend on intensity scaling, Brain Mask definition and alignment; all three were fixed before the analysis ran.</li>
-          <li>Simulated noise and non-uniformity approximate real scanner effects under BrainWeb's conditions; they are not every artifact a real scanner makes.</li>
+          {LIMITATIONS.map((l) => <li key={l}>{l}</li>)}
         </ul>
       </section>
     </>
