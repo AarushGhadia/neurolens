@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, **Tasks 1–19 complete, final review done and fixed, merged into main**. **NeuroLens is live at https://aarushghadia.com/neurolens/** with the final-review fixes (site commit c2b1d30, deployed 2026-12-18; 51 live e2e tests passed, 3 skipped). Every later website push needs the user's approval.
+**Read this first in any new session.** Last updated: 2026-12-19, **Tasks 1–19 complete, final review done and fixed, merged into main**. **NeuroLens is live at https://aarushghadia.com/neurolens/** with the final-review fixes (site commit c2b1d30, deployed 2026-12-18; 51 live e2e tests passed, 3 skipped). Every later website push needs the user's approval.
 
 ## Where things stand
 
@@ -47,6 +47,15 @@
   - the video's end cards carry the six citations
 
   Suite: vitest 48/48, pytest all pass, e2e 110 passed / 24 skipped. Deferred minors are listed in the ledger (`Final: minor (deferred)`).
+- **Manual check in Chrome (2026-12-19, live site):** every area passed with no console errors and no failed requests:
+  - Explore: T1/T2, Subject 04, 3D, tissue overlays and legend, crosshair and arrow keys
+  - Quality Lab: noise ladder, 9 mm and 9%, wipe and slider, Browser Approximation (shown as not measured)
+  - Findings: figures match `results/`
+  - About and Report: both render; the Print button was not clicked
+
+  Two notes, neither changed:
+  1. The first visit after a deploy is slow (about 5 s to the first Scan). Netlify's CDN cache hadn't stored the new file names yet; once warm, the files arrive in about 25 ms.
+  2. A mouse wheel over a viewer zooms the image rather than scrolling the page. This is by design and stated on the page, but the large Quality Lab viewer can trap a page scroll.
 - **Open question for the user:** whether to install Playwright WebKit for an iPhone test project (a new download). The fixed build was redeployed with approval on 2026-12-18 (site c2b1d30).
 - **(old) Next:** the final whole-branch review. Use `review-package` from the subagent-driven-development scripts with merge-base `git merge-base main HEAD`, and a fresh reviewer on the most capable model following code-reviewer.md. Fix Critical/Important findings with TDD, then use finishing-a-development-branch. Ask before merging into main.
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
