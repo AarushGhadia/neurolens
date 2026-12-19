@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–12 complete (Phase B done).
+**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–13 complete.
 
 ## Where things stand
 
@@ -15,7 +15,8 @@
 - **Done: Tasks 9–10.** Explore Brain (three-plane viewer, tissue overlays, geometry check) and Quality Lab (Noise Ladder, linked comparison pair, metrics, charts) are built. Both pass their e2e tests and the design gate.
 - **Done: Task 11.** Findings is built, every number on it comes from `results/metrics.json`, and H1–H3 are judged in code (`src/lib/findings.ts`).
 - **Done: Task 12.** About & Methods is built, with its content in `src/content/about.md`.
-- **Next:** Phase C. Task 13 (P1 features), then 14–16.
+- **Done: Task 13.** The P1 features are built: T1/T2/PD switch, tissue volumes, zoom (buttons, wheel and pinch), Quality wipe (same-grid Scans only), the shared-window note, and Download CSV.
+- **Next:** Task 14 (Browser Approximations and 3D), then 15 (P2 subjects; ask first) and 16 (AAL3; ask first).
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
 - **App commands:**
   - `npm run build` builds into `dist/`. It copies `public/data`, so run `scripts/export_web.py` first.
