@@ -26,3 +26,12 @@ venv/
 .DS_Store
 .idea/
 .vscode/
+
+# Design skill working files (direction.json is kept)
+.taste-skill/inspect/
+.taste-skill/before/
+.taste-skill/after/
+
+# Playwright
+test-results/
+playwright-report/

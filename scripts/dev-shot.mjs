@@ -1,0 +1,10 @@
+import { chromium } from '@playwright/test'
+const [url, out, w = '1440', h = '900'] = process.argv.slice(2)
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] })
+const p = await b.newPage({ viewport: { width: +w, height: +h } })
+await p.goto(url)
+await p.waitForSelector('[data-state="ready"]', { timeout: 30000 }).catch(() => {})
+for (const sel of (process.env.CLICK || '').split('|').filter(Boolean)) await p.getByText(sel, { exact: true }).first().click()
+await p.waitForTimeout(800)
+await p.screenshot({ path: out, fullPage: !!process.env.FULL })
+await b.close()

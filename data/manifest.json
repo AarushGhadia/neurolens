@@ -1,0 +1,1430 @@
+[
+  {
+    "id": "t1_s01_n00_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": 0,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 1mm pn0 rf0",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "t1_s01_n00_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s01_n00_i00.mnc.gz",
+    "sha256": "6145511b4caabb656a67ce018bc5ae039da89ec43dbb02cfcd33f5ff6802bbd9",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s01_n01_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": 1,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 1mm pn1 rf0",
+    "archive_member": null,
+    "priority": "P1",
+    "output_filename": "t1_s01_n01_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s01_n01_i00.mnc.gz",
+    "sha256": "278037db059f3b8e03149cd322318464c476b18298c69206ca4ee7f3a42cb3c1",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s01_n03_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": 3,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 1mm pn3 rf0",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "t1_s01_n03_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s01_n03_i00.mnc.gz",
+    "sha256": "4b4da73ab99f163f39810bc60681609cbd6fcdf50116f53ea7e250f30350d4fb",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s01_n05_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": 5,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 1mm pn5 rf0",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "t1_s01_n05_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s01_n05_i00.mnc.gz",
+    "sha256": "92eac46a8a28073eccc3893191dffaf5bf2f997eeecdf67c3ef3d1a949368c2d",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s01_n07_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": 7,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 1mm pn7 rf0",
+    "archive_member": null,
+    "priority": "P1",
+    "output_filename": "t1_s01_n07_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s01_n07_i00.mnc.gz",
+    "sha256": "09f376e7bc1a83e48c20d1102de577f04e1d9b35ad23fbfabe48561e1de43758",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s01_n09_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": 9,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 1mm pn9 rf0",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "t1_s01_n09_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s01_n09_i00.mnc.gz",
+    "sha256": "53f4416060ed2c35d1076c6d0fa1839efa2867644dfda50fb21bc080c727f0c5",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s03_n00_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 3,
+    "noise_pct": 0,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 3mm pn0 rf0",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "t1_s03_n00_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s03_n00_i00.mnc.gz",
+    "sha256": "e3089d68c1d91bc68450491a23794f049b9a33a63a6030138fbabb0c869d77ca",
+    "minc_version": "MINC1",
+    "shape": [
+      60,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      3.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s05_n00_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 5,
+    "noise_pct": 0,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 5mm pn0 rf0",
+    "archive_member": null,
+    "priority": "P1",
+    "output_filename": "t1_s05_n00_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s05_n00_i00.mnc.gz",
+    "sha256": "3a38215882084c1087ee3de7d4ece43ed5ff3a62cc46b49518a0788f87d19b07",
+    "minc_version": "MINC1",
+    "shape": [
+      36,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      5.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s09_n00_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 9,
+    "noise_pct": 0,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 9mm pn0 rf0",
+    "archive_member": null,
+    "priority": "P1",
+    "output_filename": "t1_s09_n00_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s09_n00_i00.mnc.gz",
+    "sha256": "0133c5eb770351104c0c560a1cc9e4d8381641798409fd6a6c77109956d9568c",
+    "minc_version": "MINC1",
+    "shape": [
+      20,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      9.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t1_s01_n00_i20",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": 0,
+    "inu_pct": 20,
+    "tissue": null,
+    "download_alias": "T1 ICBM normal 1mm pn0 rf20",
+    "archive_member": null,
+    "priority": "P1",
+    "output_filename": "t1_s01_n00_i20.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t1_s01_n00_i20.mnc.gz",
+    "sha256": "70f3e8bc8681d7c7dc19a38c199998826f9be4f868aaa25583b28a214f8411f8",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "t2_s01_n00_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "T2",
+    "thickness_mm": 1,
+    "noise_pct": 0,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "T2 ICBM normal 1mm pn0 rf0",
+    "archive_member": null,
+    "priority": "P1",
+    "output_filename": "t2_s01_n00_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "t2_s01_n00_i00.mnc.gz",
+    "sha256": "43a845121fcc0ca82c09f5f52b061818dd22c0c5a45f7bb16678dfbdd067e75a",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "pd_s01_n00_i00",
+    "kind": "scan",
+    "model": "standard",
+    "modality": "PD",
+    "thickness_mm": 1,
+    "noise_pct": 0,
+    "inu_pct": 0,
+    "tissue": null,
+    "download_alias": "PD ICBM normal 1mm pn0 rf0",
+    "archive_member": null,
+    "priority": "P1",
+    "output_filename": "pd_s01_n00_i00.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "pd_s01_n00_i00.mnc.gz",
+    "sha256": "e9a00185bff62fc2c1fd3ef24365bc58c0ebde07e0b498a7961cefce4e00c182",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_discrete",
+    "kind": "tissue_discrete",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 1,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "phantom_1.0mm_normal_crisp",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "tissue_discrete.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "tissue_discrete.mnc.gz",
+    "sha256": "85563b6eb252413c21211d37207e9d4eaadaa9e5e4f7955f62041640025e1d5a",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_gm",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 1,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "gm",
+    "download_alias": "phantom_1.0mm_normal_gry",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "tissue_gm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "tissue_gm.mnc.gz",
+    "sha256": "f5b63bcb300cd1b2872e9e039a7c514720d92e2dd0404287157ebc9f14f7eb43",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_wm",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 1,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "wm",
+    "download_alias": "phantom_1.0mm_normal_wht",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "tissue_wm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "tissue_wm.mnc.gz",
+    "sha256": "c4cb871436d35972b7dd0554e9d3a80d5f4fc085d799568ef27e728fa579c2b0",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_csf",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 1,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "csf",
+    "download_alias": "phantom_1.0mm_normal_csf",
+    "archive_member": null,
+    "priority": "P0",
+    "output_filename": "tissue_csf.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "tissue_csf.mnc.gz",
+    "sha256": "55759ff60848586fb1c421c7ff7452735af41eb9a3c02a1e0473a69162b1aba0",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_gm_s03",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 3,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "gm",
+    "download_alias": "phantom_3.0mm_normal.tar",
+    "archive_member": "phantom_3.0mm_normal_gry.mnc.gz",
+    "priority": "P0",
+    "output_filename": "tissue_gm_s03.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "phantom_3.0mm_normal.tar",
+    "sha256": "614081d9bf49e31527cad630fcceaf14f6e6d8d4c77913c7fc602af205eaf655",
+    "minc_version": null,
+    "shape": [
+      60,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      3.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_wm_s03",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 3,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "wm",
+    "download_alias": "phantom_3.0mm_normal.tar",
+    "archive_member": "phantom_3.0mm_normal_wht.mnc.gz",
+    "priority": "P0",
+    "output_filename": "tissue_wm_s03.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "phantom_3.0mm_normal.tar",
+    "sha256": "614081d9bf49e31527cad630fcceaf14f6e6d8d4c77913c7fc602af205eaf655",
+    "minc_version": null,
+    "shape": [
+      60,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      3.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_gm_s05",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 5,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "gm",
+    "download_alias": "phantom_5.0mm_normal.tar",
+    "archive_member": "phantom_5.0mm_normal_gry.mnc.gz",
+    "priority": "P1",
+    "output_filename": "tissue_gm_s05.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "phantom_5.0mm_normal.tar",
+    "sha256": "22039ebb0aa54b32819a93d18828250d146d3115e56012f0984cd9af6fcadac5",
+    "minc_version": null,
+    "shape": [
+      36,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      5.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_wm_s05",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 5,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "wm",
+    "download_alias": "phantom_5.0mm_normal.tar",
+    "archive_member": "phantom_5.0mm_normal_wht.mnc.gz",
+    "priority": "P1",
+    "output_filename": "tissue_wm_s05.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "phantom_5.0mm_normal.tar",
+    "sha256": "22039ebb0aa54b32819a93d18828250d146d3115e56012f0984cd9af6fcadac5",
+    "minc_version": null,
+    "shape": [
+      36,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      5.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_gm_s09",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 9,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "gm",
+    "download_alias": "phantom_9.0mm_normal.tar",
+    "archive_member": "phantom_9.0mm_normal_gry.mnc.gz",
+    "priority": "P1",
+    "output_filename": "tissue_gm_s09.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "phantom_9.0mm_normal.tar",
+    "sha256": "740408884682b04ffe6b8719c20283700ed2fcb69002d69e92894d5bf56698a8",
+    "minc_version": null,
+    "shape": [
+      20,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      9.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "tissue_wm_s09",
+    "kind": "tissue_fuzzy",
+    "model": "standard",
+    "modality": null,
+    "thickness_mm": 9,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "wm",
+    "download_alias": "phantom_9.0mm_normal.tar",
+    "archive_member": "phantom_9.0mm_normal_wht.mnc.gz",
+    "priority": "P1",
+    "output_filename": "tissue_wm_s09.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "phantom_9.0mm_normal.tar",
+    "sha256": "740408884682b04ffe6b8719c20283700ed2fcb69002d69e92894d5bf56698a8",
+    "minc_version": null,
+    "shape": [
+      20,
+      217,
+      181
+    ],
+    "voxel_spacing_mm": [
+      9.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -90.0,
+      -126.0,
+      -72.0
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj04_t1",
+    "kind": "scan",
+    "model": "subject04",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "subject04_t1w",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj04_t1.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj04_t1.mnc.gz",
+    "sha256": "ef867ce38f9f15a1e5261ef89eef604aa65d8bab6f6fa89c5cc42c07756e4a1e",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      256,
+      256
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -127.75,
+      -145.75,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj04_discrete",
+    "kind": "tissue_discrete",
+    "model": "subject04",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "subject04_crisp",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj04_discrete.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj04_discrete.mnc.gz",
+    "sha256": "0a5aebd20ffd4fd0ed0f40d382ab701ea71a7e29a712868438252bd5baaa0978",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj04_gm",
+    "kind": "tissue_fuzzy",
+    "model": "subject04",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "gm",
+    "download_alias": "subject04_gry",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj04_gm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj04_gm.mnc.gz",
+    "sha256": "06e6f3282499ea61aa8c52dbf51302fe5e3d40472b9422216929a7c1fda2f7f6",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj04_wm",
+    "kind": "tissue_fuzzy",
+    "model": "subject04",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "wm",
+    "download_alias": "subject04_wht",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj04_wm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj04_wm.mnc.gz",
+    "sha256": "cb1d5541b66a307e831ea01f593afde9711c26134ac00ea14e9b03cf489c7745",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj04_csf",
+    "kind": "tissue_fuzzy",
+    "model": "subject04",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "csf",
+    "download_alias": "subject04_csf",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj04_csf.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj04_csf.mnc.gz",
+    "sha256": "bd9e81d11c17ee64e0ad83fa88b638656d489b2eaf5a2d0def4442fdfb136185",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj05_t1",
+    "kind": "scan",
+    "model": "subject05",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "subject05_t1w",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj05_t1.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj05_t1.mnc.gz",
+    "sha256": "95e3be43407ce1677ef258164f365b2210c157ebfb0fcd979bfff2472b72e01a",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      256,
+      256
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -127.75,
+      -145.75,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj05_discrete",
+    "kind": "tissue_discrete",
+    "model": "subject05",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "subject05_crisp",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj05_discrete.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj05_discrete.mnc.gz",
+    "sha256": "5fd3abcb674fba9c1927def78b54b324fb3df922a16b3e8b583314a7b4546dcf",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj05_gm",
+    "kind": "tissue_fuzzy",
+    "model": "subject05",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "gm",
+    "download_alias": "subject05_gry",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj05_gm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj05_gm.mnc.gz",
+    "sha256": "221f3d7a2d71a2131d35e07626cce8a4680959de4218d1c659209f74c0181152",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj05_wm",
+    "kind": "tissue_fuzzy",
+    "model": "subject05",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "wm",
+    "download_alias": "subject05_wht",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj05_wm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj05_wm.mnc.gz",
+    "sha256": "6ab9623e2cbf44d067532144d2bac7134a23ed7e49c01798707560177914ed09",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj05_csf",
+    "kind": "tissue_fuzzy",
+    "model": "subject05",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "csf",
+    "download_alias": "subject05_csf",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj05_csf.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj05_csf.mnc.gz",
+    "sha256": "e5df80652c420532aeb830b1b0f721e05eb8f0b193b2c9f3d30ea17afcf2bc2e",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj06_t1",
+    "kind": "scan",
+    "model": "subject06",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "subject06_t1w",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj06_t1.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj06_t1.mnc.gz",
+    "sha256": "d6f9acd54f29faa9dbe48646139e92052431c3989e02f806c57e39d9c237afbf",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      256,
+      256
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -127.75,
+      -145.75,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj06_discrete",
+    "kind": "tissue_discrete",
+    "model": "subject06",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "subject06_crisp",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj06_discrete.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj06_discrete.mnc.gz",
+    "sha256": "5e83b514a5cb6fb2f868d7cf3a4757fbf86e12fdbc01af8bea8d8700a50d4470",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj06_gm",
+    "kind": "tissue_fuzzy",
+    "model": "subject06",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "gm",
+    "download_alias": "subject06_gry",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj06_gm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj06_gm.mnc.gz",
+    "sha256": "32312cdb6fc3cfdb7d29cae01a16847daafd80bbb07e8337eb66f879c5230e1f",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj06_wm",
+    "kind": "tissue_fuzzy",
+    "model": "subject06",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "wm",
+    "download_alias": "subject06_wht",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj06_wm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj06_wm.mnc.gz",
+    "sha256": "44d032bdc41e5ae41cd9ad5b8548f6768daef817569fed80f21a8d57b8c4eb6c",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj06_csf",
+    "kind": "tissue_fuzzy",
+    "model": "subject06",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "csf",
+    "download_alias": "subject06_csf",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj06_csf.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj06_csf.mnc.gz",
+    "sha256": "b92aa29132c1ae0913d06199e1029412834d7df5fd5971a95919e6837caf0569",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj18_t1",
+    "kind": "scan",
+    "model": "subject18",
+    "modality": "T1",
+    "thickness_mm": 1,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "subject18_t1w",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj18_t1.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj18_t1.mnc.gz",
+    "sha256": "b942a24f45402fb9326a51f048d542be6d1e1a385efc5610dcd8d7a8f485e5ad",
+    "minc_version": "MINC1",
+    "shape": [
+      181,
+      256,
+      256
+    ],
+    "voxel_spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "start_mm": [
+      -127.75,
+      -145.75,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj18_discrete",
+    "kind": "tissue_discrete",
+    "model": "subject18",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": null,
+    "download_alias": "subject18_crisp",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj18_discrete.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj18_discrete.mnc.gz",
+    "sha256": "343707d5cacf3fb8da1a8c55ba86bf3bc5e18a8a5766fbed415eccb6b437df34",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj18_gm",
+    "kind": "tissue_fuzzy",
+    "model": "subject18",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "gm",
+    "download_alias": "subject18_gry",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj18_gm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj18_gm.mnc.gz",
+    "sha256": "c7e6b8d772793a685e242d0a98092c875160d6630eeafae500a427e4843b2e78",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj18_wm",
+    "kind": "tissue_fuzzy",
+    "model": "subject18",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "wm",
+    "download_alias": "subject18_wht",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj18_wm.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj18_wm.mnc.gz",
+    "sha256": "05ca802682ad087673407bb93931dab29adf84c2458975a9c41a8efeb295bb03",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  },
+  {
+    "id": "subj18_csf",
+    "kind": "tissue_fuzzy",
+    "model": "subject18",
+    "modality": null,
+    "thickness_mm": null,
+    "noise_pct": null,
+    "inu_pct": null,
+    "tissue": "csf",
+    "download_alias": "subject18_csf",
+    "archive_member": null,
+    "priority": "P2",
+    "output_filename": "subj18_csf.nii.gz",
+    "retrieved_on": "2026-12-18",
+    "raw_filename": "subj18_csf.mnc.gz",
+    "sha256": "5d4fe7432caaa4613a75ded1c23e387d0fcbb920b010a9166181490a429d9040",
+    "minc_version": "MINC1",
+    "shape": [
+      362,
+      434,
+      362
+    ],
+    "voxel_spacing_mm": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "start_mm": [
+      -90.25,
+      -126.25,
+      -72.25
+    ],
+    "public_redistribution_status": "permitted_with_citation"
+  }
+]

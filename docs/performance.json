@@ -1,0 +1,12 @@
+{
+  "route": "#/explore",
+  "network": "20 Mbps down, 40 ms latency, cold cache",
+  "runsMs": [
+    3144,
+    2299,
+    2304
+  ],
+  "medianMs": 2304,
+  "budgetMs": 3000,
+  "measuredOn": "2026-12-19"
+}
