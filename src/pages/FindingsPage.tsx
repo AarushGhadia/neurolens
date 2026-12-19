@@ -2,6 +2,7 @@ import { BarChart } from '../components/charts/BarChart'
 import { MetricsTable } from '../components/MetricsTable'
 import { NoiseLadder } from '../components/NoiseLadder'
 import { PageHeader } from '../components/Shell'
+import { toCsv } from '../lib/csv'
 import { hypothesisOutcomes, pureVolumeMl, series } from '../lib/findings'
 import { fmtNum } from '../lib/format'
 import { formatMetric, metrics } from '../lib/metrics'
@@ -17,6 +18,8 @@ const pureMl = (r: (typeof thick)[number]) => {
   const g = pureVolumeMl(r, 'gm'), w = pureVolumeMl(r, 'wm')
   return g === null || w === null ? null : g + w
 }
+/** FR-406: the same bytes as results/metrics.csv, built from the bundled metrics (no extra request). */
+const csvHref = `data:text/csv;charset=utf-8,${encodeURIComponent(toCsv(metrics))}`
 const f2 = (v: number) => v.toFixed(2)
 const f3 = (v: number) => v.toFixed(3)
 
@@ -101,7 +104,10 @@ export default function FindingsPage() {
       </section>
 
       <section className="finding-section stacked" aria-labelledby="table-title">
-        <h2 id="table-title">All measurements</h2>
+        <div className="section-head">
+          <h2 id="table-title">All measurements</h2>
+          <a className="btn" href={csvHref} download="neurolens-metrics.csv">Download CSV</a>
+        </div>
         <MetricsTable rows={[...noise, ...thick.slice(1), ...inu.slice(1)]} />
       </section>
 

@@ -24,9 +24,17 @@ export interface ViewerHandle {
   step(axis: Axis, n: number): void
   /** Put the crosshair at `mm` on one world axis, keeping the others. */
   setMm(axis: Axis, mm: number): void
+  /** Multiply the 2D zoom by `f`, kept between 1 and 8. */
+  zoomBy(f: number): void
+  /** Back to the whole slice, centred. */
+  resetZoom(): void
   /** The underlying NiiVue instance, for linking viewers. */
   instance(): NiiVue | null
 }
+
+export const ZOOM_MIN = 1
+export const ZOOM_MAX = 8
+const zoomText = (z: number) => String(Math.round(z * 100) / 100)
 
 const SLICE: Record<SliceView, number> = {
   axial: SLICE_TYPE.AXIAL, coronal: SLICE_TYPE.CORONAL, sagittal: SLICE_TYPE.SAGITTAL, multiplanar: SLICE_TYPE.MULTIPLANAR,
@@ -68,6 +76,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
   const [state, setState] = useState<ViewerState>('loading')
   const [overlays, setOverlays] = useState(0)
   const [loadedUrl, setLoadedUrl] = useState('')
+  const [zoom, setZoom] = useState(1)
 
   const report = (s: ViewerState, err?: string) => { setState(s); cb.current.onState?.(s, err) }
 
@@ -96,6 +105,10 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       const d = e.detail
       const v = d.values?.[0]?.value
       cb.current.onLocation?.({ mm: [d.mm[0], d.mm[1], d.mm[2]], value: typeof v === 'number' && Number.isFinite(v) ? v : null })
+    })
+    // 2D pan and zoom changes, including those a linked viewer pushes in through broadcastTo.
+    nv.addEventListener('change', (e) => {
+      if (e.detail.property === 'pan2Dxyzmm') setZoom((e.detail.value as ArrayLike<number>)[3])
     })
     nv.attachToCanvas(canvas).then(() => {
       if (!alive) return
@@ -187,6 +200,16 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       p[axis] = mm
       nv.setCrosshairPos(p)
     },
+    zoomBy(f) {
+      const nv = nvRef.current
+      if (!nv) return
+      const p = nv.pan2Dxyzmm
+      const z = Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, p[3] * f))
+      nv.pan2Dxyzmm = [p[0], p[1], p[2], z]
+    },
+    resetZoom() {
+      if (nvRef.current) nvRef.current.pan2Dxyzmm = [0, 0, 0, 1]
+    },
     instance: () => nvRef.current,
   }), [])
 
@@ -213,6 +236,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       data-overlays={overlays}
       data-loaded={loadedUrl}
       data-slice={view}
+      data-zoom={zoomText(zoom)}
       tabIndex={0}
       role="group"
       aria-label={`${label}. Arrow keys move through slices.`}

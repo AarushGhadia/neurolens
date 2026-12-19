@@ -1,9 +1,12 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { Axis, SliceView, ViewerHandle, ViewerLocation, ViewerState, ViewVolume } from '../components/MriViewer'
+import { ModalitySwitch, MODALITIES, type Modality } from '../components/ModalitySwitch'
 import { ScanMetadata } from '../components/ScanMetadata'
 import { PageHeader } from '../components/Shell'
 import { TissueControls, TISSUES, type Tissue, type TissueSettings } from '../components/TissueControls'
+import { TissueVolumes } from '../components/TissueVolumes'
 import { NoWebGL, ViewerOverlay } from '../components/ViewerState'
+import { ZoomControls } from '../components/ZoomControls'
 import { fmtNum } from '../lib/format'
 import { gridMismatch, worldExtent } from '../lib/geometry'
 import { BASELINE_ID, dataUrl, loadWebManifest, type WebAsset } from '../lib/manifest'
@@ -29,6 +32,7 @@ export default function ExplorePage() {
   const [tissue, setTissue] = useState<TissueSettings>({ gm: false, wm: false, csf: false, opacity: 0.45 })
   const [brightness, setBrightness] = useState(0)
   const [contrast, setContrast] = useState(100)
+  const [modality, setModality] = useState<Modality>('T1')
   const viewer = useRef<ViewerHandle>(null)
   const webgl = useMemo(hasWebGL2, [])
 
@@ -39,7 +43,12 @@ export default function ExplorePage() {
     loadWebManifest().then(setAssets, (e: Error) => setManifestError(e.message))
   }, [attempt])
 
-  const base = assets?.find((a) => a.id === BASELINE_ID)
+  // The Baseline grid is always the T1 Baseline; T2 and PD are the same model, grid and settings.
+  const t1 = assets?.find((a) => a.id === BASELINE_ID)
+  const scanId = (m: Modality) => BASELINE_ID.replace(/^t1_/, `${m.toLowerCase()}_`)
+  const available = MODALITIES.map((m) => m.key).filter((m) => assets?.some((a) => a.id === scanId(m)))
+  const base = assets?.find((a) => a.id === scanId(modality)) ?? t1
+  const modName = MODALITIES.find((m) => m.key === (base?.modality ?? 'T1'))?.name ?? 'T1-weighted'
   const maps = Object.fromEntries(TISSUES.map((t) => [t.key, assets?.find((a) => a.id === `tissue_${t.key}`)])) as Record<Tissue, WebAsset | undefined>
   const problems: Partial<Record<Tissue, string>> = {}
   for (const t of TISSUES) {
@@ -69,13 +78,13 @@ export default function ExplorePage() {
 
   const drawn = volumes.length - 1
   const extent = base?.affine ? worldExtent(base) : null
-  const reset = () => { setBrightness(0); setContrast(100) }
+  const reset = () => { setBrightness(0); setContrast(100); viewer.current?.resetZoom() }
 
   return (
     <>
       <PageHeader
         title="Explore Brain"
-        status="Simulated normal-brain MRI · BrainWeb Standard Model · T1-weighted, 1 mm slices, no noise"
+        status={`Simulated normal-brain MRI · BrainWeb Standard Model · ${modName}, 1 mm slices, no noise`}
         actions={<button type="button" className="btn" onClick={reset}>Reset view</button>}
       />
       {manifestError ? (
@@ -97,6 +106,7 @@ export default function ExplorePage() {
                   </label>
                 ))}
               </div>
+              <ZoomControls target={viewer} disabled={vstate.s !== 'ready'} />
               <p className="readout" aria-live="polite">
                 {AXES.slice().reverse().map(({ axis, letter }) => (
                   <span key={letter}>{letter} <b className="fig" data-coord={letter}>{fmtNum(loc?.mm[axis])}</b></span>
@@ -113,7 +123,7 @@ export default function ExplorePage() {
                     ref={viewer}
                     volumes={volumes}
                     view={view}
-                    label="Baseline Scan: T1-weighted, 1 mm, no noise"
+                    label={`${modName} Scan, 1 mm, no noise`}
                     onLocation={setLoc}
                     onState={(s, err) => setVstate({ s, err })}
                   />
@@ -143,12 +153,16 @@ export default function ExplorePage() {
                   ))}
                 </div>
               )}
-              <p className="hint">Click to place the crosshair. Scroll or use the arrow keys to move through slices; right-drag to pan.</p>
+              <p className="hint">Click to place the crosshair. Arrow keys move through slices; scroll or pinch to zoom, right-drag to pan.</p>
             </div>
-            {base && <ScanMetadata asset={base} />}
+            <div className="below-viewer">
+              {base && <ScanMetadata asset={base} />}
+              <TissueVolumes />
+            </div>
           </section>
 
           <aside className="controls">
+            <ModalitySwitch value={modality} available={available} onChange={setModality} />
             <section className="panel" aria-labelledby="display-title">
               <h2 className="panel-title" id="display-title">Display</h2>
               <label className="range">

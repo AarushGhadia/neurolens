@@ -1,15 +1,16 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { BarChart } from '../components/charts/BarChart'
-import { ComparisonPair, type PairHandle, type Which } from '../components/ComparisonPair'
+import { ComparisonPair, type Layout, type PairHandle, type Which } from '../components/ComparisonPair'
 import { ComparisonSelector } from '../components/ComparisonSelector'
 import { MetricReadout } from '../components/MetricReadout'
 import type { Axis, Plane, ViewerLocation } from '../components/MriViewer'
 import { NoiseLadder } from '../components/NoiseLadder'
 import { PageHeader } from '../components/Shell'
 import { NoWebGL } from '../components/ViewerState'
+import { ZoomControls } from '../components/ZoomControls'
 import { comparisonCatalogue } from '../lib/catalogue'
 import { fmtNum } from '../lib/format'
-import { worldExtent } from '../lib/geometry'
+import { gridMismatch, worldExtent } from '../lib/geometry'
 import { BASELINE_ID, loadWebManifest, type WebAsset } from '../lib/manifest'
 import { formatMetric, metricFor, metrics } from '../lib/metrics'
 import { usePhone } from '../lib/usePhone'
@@ -34,6 +35,8 @@ export default function QualityPage() {
   const [plane, setPlane] = useState<Plane>('axial')
   const [showing, setShowing] = useState<Which>('baseline')
   const [loc, setLoc] = useState<ViewerLocation | null>(null)
+  const [layout, setLayout] = useState<Layout>('side')
+  const [wipe, setWipe] = useState(50)
   const pair = useRef<PairHandle>(null)
 
   useEffect(() => {
@@ -46,6 +49,9 @@ export default function QualityPage() {
   const comparison = catalogue.find((e) => e.id === choice)?.asset ?? catalogue.find((e) => e.asset)?.asset
   const extent = baseline?.affine ? worldExtent(baseline) : null
   const p = PLANES.find((x) => x.plane === plane)!
+  // A wipe overlays the two Scans pixel for pixel, which is only honest when they share one grid.
+  const canWipe = !phone && !!baseline && !!comparison && gridMismatch(baseline, comparison) === null
+  const shownLayout: Layout = canWipe ? layout : 'side'
 
   const worst = metricFor('t1_s01_n09_i00')
   const base = metricFor(BASELINE_ID)
@@ -57,6 +63,9 @@ export default function QualityPage() {
     setChoice(DEFAULT_COMPARISON)
     setPlane('axial')
     setShowing('baseline')
+    setLayout('side')
+    setWipe(50)
+    pair.current?.resetZoom()
     if (extent) pair.current?.centre(extent.map(([lo, hi]) => (lo + hi) / 2) as [number, number, number])
   }
   const select = (id: string) => { setChoice(id); if (phone) setShowing('comparison') }
@@ -86,6 +95,17 @@ export default function QualityPage() {
                     </label>
                   ))}
                 </div>
+                {!phone && (
+                  <div className="plane-tabs layout-tabs" role="radiogroup" aria-label="Layout">
+                    {([['side', 'Side by side'], ['wipe', 'Wipe']] as [Layout, string][]).map(([l, name]) => (
+                      <label key={l} className="tab" title={l === 'wipe' && !canWipe ? 'Wipe needs both Scans on the same grid' : undefined}>
+                        <input type="radio" name="layout" checked={shownLayout === l} disabled={l === 'wipe' && !canWipe}
+                          onChange={() => setLayout(l)} aria-label={name} />
+                        <span>{name}</span>
+                      </label>
+                    ))}
+                  </div>
+                )}
                 {phone && (
                   <div className="plane-tabs" role="radiogroup" aria-label="Showing">
                     {(['baseline', 'comparison'] as Which[]).map((w) => (
@@ -96,6 +116,7 @@ export default function QualityPage() {
                     ))}
                   </div>
                 )}
+                {webgl && <ZoomControls target={pair} />}
                 {extent && webgl && (
                   <label className="range bar-range">
                     <span>{p.name}</span>
@@ -108,8 +129,23 @@ export default function QualityPage() {
               </div>
               {!webgl ? <div className="viewer-stage"><NoWebGL /></div> : baseline && comparison && (
                 <ComparisonPair ref={pair} baseline={baseline} comparison={comparison} plane={plane} single={phone} showing={showing}
-                  onLocation={(w, l) => { if (w === 'baseline' || phone) setLoc(l) }} />
+                  layout={shownLayout} wipe={wipe} onLocation={(w, l) => { if (w === 'baseline' || phone) setLoc(l) }} />
               )}
+              <div className="pair-foot">
+                {shownLayout === 'wipe' && (
+                  <label className="range wipe-range">
+                    <span>Wipe</span>
+                    <input type="range" min={0} max={100} step={1} value={wipe} aria-label="Wipe position" onChange={(e) => setWipe(Number(e.target.value))} />
+                    <output className="fig">{wipe}%</output>
+                  </label>
+                )}
+                {baseline && (
+                  <p className="panel-note" data-window>
+                    Same display window for both Scans: <span className="fig">{fmtNum(baseline.calMin, 0)} – {fmtNum(baseline.calMax, 0)}</span>, so a difference in brightness is in the data, not the display.
+                  </p>
+                )}
+                {!canWipe && !phone && comparison && <p className="panel-note">Wipe is off for this Scan: its slices are on a different grid from the 1 mm Baseline, so side by side is the honest view.</p>}
+              </div>
             </div>
           </div>
           <section className="results" aria-labelledby="measured-title">

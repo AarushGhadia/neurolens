@@ -64,7 +64,28 @@ input[type="range"]:disabled { opacity: .4; }
 .slice-sliders .range { grid-template-columns: 64px minmax(0, 1fr) 48px; }
 .viewer-panel .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
 .viewer-panel .facts > div:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid var(--rule); }
-.viewer-panel > .panel { margin-top: 12px; }
+.below-viewer { display: grid; gap: 16px; margin-top: 12px; }
+
+/* Zoom: a compact button group in the viewer bar. */
+.zoom { display: flex; gap: 6px; margin-left: auto; padding-bottom: 8px; }
+.zoom .btn { height: 30px; padding: 0 12px; }
+.zoom .icon-btn { width: 30px; padding: 0; font-size: 16px; line-height: 1; }
+.btn:disabled { opacity: .4; cursor: default; }
+
+/* Weighting switch inside a panel: the tabs sit on their own rule. */
+.weighting-tabs { border-bottom: 1px solid var(--border); }
+.weighting-tabs .tab:has(input:disabled) { opacity: .4; cursor: default; }
+.panel-note b { color: var(--text); font-weight: 600; }
+
+/* Tissue volumes: one share bar in the tissue hues, then three figures. */
+.share-bar { display: flex; height: 8px; border-radius: 2px; overflow: hidden; gap: 2px; }
+.share-bar span { display: block; min-width: 2px; }
+.viewer-panel .facts.volumes { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; }
+.facts.volumes > div { display: grid; gap: 4px; border-bottom: 0; padding: 4px 0 0; }
+.facts.volumes dt { display: flex; align-items: center; gap: 8px; }
+.facts.volumes dd { text-align: left; display: flex; gap: 12px; align-items: baseline; }
+.facts.volumes dd .fig:first-child { font-size: 18px; }
+.facts.volumes .share { color: var(--muted); }
 .hint { margin: 0; color: var(--muted); font-size: 13px; }
 .inline-panel { display: grid; gap: 12px; justify-items: start; padding: 24px; background: var(--surface); border-radius: var(--radius-card); }
 
@@ -79,4 +100,6 @@ input[type="range"]:disabled { opacity: .4; }
   .readout { flex-wrap: wrap; gap: 10px; }
   .controls { grid-template-columns: minmax(0, 1fr); }
   .viewer-panel .facts { grid-template-columns: minmax(0, 1fr); }
+  .viewer-panel .facts.volumes { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+  .zoom { margin-left: 0; }
 }

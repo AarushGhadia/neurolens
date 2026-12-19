@@ -50,3 +50,9 @@ table.metrics tbody tr:last-child > * { border-bottom: 0; }
   .finding-section { padding-top: 40px; }
   .outcomes li { flex-direction: column; gap: 6px; }
 }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+.section-head h2 { margin: 0; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+@media (max-width: 720px) {
+  .bar-chart .tick, .bar-chart .value, .bar-chart .axis-label { font-size: 13px; }
+}

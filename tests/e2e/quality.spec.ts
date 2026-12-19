@@ -55,7 +55,7 @@ test.describe('desktop', () => {
     await page.locator('.plane-tabs').getByText('Coronal', { exact: true }).click()
     await page.getByLabel('Coronal slice (y, mm)').fill('40')
     await expect(pane(page, 'baseline').locator('[data-coord="y"]')).toHaveText('40.0')
-    await page.getByRole('button', { name: 'Reset' }).click()
+    await page.getByRole('button', { name: 'Reset', exact: true }).click()
     await expect(page.locator('[data-option="t1_s01_n09_i00"] input')).toBeChecked()
     await expect(page.getByRole('radio', { name: 'Axial' })).toBeChecked()
     await expect(pane(page, 'baseline').locator('[data-coord="z"]')).toHaveText('18.0')

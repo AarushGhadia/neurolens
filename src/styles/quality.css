@@ -36,6 +36,18 @@
 .pane-geom b { color: var(--text); font-weight: 400; }
 .pair-stage { height: auto; aspect-ratio: 1 / 0.92; min-height: 0; }
 
+/* FR-309 wipe: both panes in one cell; the Baseline on top, clipped to the left of the wipe line.
+   clip-path also clips hit-testing, so a click right of the line reaches the Comparison viewer. */
+.pair[data-mode="wipe"] { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.pair[data-mode="wipe"] > .pane { grid-area: 2 / 1; }
+.pair[data-mode="wipe"] .pane-head { display: none; }
+.pair[data-mode="wipe"] .pair-stage { aspect-ratio: auto; height: min(68vh, 640px); }
+.pair[data-mode="wipe"] > .pane[data-pane="baseline"] { z-index: 1; clip-path: inset(0 calc(100% - var(--wipe)) 0 0); }
+.wipe-key { grid-area: 1 / 1; display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.wipe-line { grid-area: 2 / 1; z-index: 2; width: 2px; justify-self: start; margin-left: calc(var(--wipe) - 1px); background: var(--accent); pointer-events: none; }
+.pair-foot { display: grid; gap: 8px; margin-top: 10px; }
+.wipe-range { grid-template-columns: 70px minmax(0, 360px) 52px; }
+
 .results { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--gap); margin-top: var(--gap); align-items: start; }
 .kpis { margin: 0; padding: 0; border: 0; background: none; grid-auto-flow: row; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
 .kpis > div { padding: 0; border: 0; }
@@ -56,5 +68,9 @@
 @media (max-width: 720px) {
   .rungs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .pair-stage { aspect-ratio: 1 / 1.1; }
+  .pane-geom { font-size: 13px; }
   .bar-range { grid-template-columns: 70px minmax(0, 1fr) 52px; width: 100%; }
 }
+/* Layout choice is a separate decision from the plane: set apart by space and a short divider. */
+.layout-tabs { position: relative; margin-left: 20px; padding-left: 24px; }
+.layout-tabs::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 12px; width: 1px; background: var(--border); }

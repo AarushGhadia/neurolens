@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useImperativeHandle, useRef, useState, type ReactNode, type Ref } from 'react'
+import { lazy, Suspense, useEffect, useImperativeHandle, useRef, useState, type CSSProperties, type ReactNode, type Ref } from 'react'
 import { settingsParts } from '../lib/catalogue'
 import { fmtNum, fmtTriple } from '../lib/format'
 import { dataUrl, type WebAsset } from '../lib/manifest'
@@ -8,7 +8,13 @@ import { ViewerOverlay } from './ViewerState'
 const MriViewer = lazy(() => import('./MriViewer'))
 
 export type Which = 'baseline' | 'comparison'
-export interface PairHandle { setMm(axis: Axis, mm: number): void; centre(mm: [number, number, number]): void }
+export type Layout = 'side' | 'wipe'
+export interface PairHandle {
+  setMm(axis: Axis, mm: number): void
+  centre(mm: [number, number, number]): void
+  zoomBy(f: number): void
+  resetZoom(): void
+}
 
 interface Props {
   baseline: WebAsset
@@ -17,6 +23,10 @@ interface Props {
   /** On a phone one canvas shows one Scan at a time (Review Focus 3). */
   single: boolean
   showing: Which
+  /** FR-309: side by side, or one stage with the Baseline drawn left of the wipe line. */
+  layout?: Layout
+  /** Wipe line position, percent of the stage width from the left. */
+  wipe?: number
   onLocation: (which: Which, loc: ViewerLocation) => void
   ref?: Ref<PairHandle>
 }
@@ -53,7 +63,7 @@ function Pane({ which, asset, plane, loc, children }: { which: Which; asset: Web
 }
 
 /** FR-301/302/310: Baseline and Comparison side by side, linked in world mm, both on the shared display window. */
-export function ComparisonPair({ baseline, comparison, plane, single, showing, onLocation, ref }: Props) {
+export function ComparisonPair({ baseline, comparison, plane, single, showing, layout = 'side', wipe = 50, onLocation, ref }: Props) {
   const a = useRef<ViewerHandle>(null)
   const b = useRef<ViewerHandle>(null)
   const [locs, setLocs] = useState<Record<Which, ViewerLocation | null>>({ baseline: null, comparison: null })
@@ -95,6 +105,8 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, o
   useImperativeHandle(ref, () => ({
     setMm: (axis, mm) => a.current?.setMm(axis, mm),
     centre: (mm) => a.current?.instance()?.setCrosshairPos(mm),
+    zoomBy: (f) => a.current?.zoomBy(f),
+    resetZoom: () => a.current?.resetZoom(),
   }), [])
 
   const retry = () => setAttempt((n) => n + 1)
@@ -113,8 +125,14 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, o
       </div>
     )
   }
+  const wiping = layout === 'wipe'
   return (
-    <div className="pair">
+    <div className="pair" data-mode={layout} style={wiping ? ({ '--wipe': `${wipe}%` } as CSSProperties) : undefined}>
+      {wiping && (
+        <div className="wipe-key" aria-hidden="true">
+          <span>Baseline Scan</span><span>Comparison Scan</span>
+        </div>
+      )}
       <Pane which="baseline" asset={baseline} plane={plane} loc={locs.baseline}>
         <Suspense fallback={<div className="viewer-overlay" role="status">Loading the viewer…</div>}>
           <MriViewer key={`a${attempt}`} ref={a} volumes={vol(baseline)} view={plane} label="Baseline Scan"
@@ -129,6 +147,7 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, o
           <ViewerOverlay state={states.comparison.s} error={states.comparison.err} onRetry={retry} />
         </Suspense>
       </Pane>
+      {wiping && <div className="wipe-line" aria-hidden="true" />}
     </div>
   )
 }
