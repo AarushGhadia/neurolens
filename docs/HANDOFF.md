@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–13 complete.
+**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–14 complete; Task 16 partly done; Task 15 blocked.
 
 ## Where things stand
 
@@ -16,7 +16,10 @@
 - **Done: Task 11.** Findings is built, every number on it comes from `results/metrics.json`, and H1–H3 are judged in code (`src/lib/findings.ts`).
 - **Done: Task 12.** About & Methods is built, with its content in `src/content/about.md`.
 - **Done: Task 13.** The P1 features are built: T1/T2/PD switch, tissue volumes, zoom (buttons, wheel and pinch), Quality wipe (same-grid Scans only), the shared-window note, and Download CSV.
-- **Next:** Task 14 (Browser Approximations and 3D), then 15 (P2 subjects; ask first) and 16 (AAL3; ask first).
+- **Done: Task 14.** Browser Approximations (Web Worker, shown in the Quality Comparison pane and captioned) and the desktop 3D view.
+- **Task 16, partly done:** the printable report `#/report` is built, and the atlas gate code `pipeline/atlas.py` is written and tested. **Still to do:** download AAL3 (needs approval), run `scripts/verify_atlas.py`, look at the three overlays, call `record_visual`, then ship the overlay or report "attempted, alignment insufficient".
+- **Task 15 is blocked** until the user approves the P2 download run (20 requests).
+- **Next:** Task 17 (performance, design and accessibility gate; AC-18 reproduction), then Task 19 docs. Do Tasks 15 and 16 as soon as the downloads are approved.
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
 - **App commands:**
   - `npm run build` builds into `dist/`. It copies `public/data`, so run `scripts/export_web.py` first.
