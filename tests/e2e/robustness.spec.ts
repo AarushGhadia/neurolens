@@ -90,3 +90,29 @@ test('the overlay legend names the Tissue Maps drawn on a subject model', async 
   await expect(viewer(page)).toHaveAttribute('data-overlays', '1', { timeout: 60_000 })
   await expect(page.locator('[data-legend]')).toContainText('Gray matter')
 })
+
+test('Noise Ladder: a failed list of pictures offers Retry, and Retry fills the ladder', async ({ page }) => {
+  let failed = false
+  await page.route('**/data/ladder.json', (r) => { if (!failed) { failed = true; return r.abort() } return r.fallback() })
+  await page.goto('#/findings')
+  const ladder = page.getByRole('region', { name: 'Noise Ladder' })
+  await expect(ladder.getByRole('alert')).toBeVisible()
+  await ladder.getByRole('button', { name: 'Retry' }).click()
+  await expect(ladder.locator('img')).toHaveCount(6)
+  await expect(ladder.getByRole('alert')).toHaveCount(0)
+})
+
+test('Noise Ladder: pictures that fail to load offer Retry, and Retry draws them', async ({ page }) => {
+  const failedOnce = new Set<string>()
+  await page.route('**/data/ladder/*.png*', (r) => {
+    const u = new URL(r.request().url()).pathname
+    if (!failedOnce.has(u)) { failedOnce.add(u); return r.abort() }
+    return r.fallback()
+  })
+  await page.goto('#/findings')
+  const ladder = page.getByRole('region', { name: 'Noise Ladder' })
+  await expect(ladder.getByRole('alert')).toBeVisible()
+  await ladder.getByRole('button', { name: 'Retry' }).click()
+  await expect(ladder.getByRole('alert')).toHaveCount(0)
+  await expect.poll(() => ladder.locator('img').evaluateAll((imgs) => imgs.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length)).toBe(6)
+})

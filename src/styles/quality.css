@@ -1,9 +1,12 @@
 /* Quality Lab */
 .ladder { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--gap); background: var(--surface); border-radius: var(--radius-card); padding: var(--card-pad); margin-bottom: var(--gap); }
 .ladder-head { display: grid; gap: 10px; align-content: start; }
+.ladder-error { display: grid; gap: 10px; justify-items: start; margin-top: 6px; }
+.ladder-error p { margin: 0; color: var(--text); font-size: 14px; }
 .rungs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
 .rung { width: 100%; display: grid; gap: 6px; padding: 0; background: none; border: 0; color: var(--muted); text-align: left; cursor: pointer; font: inherit; }
 .rung img { width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; display: block; border-radius: 3px; outline: 1px solid transparent; outline-offset: 2px; transition: outline-color var(--t-hover) var(--ease-out); }
+.rung-missing { display: block; width: 100%; aspect-ratio: 1; background: var(--raised); border-radius: 3px; }
 .rung:hover img { outline-color: var(--control); }
 .rung[aria-pressed="true"] img { outline-color: var(--accent); }
 .rung[aria-pressed="true"] { color: var(--text); }
