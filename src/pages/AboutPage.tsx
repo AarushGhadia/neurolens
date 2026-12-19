@@ -36,7 +36,7 @@ export default function AboutPage() {
         <aside className="credits">
           <section className="panel">
             <h2 className="panel-title">Who made this</h2>
-            <p className="authorship">Built with Claude (an AI coding assistant). Aarush chose the topic, directed the project, and studied the methods and results.</p>
+            <p className="authorship">Built with Claude (an AI coding assistant). Aarush Ghadia chose the topic, directed the project, and studied the methods and results.</p>
             <p className="panel-note">Aarush Ghadia, Grade 10, Green Hope High School. Not affiliated with or endorsed by McGill University, the MNI or UNC.</p>
           </section>
           <section className="panel">

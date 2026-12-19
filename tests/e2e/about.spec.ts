@@ -13,7 +13,7 @@ test('all six BrainWeb citations render in full', async ({ page }) => {
 test('the authorship line renders exactly', async ({ page }) => {
   await page.goto('#/about')
   await expect(page.locator('main')).toContainText(
-    'Built with Claude (an AI coding assistant). Aarush chose the topic, directed the project, and studied the methods and results.')
+    'Built with Claude (an AI coding assistant). Aarush Ghadia chose the topic, directed the project, and studied the methods and results.')
 })
 
 test('the CNR and NRMSE formulas are present as text', async ({ page }) => {
