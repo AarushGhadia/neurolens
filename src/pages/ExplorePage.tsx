@@ -141,7 +141,7 @@ export default function ExplorePage() {
                     ref={viewer}
                     volumes={volumes}
                     view={view}
-                    label={`${modName} Scan, 1 mm, no noise`}
+                    label={standard ? `Standard Model ${modName} Scan, 1 mm, no noise` : `${modelName(model)} ${modName} Scan, 1 mm`}
                     onLocation={setLoc}
                     onState={(s, err, drawn) => setVstate({ s, err, drawn })}
                   />
