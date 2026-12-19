@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–17 complete; next is Task 18 (deploy; ask before the website push).
+**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–17 complete; Task 18 prepared locally and **waiting for the user's approval to push the website repo**.
 
 ## Where things stand
 
@@ -27,7 +27,14 @@
   - AC-18 fresh-clone reproduction: passes with a difference of 0.
 
   Timing tests need an idle machine: check `uptime` first.
-- **Next:** Task 18 deploy. It must include the Netlify `_headers` for `/neurolens/data/*` and `/neurolens/assets/*`: `Cache-Control: public, max-age=31536000, immutable`, plus `Content-Type: application/octet-stream` for `*.nii.gz`, so no `Content-Encoding` is added. Ask before pushing to the website repo. Then Task 19 docs, then the final whole-branch review.
+- **Task 18 (BASE 45f40f2), waiting for approval.** In `../AarushGhadia.com`, uncommitted:
+  - `app/public/neurolens/` (copy of `dist/`, 88 MB)
+  - `app/src/data/research.ts` (entry 02)
+  - `app/public/home/thumbs/neurolens.webp`
+  - `netlify.toml` headers: immutable caching only for content-hashed files, plus octet-stream for `.nii.gz`
+
+  The site builds, and 42 e2e tests pass against it. Open question for the user: as a research entry with a link, NeuroLens also shows in the homepage Writing shelf as a "Paper". The alternative is to move it to `builds.ts`. After approval: commit, push with the gh auth switch method, check that the Netlify deploy is `ready`, run the smoke tests against the live URL, and record the live performance in `docs/performance.md`.
+- **Deploy details:** Task 18 It must include the Netlify `_headers` for `/neurolens/data/*` and `/neurolens/assets/*`: `Cache-Control: public, max-age=31536000, immutable`, plus `Content-Type: application/octet-stream` for `*.nii.gz`, so no `Content-Encoding` is added. Ask before pushing to the website repo. Then Task 19 docs, then the final whole-branch review.
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
 - **App commands:**
   - `npm run build` builds into `dist/`. It copies `public/data`, so run `scripts/export_web.py` first.
