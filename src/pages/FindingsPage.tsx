@@ -41,7 +41,7 @@ export default function FindingsPage() {
       <section className="intro-grid" aria-labelledby="q-title">
         <div className="prose">
           <h2 id="q-title">The question</h2>
-          <p>How do simulated MRI noise, slice thickness and intensity non-uniformity change how well gray and white matter can be told apart, compared with a clean reference Scan?</p>
+          <p>How do simulated MRI noise, slice thickness and intensity non-uniformity change how well gray and white matter can be told apart, compared with a clean Baseline Scan?</p>
           <p>Every Comparison Scan was measured against the same Baseline Scan (T1-weighted, 1 mm slices, no noise, no non-uniformity) and differs from it in exactly one Imaging Condition. The rules were written down and committed before any real data was analysed (<a href="https://github.com/AarushGhadia/neurolens/blob/main/docs/preregistration.md">pre-registration</a>).</p>
         </div>
         <dl className="defs">
@@ -119,7 +119,7 @@ export default function FindingsPage() {
         <ul className="limits">
           <li>One simulated brain is not a population, and the noise levels are repeated conditions of the same model, not independent subjects.</li>
           <li>There is no significance test and no clinical claim of any kind.</li>
-          <li>The metrics depend on intensity scaling, mask definition and alignment; all three were fixed before the analysis ran.</li>
+          <li>The metrics depend on intensity scaling, Brain Mask definition and alignment; all three were fixed before the analysis ran.</li>
           <li>Simulated noise and non-uniformity approximate real scanner effects under BrainWeb's conditions; they are not every artifact a real scanner makes.</li>
         </ul>
       </section>

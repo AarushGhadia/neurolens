@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { ApproximationPanel, type Approximation } from '../components/ApproximationPanel'
 import { BarChart } from '../components/charts/BarChart'
 import { ComparisonPair, type Layout, type PairHandle, type Which } from '../components/ComparisonPair'
 import { ComparisonSelector } from '../components/ComparisonSelector'
@@ -11,7 +12,7 @@ import { ZoomControls } from '../components/ZoomControls'
 import { comparisonCatalogue } from '../lib/catalogue'
 import { fmtNum } from '../lib/format'
 import { gridMismatch, worldExtent } from '../lib/geometry'
-import { BASELINE_ID, loadWebManifest, type WebAsset } from '../lib/manifest'
+import { BASELINE_ID, dataUrl, loadWebManifest, type WebAsset } from '../lib/manifest'
 import { formatMetric, metricFor, metrics } from '../lib/metrics'
 import { usePhone } from '../lib/usePhone'
 import { hasWebGL2 } from '../lib/webgl'
@@ -37,6 +38,9 @@ export default function QualityPage() {
   const [loc, setLoc] = useState<ViewerLocation | null>(null)
   const [layout, setLayout] = useState<Layout>('side')
   const [wipe, setWipe] = useState(50)
+  const [approx, setApprox] = useState<Approximation | null>(null)
+  // Each approximation is a blob: URL; free the old one when it is replaced or the page closes.
+  useEffect(() => () => { if (approx) URL.revokeObjectURL(approx.url) }, [approx])
   const pair = useRef<PairHandle>(null)
 
   useEffect(() => {
@@ -50,7 +54,8 @@ export default function QualityPage() {
   const extent = baseline?.affine ? worldExtent(baseline) : null
   const p = PLANES.find((x) => x.plane === plane)!
   // A wipe overlays the two Scans pixel for pixel, which is only honest when they share one grid.
-  const canWipe = !phone && !!baseline && !!comparison && gridMismatch(baseline, comparison) === null
+  const canWipe = !phone && !!baseline && !!comparison && (approx !== null || gridMismatch(baseline, comparison) === null)
+  const wmMap = assets?.find((a) => a.id === 'tissue_wm')
   const shownLayout: Layout = canWipe ? layout : 'side'
 
   const worst = metricFor('t1_s01_n09_i00')
@@ -65,11 +70,12 @@ export default function QualityPage() {
     setShowing('baseline')
     setLayout('side')
     setWipe(50)
+    setApprox(null)
     pair.current?.resetZoom()
     if (extent) pair.current?.centre(extent.map(([lo, hi]) => (lo + hi) / 2) as [number, number, number])
   }
-  const select = (id: string) => { setChoice(id); if (phone) setShowing('comparison') }
-  const selectedNoise = noiseRows.findIndex((r) => r.asset_id === comparison?.id)
+  const select = (id: string) => { setChoice(id); setApprox(null); if (phone) setShowing('comparison') }
+  const selectedNoise = approx ? -1 : noiseRows.findIndex((r) => r.asset_id === comparison?.id)
 
   return (
     <>
@@ -84,7 +90,13 @@ export default function QualityPage() {
         <>
           <NoiseLadder selected={comparison?.id ?? ''} onSelect={(id) => select(id)} />
           <div className="lab">
-            <ComparisonSelector entries={catalogue} value={comparison?.id ?? ''} onSelect={select} />
+            <div className="lab-side">
+              <ComparisonSelector entries={catalogue} value={approx ? '' : comparison?.id ?? ''} onSelect={select} />
+              {webgl && baseline && wmMap && (
+                <ApproximationPanel scanUrl={dataUrl(baseline)} wmUrl={dataUrl(wmMap)} active={approx !== null}
+                  onShow={(a) => { setApprox(a); if (phone) setShowing('comparison') }} onClear={() => setApprox(null)} />
+              )}
+            </div>
             <div className="lab-main">
               <div className="viewer-bar">
                 <div className="plane-tabs" role="radiogroup" aria-label="Plane">
@@ -129,7 +141,7 @@ export default function QualityPage() {
               </div>
               {!webgl ? <div className="viewer-stage"><NoWebGL /></div> : baseline && comparison && (
                 <ComparisonPair ref={pair} baseline={baseline} comparison={comparison} plane={plane} single={phone} showing={showing}
-                  layout={shownLayout} wipe={wipe} onLocation={(w, l) => { if (w === 'baseline' || phone) setLoc(l) }} />
+                  layout={shownLayout} wipe={wipe} approximation={approx} onLocation={(w, l) => { if (w === 'baseline' || phone) setLoc(l) }} />
               )}
               <div className="pair-foot">
                 {shownLayout === 'wipe' && (
@@ -151,7 +163,9 @@ export default function QualityPage() {
           <section className="results" aria-labelledby="measured-title">
             <div className="panel">
               <h2 className="panel-title" id="measured-title">Measured against the Baseline</h2>
-              <MetricReadout row={comparison ? metricFor(comparison.id) : undefined} baseline={base} />
+              {approx
+                ? <p className="panel-note">Not measured: Browser Approximations are outside the pre-registered analysis and never appear on Findings.</p>
+                : <MetricReadout row={comparison ? metricFor(comparison.id) : undefined} baseline={base} />}
             </div>
             <div className="panel">
               <h2 className="panel-title">CNR by noise level</h2>

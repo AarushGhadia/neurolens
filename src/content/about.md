@@ -66,7 +66,7 @@ RMSE is the typical size of the brightness difference. Dividing by the Baseline'
 
 **Why are thickness and noise tested separately?** If both changed at once, there would be no way to tell which one caused a drop in quality. Changing one setting at a time makes the cause clear.
 
-**Why must Scans and tissue maps line up exactly?** CNR averages the brightness of "gray matter voxels". If the map is shifted even a few millimetres, some of those voxels are actually white matter or fluid, and the number becomes wrong without any visible sign. That is why NeuroLens refuses to draw a map whose grid doesn't match the Scan.
+**Why must Scans and Tissue Maps line up exactly?** CNR averages the brightness of "gray matter voxels". If the map is shifted even a few millimetres, some of those voxels are actually white matter or fluid, and the number becomes wrong without any visible sign. That is why NeuroLens refuses to draw a map whose grid doesn't match the Scan.
 
 **Why can CNR change while tissue volumes stay the same?** Tissue volumes come from BrainWeb's anatomical model, the ground truth of where each tissue is. Noise changes only the simulated image, not the anatomy. A noisier picture of the same brain has the same amount of gray matter in it.
 
@@ -80,7 +80,7 @@ NeuroLens studies only that first step: how scan settings affect how clearly tis
 
 ## Method and reproduction
 
-1. Download the BrainWeb Scans and tissue maps with `scripts/download_brainweb.py`. It sends one request at a time, 5 seconds apart, and asks for no personal details.
+1. Download the BrainWeb Scans and Tissue Maps with `scripts/download_brainweb.py`. It sends one request at a time, 5 seconds apart, and asks for no personal details.
 2. Convert MINC to NIfTI with `scripts/convert_minc.py`, then check every grid with `scripts/validate_data.py`.
 3. Run the pre-registered analysis with `scripts/analyze_quality.py`. It refuses to run unless the rules file is committed and unchanged.
 4. Write the web display copies and the Noise Ladder with `scripts/export_web.py`.

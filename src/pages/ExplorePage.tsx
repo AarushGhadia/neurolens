@@ -36,7 +36,7 @@ export default function ExplorePage() {
   const viewer = useRef<ViewerHandle>(null)
   const webgl = useMemo(hasWebGL2, [])
 
-  useEffect(() => { if (phone && view === 'multiplanar') setView('axial') }, [phone, view])
+  useEffect(() => { if (phone && (view === 'multiplanar' || view === 'render')) setView('axial') }, [phone, view])
 
   useEffect(() => {
     setManifestError(null)
@@ -99,6 +99,7 @@ export default function ExplorePage() {
               <div className="plane-tabs" role="radiogroup" aria-label="Plane">
                 {(phone ? [] : [['multiplanar', 'All three']] as [SliceView, string][]).concat(
                   [['axial', 'Axial'], ['coronal', 'Coronal'], ['sagittal', 'Sagittal']] as [SliceView, string][],
+                  phone ? [] : [['render', '3D']] as [SliceView, string][],
                 ).map(([v, name]) => (
                   <label key={v} className="tab">
                     <input type="radio" name="plane" value={v} checked={view === v} onChange={() => setView(v)} />
@@ -153,7 +154,9 @@ export default function ExplorePage() {
                   ))}
                 </div>
               )}
-              <p className="hint">Click to place the crosshair. Arrow keys move through slices; scroll or pinch to zoom, right-drag to pan.</p>
+              <p className="hint">{view === 'render'
+                ? 'Drag to rotate; scroll to zoom. The 3D view is cut open at the front so the brain shows; the slice sliders still move the crosshair.'
+                : 'Click to place the crosshair. Arrow keys move through slices; scroll or pinch to zoom, right-drag to pan.'}</p>
             </div>
             <div className="below-viewer">
               {base && <ScanMetadata asset={base} />}

@@ -3,6 +3,7 @@ import { settingsParts } from '../lib/catalogue'
 import { fmtNum, fmtTriple } from '../lib/format'
 import { dataUrl, type WebAsset } from '../lib/manifest'
 import type { Axis, Plane, ViewerHandle, ViewerLocation, ViewerState } from './MriViewer'
+import { APPROX_CAPTION, type Approximation } from './ApproximationPanel'
 import { ViewerOverlay } from './ViewerState'
 
 const MriViewer = lazy(() => import('./MriViewer'))
@@ -27,6 +28,8 @@ interface Props {
   layout?: Layout
   /** Wipe line position, percent of the stage width from the left. */
   wipe?: number
+  /** FR-311: show this Browser Approximation in place of the Comparison Scan. */
+  approximation?: Approximation | null
   onLocation: (which: Which, loc: ViewerLocation) => void
   ref?: Ref<PairHandle>
 }
@@ -42,13 +45,18 @@ function Settings({ asset }: { asset: WebAsset }) {
   )
 }
 
-function Pane({ which, asset, plane, loc, children }: { which: Which; asset: WebAsset; plane: Plane; loc: ViewerLocation | null; children: ReactNode }) {
+function Pane({ which, asset, plane, loc, approximation, children }: {
+  which: Which; asset: WebAsset; plane: Plane; loc: ViewerLocation | null; approximation?: Approximation | null; children: ReactNode
+}) {
+  const title = approximation ? 'Browser Approximation' : which === 'baseline' ? 'Baseline Scan' : 'Comparison Scan'
   return (
-    <section className="pane" data-pane={which} aria-label={which === 'baseline' ? 'Baseline Scan' : 'Comparison Scan'}>
+    <section className="pane" data-pane={which} data-approximation={approximation ? true : undefined} aria-label={title}>
       <header className="pane-head">
         <div>
-          <h3>{which === 'baseline' ? 'Baseline Scan' : 'Comparison Scan'}</h3>
-          <Settings asset={asset} />
+          <h3>{title}</h3>
+          {approximation
+            ? <p className="settings approx-caption"><mark data-changed>{APPROX_CAPTION}</mark> · {approximation.label}</p>
+            : <Settings asset={asset} />}
         </div>
         <p className="pane-geom">
           <span className="fig">{fmtTriple(asset.spacingMm, 2)} mm</span>
@@ -63,7 +71,7 @@ function Pane({ which, asset, plane, loc, children }: { which: Which; asset: Web
 }
 
 /** FR-301/302/310: Baseline and Comparison side by side, linked in world mm, both on the shared display window. */
-export function ComparisonPair({ baseline, comparison, plane, single, showing, layout = 'side', wipe = 50, onLocation, ref }: Props) {
+export function ComparisonPair({ baseline, comparison, plane, single, showing, layout = 'side', wipe = 50, approximation = null, onLocation, ref }: Props) {
   const a = useRef<ViewerHandle>(null)
   const b = useRef<ViewerHandle>(null)
   const [locs, setLocs] = useState<Record<Which, ViewerLocation | null>>({ baseline: null, comparison: null })
@@ -72,6 +80,11 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
   const lastMm = useRef<[number, number, number] | null>(null)
 
   const vol = (x: WebAsset) => [{ url: dataUrl(x), name: x.id, calMin: x.calMin ?? undefined, calMax: x.calMax ?? undefined }]
+  // An approximation is drawn on the Baseline's display window; NiiVue reads the format from the .nii name.
+  const compVol = approximation
+    ? [{ url: approximation.url, name: 'approximation.nii', calMin: baseline.calMin ?? undefined, calMax: baseline.calMax ?? undefined }]
+    : vol(comparison)
+  const compAsset = approximation ? baseline : comparison
   const located = (w: Which) => (loc: ViewerLocation) => {
     if (w === 'baseline' || single) lastMm.current = loc.mm
     setLocs((p) => ({ ...p, [w]: loc }))
@@ -95,7 +108,7 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
     na.broadcastTo(nb, opts)
     nb.broadcastTo(na, opts)
     nb.setCrosshairPos(na.getCrosshairPos())
-  }, [single, states.baseline.s, states.comparison.s, comparison.id])
+  }, [single, states.baseline.s, states.comparison.s, comparison.id, approximation?.url])
 
   // One canvas: after switching Scans, return to the same point.
   useEffect(() => {
@@ -112,12 +125,14 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
   const retry = () => setAttempt((n) => n + 1)
 
   if (single) {
-    const asset = showing === 'baseline' ? baseline : comparison
+    const asset = showing === 'baseline' ? baseline : compAsset
+    const approx = showing === 'comparison' ? approximation : null
     return (
       <div className="pair single">
-        <Pane which={showing} asset={asset} plane={plane} loc={locs[showing]}>
+        <Pane which={showing} asset={asset} plane={plane} loc={locs[showing]} approximation={approx}>
           <Suspense fallback={<div className="viewer-overlay" role="status">Loading the viewer…</div>}>
-            <MriViewer key={attempt} ref={a} volumes={vol(asset)} view={plane} label={`${showing} Scan`}
+            <MriViewer key={attempt} ref={a} volumes={showing === 'baseline' ? vol(baseline) : compVol} view={plane}
+              label={approx ? 'Browser Approximation' : `${showing} Scan`}
               onLocation={located(showing)} onState={stated('baseline')} />
             <ViewerOverlay state={states.baseline.s} error={states.baseline.err} onRetry={retry} />
           </Suspense>
@@ -130,7 +145,7 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
     <div className="pair" data-mode={layout} style={wiping ? ({ '--wipe': `${wipe}%` } as CSSProperties) : undefined}>
       {wiping && (
         <div className="wipe-key" aria-hidden="true">
-          <span>Baseline Scan</span><span>Comparison Scan</span>
+          <span>Baseline Scan</span><span>{approximation ? 'Browser Approximation' : 'Comparison Scan'}</span>
         </div>
       )}
       <Pane which="baseline" asset={baseline} plane={plane} loc={locs.baseline}>
@@ -140,9 +155,9 @@ export function ComparisonPair({ baseline, comparison, plane, single, showing, l
           <ViewerOverlay state={states.baseline.s} error={states.baseline.err} onRetry={retry} />
         </Suspense>
       </Pane>
-      <Pane which="comparison" asset={comparison} plane={plane} loc={locs.comparison}>
+      <Pane which="comparison" asset={compAsset} plane={plane} loc={locs.comparison} approximation={approximation}>
         <Suspense fallback={<div className="viewer-overlay" role="status">Loading the viewer…</div>}>
-          <MriViewer key={`b${attempt}`} ref={b} volumes={vol(comparison)} view={plane} label="Comparison Scan" snap={false}
+          <MriViewer key={`b${attempt}`} ref={b} volumes={compVol} view={plane} label={approximation ? 'Browser Approximation' : 'Comparison Scan'} snap={false}
             onLocation={located('comparison')} onState={stated('comparison')} />
           <ViewerOverlay state={states.comparison.s} error={states.comparison.err} onRetry={retry} />
         </Suspense>

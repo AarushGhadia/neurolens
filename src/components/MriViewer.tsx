@@ -4,7 +4,7 @@ import NiiVue, {
 import { useEffect, useImperativeHandle, useRef, useState, type KeyboardEvent, type Ref } from 'react'
 
 export type Plane = 'axial' | 'coronal' | 'sagittal'
-export type SliceView = Plane | 'multiplanar'
+export type SliceView = Plane | 'multiplanar' | 'render'
 export type Axis = 0 | 1 | 2 // world x (sagittal), y (coronal), z (axial)
 export type ViewerState = 'loading' | 'ready' | 'error'
 
@@ -38,8 +38,11 @@ const zoomText = (z: number) => String(Math.round(z * 100) / 100)
 
 const SLICE: Record<SliceView, number> = {
   axial: SLICE_TYPE.AXIAL, coronal: SLICE_TYPE.CORONAL, sagittal: SLICE_TYPE.SAGITTAL, multiplanar: SLICE_TYPE.MULTIPLANAR,
+  render: SLICE_TYPE.RENDER,
 }
-const THROUGH: Record<SliceView, Axis> = { axial: 2, coronal: 1, sagittal: 0, multiplanar: 2 }
+const THROUGH: Record<SliceView, Axis> = { axial: 2, coronal: 1, sagittal: 0, multiplanar: 2, render: 2 }
+/** FR-109: the 3D view opens cut through the front of the head so the brain, not the scalp, is what you see. */
+const RENDER_CUT: [number, number, number] = [0.1, 180, 20]
 
 /** Single-hue overlay colormaps; voxels below the 0.05 threshold (calMin) stay transparent. */
 export const TISSUE_COLORMAPS: Record<string, [number, number, number]> = {
@@ -184,7 +187,15 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
   }
 
   useEffect(() => {
-    if (nvRef.current) nvRef.current.sliceType = SLICE[view]
+    const nv = nvRef.current
+    if (!nv) return
+    nv.sliceType = SLICE[view]
+    if (view === 'render') {
+      nv.clipPlaneColor = [0, 0, 0, -0.05] // shade the cut surface itself, with no coloured sheet over it
+      nv.setClipPlanes([RENDER_CUT])
+    } else {
+      nv.setClipPlanes([])
+    }
   }, [view, attached])
 
   useImperativeHandle(ref, () => ({
@@ -215,7 +226,7 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
 
   function onKeyDown(e: KeyboardEvent) {
     const nv = nvRef.current
-    if (!nv || state !== 'ready') return
+    if (!nv || state !== 'ready' || view === 'render') return
     const through = THROUGH[view]
     const moves: Record<string, [Axis, number]> = view === 'multiplanar'
       ? { ArrowUp: [2, 1], ArrowDown: [2, -1], ArrowRight: [0, 1], ArrowLeft: [0, -1], PageUp: [1, 1], PageDown: [1, -1] }
