@@ -1,11 +1,16 @@
 import type { MouseEvent } from 'react'
-import about from '../content/about.md?raw'
+import aboutSource from '../content/about.md?raw'
+import atlasGate from '../../results/atlas_gate.json'
 import { PageHeader } from '../components/Shell'
 import { AUTHORSHIP, CITATIONS } from '../content/credits'
 import { headings, renderMarkdown } from '../lib/markdown'
 import { href } from '../lib/router'
 
 
+// Figures in the text come from results files, never typed in (R7 outcome: results/atlas_gate.json).
+const about = aboutSource
+  .replaceAll('{{atlas_overlap}}', atlasGate.overlap === null ? 'an unmeasured share' : `${(atlasGate.overlap * 100).toFixed(1)}%`)
+  .replaceAll('{{atlas_threshold}}', `${(atlasGate.threshold * 100).toFixed(0)}%`)
 const sections = headings(about)
 const body = renderMarkdown(about)
 

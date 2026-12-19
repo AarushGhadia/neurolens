@@ -39,3 +39,16 @@ test('the contents list jumps to a section', async ({ page }) => {
   await expect(page).toHaveURL(/#\/about$/)
   await expect(page.getByRole('heading', { name: 'Noise, slice thickness and non-uniformity' })).toBeInViewport()
 })
+
+test('R7: the atlas outcome is reported from results/atlas_gate.json', async ({ page }) => {
+  const gate = JSON.parse((await import('node:fs')).readFileSync('results/atlas_gate.json', 'utf8'))
+  await page.goto('#/about')
+  const main = page.locator('main')
+  if (gate.shipped) {
+    await expect(main).toContainText('Approximate region (AAL3 atlas)')
+  } else {
+    await expect(main).toContainText('attempted, alignment insufficient')
+    await expect(main).toContainText(`${(gate.overlap * 100).toFixed(1)}%`)
+    await expect(main).toContainText(`${(gate.threshold * 100).toFixed(0)}%`)
+  }
+})

@@ -1,0 +1,8 @@
+{
+  "geometry": true,
+  "overlap": 0.840434,
+  "threshold": 0.85,
+  "visual": "pass",
+  "shipped": false,
+  "visual_note": "No visible offset in any plane: the AAL3 cortical outline follows the Standard Model's brain surface and gray-white boundary. AAL regions are drawn as solid parcels that also take in sulcal CSF and the brain's outer edge, which is where the voxels outside GM/WM lie."
+}

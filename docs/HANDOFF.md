@@ -43,8 +43,8 @@
 
 ## Ask the user before
 
-1. The P2 subject downloads (Task 15). The P0+P1 download is done, approved 2026-12-18.
-2. The AAL3 atlas download (Task 16).
+1. ~~The P2 subject downloads (Task 15).~~ Approved 2026-12-18.
+2. ~~The AAL3 atlas download (Task 16).~~ Approved 2026-12-18.
 3. Any push to the website repo `AarushGhadia/aarushghadia.com` (Task 18).
 4. Merging `build/neurolens-v1` into `main`.
 

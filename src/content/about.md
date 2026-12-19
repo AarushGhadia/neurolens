@@ -78,6 +78,14 @@ Alzheimer's disease research often uses MRI to track how brain structures change
 
 NeuroLens studies only that first step: how scan settings affect how clearly tissues can be separated, in a simulated normal brain where the answer is known. It doesn't use Alzheimer's data, and its results are not evidence about the disease or about any person.
 
+## Brain regions: an atlas that did not pass
+
+NeuroLens tried to add brain-region names (for example, which part of the cortex the crosshair is in) from the AAL3 atlas, which was drawn on the same individual's brain as BrainWeb's Standard Model. A rule written in advance said the atlas could be shown only if it passed three checks: the same voxel grid, at least {{atlas_threshold}} of its cortical voxels landing on Standard Model gray or white matter, and no visible offset when its outline is drawn on the Scan.
+
+It passed the grid check and the visual check, but only {{atlas_overlap}} of its cortical voxels landed on gray or white matter. AAL3's regions are solid parcels that also take in the fluid between the folds of the cortex, so they spill past BrainWeb's tissue boundaries. The result is recorded as **attempted, alignment insufficient**, and no region names are shown. The three check images are in `results/figures/` in the source repository.
+
+AAL3: N. Tzourio-Mazoyer et al., *NeuroImage* 15:273–289, 2002; E.T. Rolls et al., *NeuroImage* 122:1–5, 2015; E.T. Rolls et al., *NeuroImage* 206:116189, 2020.
+
 ## Method and reproduction
 
 1. Download the BrainWeb Scans and Tissue Maps with `scripts/download_brainweb.py`. It sends one request at a time, 5 seconds apart, and asks for no personal details.

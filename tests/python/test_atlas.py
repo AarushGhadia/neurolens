@@ -64,3 +64,23 @@ def test_run_gates_skips_overlap_when_geometry_fails(tmp_path):
     result = run_gates(nib.Nifti1Image(np.zeros((3, 1, 1), np.int16), shifted), _img(shape=(3, 1, 1)),
                        np.zeros((3, 1, 1), np.int16), {7}, tmp_path / 'g.json')
     assert result['geometry'] is False and result['overlap'] is None and result['shipped'] is False
+
+
+ZYX_AFFINE = np.array([[0, 0, 1, -90], [0, 1, 0, -126], [1, 0, 0, -72], [0, 0, 0, 1]], float)
+
+
+def test_gate_geometry_accepts_same_grid_stored_in_another_axis_order():
+    # BrainWeb conversions store z, y, x; AAL3 stores x, y, z. A transpose is not resampling.
+    xyz = nib.Nifti1Image(np.zeros((4, 5, 6), np.int16), STD_AFFINE)
+    zyx = nib.Nifti1Image(np.zeros((6, 5, 4), np.int16), ZYX_AFFINE)
+    assert gate_geometry(xyz, zyx) is True
+
+
+def test_run_gates_compares_labels_voxel_for_voxel_across_axis_orders(tmp_path):
+    labels = np.zeros((3, 2, 2), np.int16)
+    labels[2, 1, 0] = 7                      # one cortical voxel at x=2, y=1, z=0
+    discrete_zyx = np.zeros((2, 2, 3), np.int16)
+    discrete_zyx[0, 1, 2] = 2                # the same voxel, stored z, y, x: GM
+    std = nib.Nifti1Image(discrete_zyx, ZYX_AFFINE)
+    result = run_gates(nib.Nifti1Image(labels, STD_AFFINE), std, std, {7}, tmp_path / 'g.json')
+    assert result['geometry'] is True and result['overlap'] == 1.0

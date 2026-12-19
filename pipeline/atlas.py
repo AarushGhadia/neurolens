@@ -10,6 +10,7 @@ import json
 import re
 from pathlib import Path
 
+import nibabel as nib
 import numpy as np
 
 THRESHOLD = 0.85
@@ -18,11 +19,18 @@ GM_WM = (2, 3)
 NON_CORTICAL = re.compile(r"^(Cerebellum|Vermis|Thal|Caudate|Putamen|Pallidum|N_Acc|VTA|SN_|Red_N|LC_|Raphe)")
 
 
+def canonical(img):
+    """The same voxels in RAS+ axis order. Only transposes and flips: no interpolation, so no resampling."""
+    return nib.as_closest_canonical(img)
+
+
 def gate_geometry(atlas_img, standard_img, tol: float = 1e-4) -> bool:
-    """Same shape and the same affine (within `tol`) as the Standard Model grid."""
-    if tuple(atlas_img.shape[:3]) != tuple(standard_img.shape[:3]):
+    """Same voxel grid as the Standard Model: equal shape and affine (within `tol`) once both are in the same
+    axis order. BrainWeb conversions store z, y, x and AAL3 stores x, y, z; reordering axes is lossless."""
+    a, s = canonical(atlas_img), canonical(standard_img)
+    if tuple(a.shape[:3]) != tuple(s.shape[:3]):
         return False
-    return bool(np.allclose(atlas_img.affine, standard_img.affine, atol=tol, rtol=0))
+    return bool(np.allclose(a.affine, s.affine, atol=tol, rtol=0))
 
 
 def gate_overlap(atlas_labels: np.ndarray, cortical: set[int], discrete: np.ndarray) -> float:
@@ -49,13 +57,16 @@ def read_label_file(path: Path) -> dict[int, str]:
     return names
 
 
-def run_gates(atlas_img, standard_img, discrete: np.ndarray, cortical: set[int], out: Path) -> dict:
-    """Run gates 1 and 2 and write results/atlas_gate.json; gate 3 starts 'pending' and shipping waits for it."""
+def run_gates(atlas_img, standard_img, discrete, cortical: set[int], out: Path) -> dict:
+    """Run gates 1 and 2 and write results/atlas_gate.json; gate 3 starts 'pending' and shipping waits for it.
+    `discrete` is the Discrete Tissue Map as an image (put in the same axis order as the atlas) or an array
+    already in the atlas's array order."""
     geometry = gate_geometry(atlas_img, standard_img)
     overlap = None
     if geometry:
-        labels = np.rint(np.asarray(atlas_img.dataobj)).astype(np.int32)
-        overlap = round(gate_overlap(labels, cortical, np.asarray(discrete)), 6)
+        labels = np.rint(np.asarray(canonical(atlas_img).dataobj)).astype(np.int32)
+        d = np.asarray(canonical(discrete).dataobj) if hasattr(discrete, "affine") else np.asarray(discrete)
+        overlap = round(gate_overlap(labels, cortical, np.rint(d).astype(np.int32)), 6)
     result = {"geometry": geometry, "overlap": overlap, "threshold": THRESHOLD, "visual": "pending", "shipped": False}
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     Path(out).write_text(json.dumps(result, indent=2) + "\n")
