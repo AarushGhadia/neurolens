@@ -91,7 +91,12 @@ def _write(out_dir: Path, asset: Asset, data: np.ndarray, affine, slope: float, 
     img.header.set_slope_inter(slope, inter)
     img.header.set_xyzt_units("mm")
     tmp = out_dir / f"{asset.id}.tmp.nii.gz"
-    nib.save(img, str(tmp))
+    # Maximum gzip level: these files are downloaded by every visitor (nibabel's default is level 1).
+    level, nib.openers.Opener.default_compresslevel = nib.openers.Opener.default_compresslevel, 9
+    try:
+        nib.save(img, str(tmp))
+    finally:
+        nib.openers.Opener.default_compresslevel = level
     size = tmp.stat().st_size
     if size > max_bytes:
         tmp.unlink()

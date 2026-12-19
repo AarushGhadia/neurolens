@@ -132,3 +132,11 @@ def test_crop_to_extent_keeps_whole_voxels_inside_the_reference_box():
     assert out.shape == (3, 2, 2)
     assert np.allclose(out.affine[:3, 3], [-2, -2, -1])
     assert np.array_equal(np.asarray(out.dataobj), big[3:6, 2:4, 2:4])
+
+
+def test_display_copies_use_maximum_gzip_compression(processed, tmp_path):
+    # Task 17: the Baseline download is the cold-load critical path; level 9 is ~4% smaller and NiiVue reads any level.
+    recs = export(_assets(processed), processed, tmp_path / "web")
+    for r in recs:
+        head = (tmp_path / "web" / r["url"]).read_bytes()[:10]
+        assert head[:2] == b"\x1f\x8b" and head[8] == 2, f"{r['id']}: gzip XFL {head[8]} (2 means maximum compression)"

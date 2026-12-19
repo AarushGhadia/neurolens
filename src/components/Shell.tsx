@@ -14,7 +14,8 @@ const NAV: { route: Route; label: string; short: string; Icon: () => ReactNode }
 export function Shell({ route, children }: { route: Route; children: ReactNode }) {
   return (
     <div className="shell">
-      <a className="skip" href="#main">Skip to content</a>
+      {/* The hash holds the route, so "#main" would change pages: move focus here instead of following the link. */}
+      <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus() }}>Skip to content</a>
       <nav className="rail" aria-label="Main">
         <a className="rail-mark" href={href('explore')} aria-label="NeuroLens home"><ProductMark /></a>
         <ul>

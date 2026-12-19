@@ -35,13 +35,20 @@ export function loadWebManifest(): Promise<WebAsset[]> {
   return pending
 }
 
-/** Start downloading a Scan so the viewer finds it in the HTTP cache (or in flight) when it asks. */
-const warmed = new Set<string>()
+/** Scans already downloading or downloaded before the viewer asked: url → bytes (null if that download failed). */
+const warmed = new Map<string, Promise<ArrayBuffer | null>>()
+
+/** Start downloading a Scan now, so the viewer can draw it from these bytes without asking the server again. */
 export function warmScan(a: WebAsset): void {
   const url = dataUrl(a)
   if (warmed.has(url)) return
-  warmed.add(url)
-  fetch(url).then((r) => r.arrayBuffer()).catch(() => warmed.delete(url))
+  warmed.set(url, fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null))
+}
+
+/** A blob URL holding the warmed bytes for `url`, or null to load `url` normally. The caller revokes it. */
+export async function warmedBlobUrl(url: string): Promise<string | null> {
+  const bytes = await warmed.get(url)
+  return bytes ? URL.createObjectURL(new Blob([bytes])) : null
 }
 
 export function dataUrl(a: WebAsset): string {

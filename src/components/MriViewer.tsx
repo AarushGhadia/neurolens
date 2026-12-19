@@ -2,6 +2,7 @@ import NiiVue, {
   DRAG_MODE, MULTIPLANAR_TYPE, OVERLAY_ALPHA_BLEND, OVERLAY_COLOR_BLEND, SHOW_RENDER, SLICE_TYPE,
 } from '@niivue/niivue/webgl2'
 import { useEffect, useImperativeHandle, useRef, useState, type KeyboardEvent, type Ref } from 'react'
+import { warmedBlobUrl } from '../lib/manifest'
 
 export type Plane = 'axial' | 'coronal' | 'sagittal'
 export type SliceView = Plane | 'multiplanar' | 'render'
@@ -150,7 +151,14 @@ export default function MriViewer({ volumes, view, label, onLocation, onState, s
       if (loaded.current[0] !== want[0].url) {
         report('loading')
         loaded.current = []
-        await nv.loadVolumes(want.map((v, i) => opts(v, i > 0)))
+        // A Scan warmed at startup is drawn from the bytes already downloaded (the name keeps its .nii.gz reader).
+        const blob = await warmedBlobUrl(want[0].url)
+        const first = blob ? { ...opts(want[0], false), url: blob, name: want[0].url.split('/').pop() } : opts(want[0], false)
+        try {
+          await nv.loadVolumes([first, ...want.slice(1).map((v) => opts(v, true))])
+        } finally {
+          if (blob) URL.revokeObjectURL(blob)
+        }
         if (nvRef.current !== nv) return
         loaded.current = want.map((v) => v.url)
         // A newer Scan was asked for while this one loaded: the queued run will load it; show nothing stale as ready.
