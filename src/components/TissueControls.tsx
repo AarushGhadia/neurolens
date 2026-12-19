@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react'
+
 export type Tissue = 'gm' | 'wm' | 'csf'
 export interface TissueSettings { gm: boolean; wm: boolean; csf: boolean; opacity: number }
 
@@ -13,10 +15,11 @@ interface Props {
   /** Why a Tissue Map cannot be drawn on this Scan, per tissue (FR-204). */
   problems: Partial<Record<Tissue, string>>
   drawn: number
+  children?: ReactNode
 }
 
 /** FR-201–204: one switch per BrainWeb Fuzzy Tissue Map, a shared opacity, and the refusal when grids differ. */
-export function TissueControls({ value, onChange, problems, drawn }: Props) {
+export function TissueControls({ value, onChange, problems, drawn, children }: Props) {
   return (
     <section className="panel" aria-labelledby="tissue-title">
       <h2 className="panel-title" id="tissue-title">Tissue Maps</h2>
@@ -42,6 +45,7 @@ export function TissueControls({ value, onChange, problems, drawn }: Props) {
           aria-label="Overlay opacity" onChange={(e) => onChange({ ...value, opacity: Number(e.target.value) })} />
         <output className="fig">{Math.round(value.opacity * 100)}%</output>
       </label>
+      {children}
     </section>
   )
 }

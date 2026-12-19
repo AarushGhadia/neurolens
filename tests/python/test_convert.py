@@ -89,3 +89,22 @@ def test_extract_member(tmp_path):
     member = extract_member(tar_path, "wm", tmp_path / "x.mnc.gz")
     assert member == "phantom_3.0mm_normal_wht.mnc.gz"
     assert (tmp_path / "x.mnc.gz").read_bytes() == member.encode()
+
+
+def test_load_real_reads_minc1_whose_trailing_scalar_lies_past_end_of_file(tmp_path):
+    # BrainWeb's 20-subject fuzzy maps declare a 4-byte scalar ('rootvariable') starting exactly at end of file.
+    # The image data is complete; nibabel's netCDF reader rejects the missing scalar. Reproduce with a fixture.
+    import gzip
+    from pathlib import Path as P
+    import nibabel.tests as nt
+    src = P(nt.__file__).parent / "data" / "minc1_1_scale.mnc"
+    whole = src.read_bytes()
+    cut = tmp_path / "cut.mnc.gz"
+    cut.write_bytes(gzip.compress(whole[:-4]))
+    with pytest.raises(ValueError):
+        nib.load(str(cut))
+    from pipeline.convert import load_real
+    img = load_real(cut)
+    ref = nib.load(str(src))
+    assert np.allclose(img.get_fdata(), ref.get_fdata(), rtol=1e-6, atol=1e-6)  # float32 fallback
+    assert np.allclose(img.affine, ref.affine)

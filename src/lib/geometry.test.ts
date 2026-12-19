@@ -24,3 +24,21 @@ describe('worldExtent', () => {
     expect(worldExtent(g({ shape: [181, 217, 60], spacingMm: [1, 1, 3], affine: thick }))[2]).toEqual([-72, 105])
   })
 })
+
+import { sameSpace } from './geometry'
+
+describe('sameSpace', () => {
+  const grid = (start: number, spacing = 1) => ({
+    shape: [181, 217, 181] as [number, number, number], spacingMm: [spacing, spacing, spacing] as [number, number, number],
+    affine: [[spacing, 0, 0, start], [0, spacing, 0, start - 36], [0, 0, spacing, start + 18], [0, 0, 0, 1]],
+  })
+  it('accepts two grids over the same box, offset by less than one voxel', () => {
+    expect(sameSpace(grid(-89.75), grid(-90))).toBeNull()
+  })
+  it('rejects a grid shifted by more than one voxel', () => {
+    expect(sameSpace(grid(-88), grid(-90))).toMatch(/position/)
+  })
+  it('rejects a grid without a position', () => {
+    expect(sameSpace(grid(-90), { shape: [181, 217, 181], spacingMm: [1, 1, 1] })).toMatch(/unknown/)
+  })
+})

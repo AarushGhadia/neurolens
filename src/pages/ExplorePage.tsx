@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { Axis, SliceView, ViewerHandle, ViewerLocation, ViewerState, ViewVolume } from '../components/MriViewer'
+import { LabelScheme, ModelSwitch } from '../components/ModelSwitch'
 import { ModalitySwitch, MODALITIES, type Modality } from '../components/ModalitySwitch'
 import { ScanMetadata } from '../components/ScanMetadata'
 import { PageHeader } from '../components/Shell'
@@ -8,7 +9,8 @@ import { TissueVolumes } from '../components/TissueVolumes'
 import { NoWebGL, ViewerOverlay } from '../components/ViewerState'
 import { ZoomControls } from '../components/ZoomControls'
 import { fmtNum } from '../lib/format'
-import { gridMismatch, worldExtent } from '../lib/geometry'
+import { gridMismatch, sameSpace, worldExtent } from '../lib/geometry'
+import { modelName } from '../lib/labels'
 import { BASELINE_ID, dataUrl, loadWebManifest, type WebAsset } from '../lib/manifest'
 import { hasWebGL2 } from '../lib/webgl'
 import { usePhone } from '../lib/usePhone'
@@ -33,6 +35,7 @@ export default function ExplorePage() {
   const [brightness, setBrightness] = useState(0)
   const [contrast, setContrast] = useState(100)
   const [modality, setModality] = useState<Modality>('T1')
+  const [model, setModel] = useState('standard')
   const viewer = useRef<ViewerHandle>(null)
   const webgl = useMemo(hasWebGL2, [])
 
@@ -43,17 +46,25 @@ export default function ExplorePage() {
     loadWebManifest().then(setAssets, (e: Error) => setManifestError(e.message))
   }, [attempt])
 
-  // The Baseline grid is always the T1 Baseline; T2 and PD are the same model, grid and settings.
+  // Standard Model: T1, T2 and PD share one grid. Subject models (P2) have one T1 Scan each.
+  const standard = model === 'standard'
+  const models = ['standard', ...[...new Set((assets ?? []).filter((a) => a.kind === 'scan' && a.model !== 'standard').map((a) => a.model))].sort()]
   const t1 = assets?.find((a) => a.id === BASELINE_ID)
   const scanId = (m: Modality) => BASELINE_ID.replace(/^t1_/, `${m.toLowerCase()}_`)
-  const available = MODALITIES.map((m) => m.key).filter((m) => assets?.some((a) => a.id === scanId(m)))
-  const base = assets?.find((a) => a.id === scanId(modality)) ?? t1
+  const available = standard ? MODALITIES.map((m) => m.key).filter((m) => assets?.some((a) => a.id === scanId(m))) : (['T1'] as Modality[])
+  const base = standard
+    ? assets?.find((a) => a.id === scanId(modality)) ?? t1
+    : assets?.find((a) => a.kind === 'scan' && a.model === model)
   const modName = MODALITIES.find((m) => m.key === (base?.modality ?? 'T1'))?.name ?? 'T1-weighted'
-  const maps = Object.fromEntries(TISSUES.map((t) => [t.key, assets?.find((a) => a.id === `tissue_${t.key}`)])) as Record<Tissue, WebAsset | undefined>
+  const chooseModel = (m: string) => { setModel(m); if (m !== 'standard') setModality('T1') }
+  const maps = Object.fromEntries(TISSUES.map((t) => [t.key, standard
+    ? assets?.find((a) => a.id === `tissue_${t.key}`)
+    : assets?.find((a) => a.kind === 'tissue_fuzzy' && a.model === model && a.tissue === t.key)])) as Record<Tissue, WebAsset | undefined>
   const problems: Partial<Record<Tissue, string>> = {}
   for (const t of TISSUES) {
     const m = maps[t.key]
-    if (base) problems[t.key] = !m ? 'map missing from this build' : gridMismatch(base, m) ?? undefined
+    // FR-204 exact grid on the Standard Model; a subject's maps are on their own grid and are resampled for display.
+    if (base) problems[t.key] = !m ? 'map missing from this build' : (standard ? gridMismatch(base, m) : sameSpace(base, m)) ?? undefined
   }
 
   // Window from brightness (shift) and contrast (narrowing), around the shared default window.
@@ -84,7 +95,9 @@ export default function ExplorePage() {
     <>
       <PageHeader
         title="Explore Brain"
-        status={`Simulated normal-brain MRI · BrainWeb Standard Model · ${modName}, 1 mm slices, no noise`}
+        status={standard
+          ? `Simulated normal-brain MRI · BrainWeb Standard Model · ${modName}, 1 mm slices, no noise`
+          : `Simulated normal-brain MRI · BrainWeb ${modelName(model)} (20 normal models) · ${modName}, 1 mm`}
         actions={<button type="button" className="btn" onClick={reset}>Reset view</button>}
       />
       {manifestError ? (
@@ -160,11 +173,14 @@ export default function ExplorePage() {
             </div>
             <div className="below-viewer">
               {base && <ScanMetadata asset={base} />}
-              <TissueVolumes />
+              {standard
+                ? <TissueVolumes />
+                : <LabelScheme model={model} panel />}
             </div>
           </section>
 
           <aside className="controls">
+            {models.length > 1 && <ModelSwitch value={model} models={models} onChange={chooseModel} />}
             <ModalitySwitch value={modality} available={available} onChange={setModality} />
             <section className="panel" aria-labelledby="display-title">
               <h2 className="panel-title" id="display-title">Display</h2>
@@ -180,7 +196,10 @@ export default function ExplorePage() {
               </label>
               <p className="panel-note">Display window <span className="fig" data-testid="window">{fmtNum(calMin, 0)} – {fmtNum(calMax, 0)}</span>. Changing it never changes the data or the measurements.</p>
             </section>
-            <TissueControls value={tissue} onChange={setTissue} problems={problems} drawn={drawn} />
+            <TissueControls value={tissue} onChange={setTissue} problems={problems} drawn={drawn}>
+              {!standard && <p className="panel-note">This model's Tissue Maps are on BrainWeb's 0.5 mm grid (shipped averaged to 1 mm) and are resampled onto the Scan's grid for display.</p>}
+              {standard && <LabelScheme model={model} />}
+            </TissueControls>
           </aside>
         </div>
       )}

@@ -32,3 +32,17 @@ export function worldExtent(grid: Grid): [[number, number], [number, number], [n
   const ext = [0, 1, 2].map((r) => [Math.min(...corners.map((c) => c[r])), Math.max(...corners.map((c) => c[r]))])
   return ext as [[number, number], [number, number], [number, number]]
 }
+
+/**
+ * For the subject models only: why `overlay` cannot be drawn resampled onto `base`, or null if both grids cover the
+ * same box in world mm (voxel-centre extents within one voxel of each other). NiiVue resamples every overlay onto
+ * the background grid; that is for display only, and the Standard Model still requires an exact match (FR-204).
+ */
+export function sameSpace(base: Grid, overlay: Grid): string | null {
+  if (!base.affine || !overlay.affine) return 'grid position unknown'
+  const a = worldExtent(base), b = worldExtent(overlay)
+  const tol = Math.max(...base.spacingMm, ...overlay.spacingMm)
+  for (let i = 0; i < 3; i++)
+    if (Math.abs(a[i][0] - b[i][0]) >= tol || Math.abs(a[i][1] - b[i][1]) >= tol) return 'grid position differs'
+  return null
+}

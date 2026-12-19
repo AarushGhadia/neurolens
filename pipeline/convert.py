@@ -6,12 +6,15 @@ stored integers are never meaningful on their own.
 """
 from __future__ import annotations
 
+import gzip
+import io
 import itertools
 import tarfile
 from dataclasses import replace
 from pathlib import Path
 
 import nibabel as nib
+
 import numpy as np
 
 from pipeline.manifest import Asset
@@ -22,8 +25,22 @@ TISSUE_NAME = {"gm": "gry", "wm": "wht", "csf": "csf"}
 
 
 def load_real(path: Path):
-    """Load a MINC (or NIfTI) file; use .get_fdata() for real-valued intensities."""
-    return nib.load(str(path))
+    """Load a MINC (or NIfTI) file; use .get_fdata() for real-valued intensities.
+
+    Some BrainWeb MINC1 files (the 20-subject fuzzy maps) declare a final scalar variable that starts exactly
+    at the end of the file, so its few bytes are missing; the image data before it is complete. nibabel's netCDF
+    reader refuses such a file, so it is read again from memory with zero bytes standing in for the missing
+    scalar. Nothing in the image is changed, and the result is validated like any other file.
+    """
+    try:
+        return nib.load(str(path))
+    except ValueError:
+        raw = gzip.open(path).read() if str(path).endswith(".gz") else Path(path).read_bytes()
+        if not raw.startswith(b"CDF"):
+            raise
+        holder = nib.FileHolder(fileobj=io.BytesIO(raw + b"\0" * 8))
+        img = nib.Minc1Image.from_file_map({"image": holder}, mmap=False)
+        return nib.Nifti1Image(np.asarray(img.get_fdata(dtype=np.float32)), img.affine)
 
 
 def min_corner_mm(img) -> np.ndarray:

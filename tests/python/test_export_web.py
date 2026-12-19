@@ -87,3 +87,48 @@ def test_scan_window_from_baseline(processed, tmp_path):
 def test_size_guard_raises(processed, tmp_path):
     with pytest.raises(ValueError):
         export(_assets(processed), processed, tmp_path / "web", max_bytes=100)
+
+
+# --- P2 subjects (Task 15) ---------------------------------------------------------------------------------------
+from pipeline.export_web import block_average_2x, labels_on_grid  # noqa: E402
+
+HALF = np.array([[0.5, 0, 0, -90], [0, 0.5, 0, -126], [0, 0, 0.5, -72], [0, 0, 0, 1]], float)
+
+
+def test_block_average_2x_keeps_tissue_volume_and_centres_blocks():
+    rng = np.random.default_rng(0)
+    frac = rng.random((4, 6, 8)).astype(np.float32)
+    out = block_average_2x(nib.Nifti1Image(frac, HALF))
+    assert out.shape == (2, 3, 4)
+    assert np.allclose(out.header.get_zooms()[:3], (1, 1, 1))
+    # total tissue volume (fraction x voxel volume) is unchanged
+    assert np.isclose(frac.sum() * 0.125, np.asarray(out.dataobj).sum() * 1.0, rtol=1e-6)
+    # voxel (0,0,0) of the output is the mean of the first 2x2x2 block, centred between old voxels 0 and 1
+    assert np.isclose(np.asarray(out.dataobj)[0, 0, 0], frac[:2, :2, :2].mean())
+    assert np.allclose(out.affine[:3, 3], [-89.75, -125.75, -71.75])
+
+
+def test_labels_on_grid_looks_up_the_label_at_each_target_voxel_centre():
+    labels = np.zeros((4, 4, 4), np.uint8)
+    labels[2:, :, :] = 3                           # x >= -89.0 mm is label 3 on the 0.5 mm grid
+    target = nib.Nifti1Image(np.zeros((3, 2, 2), np.float32), np.array(
+        [[1, 0, 0, -90], [0, 1, 0, -126], [0, 0, 1, -72], [0, 0, 0, 1]], float))
+    out = labels_on_grid(nib.Nifti1Image(labels, HALF), target)
+    assert out.shape == (3, 2, 2)
+    assert out[0, 0, 0] == 0 and out[1, 0, 0] == 3
+    assert out[2, 0, 0] == 0                       # x = -88 mm is outside the 4-voxel label grid
+
+
+from pipeline.export_web import crop_to_extent  # noqa: E402
+
+
+def test_crop_to_extent_keeps_whole_voxels_inside_the_reference_box():
+    big = np.arange(10 * 8 * 6, dtype=np.float32).reshape(10, 8, 6)
+    aff = np.array([[1, 0, 0, -5], [0, 1, 0, -4], [0, 0, 1, -3], [0, 0, 0, 1]], float)
+    ref = nib.Nifti1Image(np.zeros((6, 4, 4), np.uint8), np.array(
+        [[0.5, 0, 0, -2.25], [0, 0.5, 0, -2.25], [0, 0, 0.5, -1.25], [0, 0, 0, 1]], float))
+    out = crop_to_extent(nib.Nifti1Image(big, aff), ref)
+    # reference voxels (edges) span x -2.5..0.5, y -2.5..-0.5, z -1.5..0.5: whole 1 mm voxels x -2..0, y -2..-1, z -1..0
+    assert out.shape == (3, 2, 2)
+    assert np.allclose(out.affine[:3, 3], [-2, -2, -1])
+    assert np.array_equal(np.asarray(out.dataobj), big[3:6, 2:4, 2:4])

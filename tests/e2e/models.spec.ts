@@ -1,0 +1,21 @@
+import { expect, test } from '@playwright/test'
+
+test('P2: a subject model loads in Explore, with its own labels, a citation and the experiments note', async ({ page }) => {
+  await page.goto('#/explore')
+  await expect(page.locator('[data-viewer]')).toHaveAttribute('data-state', 'ready', { timeout: 60_000 })
+  const models = page.getByRole('radiogroup', { name: 'Anatomical Model' })
+  await expect(models.getByRole('radio')).toHaveCount(5)
+  await expect(page.locator('[data-labels]')).toContainText('Glial matter')
+  await models.getByText('Subject 04', { exact: true }).click()
+  await expect(page.locator('[data-viewer]')).toHaveAttribute('data-loaded', /subj04_t1/, { timeout: 60_000 })
+  await expect(page.locator('main')).toContainText('Experiments use the Standard Model only')
+  await expect(page.locator('main')).toContainText('Aubert-Broche')
+  await expect(page.getByRole('radiogroup', { name: 'Weighting' }).getByRole('radio', { name: 'T2-weighted' })).toBeDisabled()
+  await expect(page.locator('[data-labels]')).toContainText('Vessels')
+  await expect(page.locator('[data-labels]')).not.toContainText('Glial matter')
+  await page.getByRole('checkbox', { name: 'Gray matter' }).check()
+  await expect(page.locator('[data-viewer]')).toHaveAttribute('data-overlays', '1', { timeout: 60_000 })
+  await models.getByText('Standard Model', { exact: true }).click()
+  await expect(page.locator('[data-viewer]')).toHaveAttribute('data-loaded', /t1_s01_n00_i00/, { timeout: 60_000 })
+  await expect(page.locator('main')).not.toContainText('Experiments use the Standard Model only')
+})

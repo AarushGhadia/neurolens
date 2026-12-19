@@ -34,6 +34,8 @@ test('the source and data-terms links resolve', async ({ page, request }, info) 
 })
 
 test('the contents list jumps to a section', async ({ page }) => {
+  // Reduced motion: the jump is instant, so a CPU-starved run cannot leave a smooth scroll unfinished.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('#/about')
   await page.getByRole('navigation', { name: 'On this page' }).getByRole('link', { name: 'Noise, slice thickness and non-uniformity' }).click()
   await expect(page).toHaveURL(/#\/about$/)

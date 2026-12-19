@@ -103,3 +103,9 @@ input[type="range"]:disabled { opacity: .4; }
   .viewer-panel .facts.volumes { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
   .zoom { margin-left: 0; }
 }
+details.labels { color: var(--muted); font-size: 13px; }
+.labels summary { cursor: pointer; color: var(--text); }
+.labels ol { margin: 8px 0 0; padding-left: 28px; columns: 2; column-gap: 24px; }
+.labels li { padding: 2px 0; }
+.panel.labels ol { columns: 3; font-size: 14px; color: var(--text); }
+@media (max-width: 720px) { .panel.labels ol { columns: 2; } }
