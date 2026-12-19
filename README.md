@@ -46,12 +46,23 @@ You need Python 3.13 and Node 22 or newer. The download script sends one request
 
 ```bash
 python3.13 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python scripts/download_brainweb.py --priority P0,P1   # BrainWeb Scans and Tissue Maps into data/raw/
-.venv/bin/python scripts/convert_minc.py                        # MINC to NIfTI in data/processed/
-.venv/bin/python scripts/validate_data.py                       # checks every grid
-.venv/bin/python scripts/analyze_quality.py                     # writes results/metrics.csv and .json
-.venv/bin/python scripts/export_web.py                          # display copies for the app in public/data/
+.venv/bin/python scripts/download_brainweb.py --priority P0,P1,P2   # BrainWeb Scans, Tissue Maps and the 4 subject models into data/raw/
+.venv/bin/python scripts/convert_minc.py --priority P0,P1,P2        # MINC to NIfTI in data/processed/
+.venv/bin/python scripts/validate_data.py                           # checks every grid
+.venv/bin/python scripts/analyze_quality.py                         # writes results/metrics.csv, metrics.json and tissue_volumes.json
+.venv/bin/python scripts/export_web.py                              # display copies for the app in public/data/
 ```
+
+P2 is optional: the four subject models (Subject 04, 05, 06 and 18) are shown on Explore Brain only and never measured, so leaving out `P2` changes no result.
+
+The atlas check (rule R7) is also optional and is the only step that needs a manual download:
+
+1. Download `AAL3v2_for_SPM12.tar.gz` from the AAL page at https://www.gin.cnrs.fr/en/tools/aal/ (GNU GPL; see [`DATA_TERMS.md`](DATA_TERMS.md)). The copy used here had SHA-256 `63d08024303dd389671f58a6990dbdfce40c828d33af65f2d63c793e9ee5fef6`.
+2. Extract it so that `data/raw/aal3/extracted/AAL3/AAL3v1_1mm.nii.gz` and `AAL3v1_1mm.nii.txt` exist.
+3. Run `.venv/bin/python scripts/verify_atlas.py`. It writes the geometry and overlap gates to `results/atlas_gate.json` and three overlay pictures to `results/figures/`.
+4. Look at the pictures. Then record the visual gate with `.venv/bin/python scripts/verify_atlas.py --visual pass --note "…"` (or `--visual fail`).
+
+The committed result: overlap 0.840 against a pre-registered threshold of 0.85, so the atlas was not shipped.
 
 A fresh clone run this way reproduced `results/metrics.json` exactly (largest difference 0; see [`docs/performance.md`](docs/performance.md)). Image data is never committed: `data/` and `public/data/` are git-ignored.
 

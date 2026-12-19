@@ -5,7 +5,7 @@ orthogonal overlays for gate 3 to results/figures/atlas_check_{axial,coronal,sag
 
     python scripts/verify_atlas.py --visual pass --note "No visible offset in any plane."
 
-Expects data/raw/aal3/extracted/AAL3/AAL3v1_1mm.nii.gz and .nii.txt (see docs/notes on the AAL3 download) and
+Expects data/raw/aal3/extracted/AAL3/AAL3v1_1mm.nii.gz and .nii.txt (the manual download is described in the README) and
 data/processed/{t1_s01_n00_i00,tissue_discrete}.nii.gz from scripts/convert_minc.py.
 """
 import argparse
