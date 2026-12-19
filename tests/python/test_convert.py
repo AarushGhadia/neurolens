@@ -108,3 +108,37 @@ def test_load_real_reads_minc1_whose_trailing_scalar_lies_past_end_of_file(tmp_p
     ref = nib.load(str(src))
     assert np.allclose(img.get_fdata(), ref.get_fdata(), rtol=1e-6, atol=1e-6)  # float32 fallback
     assert np.allclose(img.affine, ref.affine)
+
+
+
+
+def _minc1_with_image_last() -> bytes:
+    """nibabel's MINC1 fixture with its image data moved to the end of the file (offsets in the header rewritten)."""
+    import struct
+    import nibabel.tests as nt
+    from pathlib import Path as P
+    raw = (P(nt.__file__).parent / "data" / "minc1_1_scale.mnc").read_bytes()
+    img_at, img_end = 2796, 6796   # the image's 4000 bytes, then eight small variables to the end of the file
+    small = [6796, 6804, 6812, 6816, 6820, 6824, 6828, 6832]
+    head, tail = bytearray(raw[:img_at]), raw[img_end:]
+    where = {o: head.index(struct.pack(">i", o)) for o in small + [img_at]}
+    assert all(head.count(struct.pack(">i", o)) == 1 for o in where)
+    for o, i in where.items():
+        head[i:i + 4] = struct.pack(">i", img_at + len(tail) if o == img_at else o - (img_end - img_at))
+    return bytes(head) + tail + raw[img_at:img_end]
+
+
+def test_load_real_refuses_minc1_cut_inside_its_image_data(tmp_path):
+    # The padding fallback is only honest when the missing bytes lie past the image. A file cut short inside the
+    # image itself must be refused, not read with stand-in bytes in place of real voxels.
+    import gzip
+    import nibabel.tests as nt
+    from pathlib import Path as P
+    from pipeline.convert import load_real
+    whole = _minc1_with_image_last()
+    moved = nib.Minc1Image.from_file_map({"image": nib.FileHolder(fileobj=io.BytesIO(whole))}, mmap=False)
+    assert np.array_equal(moved.get_fdata(), nib.load(str(P(nt.__file__).parent / "data" / "minc1_1_scale.mnc")).get_fdata())
+    cut = tmp_path / "cut_in_image.mnc.gz"
+    cut.write_bytes(gzip.compress(whole[:-4]))   # the last 4 bytes of image data are missing
+    with pytest.raises(ValueError, match="image"):
+        load_real(cut)
