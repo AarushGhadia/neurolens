@@ -5,6 +5,7 @@ import './styles/shell.css'
 import './styles/explore.css'
 import './styles/quality.css'
 import './styles/findings.css'
+import './styles/about.css'
 
 // Each page is its own chunk, so Findings and About never download the viewer (NiiVue).
 const PAGES: Record<Route, ReturnType<typeof lazy>> = {
