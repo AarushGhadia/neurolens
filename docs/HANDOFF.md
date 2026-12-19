@@ -1,6 +1,6 @@
 # NeuroLens: handoff
 
-**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–14 complete; Task 16 partly done; Task 15 blocked.
+**Read this first in any new session.** Last updated: 2026-12-18, Tasks 1–16 complete; next is Task 17.
 
 ## Where things stand
 
@@ -17,9 +17,9 @@
 - **Done: Task 12.** About & Methods is built, with its content in `src/content/about.md`.
 - **Done: Task 13.** The P1 features are built: T1/T2/PD switch, tissue volumes, zoom (buttons, wheel and pinch), Quality wipe (same-grid Scans only), the shared-window note, and Download CSV.
 - **Done: Task 14.** Browser Approximations (Web Worker, shown in the Quality Comparison pane and captioned) and the desktop 3D view.
-- **Task 16, partly done:** the printable report `#/report` is built, and the atlas gate code `pipeline/atlas.py` is written and tested. **Still to do:** download AAL3 (needs approval), run `scripts/verify_atlas.py`, look at the three overlays, call `record_visual`, then ship the overlay or report "attempted, alignment insufficient".
-- **Task 15 is blocked** until the user approves the P2 download run (20 requests).
-- **Next:** Task 17 (performance, design and accessibility gate; AC-18 reproduction), then Task 19 docs. Do Tasks 15 and 16 as soon as the downloads are approved.
+- **Done: Task 16.** Printable report `#/report` (3 pages on A4/Letter). AAL3 atlas gate (R7) ran: geometry pass, overlap 84.0% < 85% threshold, visual pass, so **not shipped**; About reports "attempted, alignment insufficient" from `results/atlas_gate.json`.
+- **Done: Task 15.** Subjects 04/05/06/18 in Explore (Anatomical Model switch, per-model label list, Aubert-Broche citation, "Experiments use the Standard Model only"). Subject fuzzy maps needed a MINC1 read fix (`load_real`, trailing scalar at EOF). Subject maps are shipped averaged to 1 mm; subject T1 cropped to 181×217×181. Display data now 93.7 MB over 38 files.
+- **Next:** Task 17 (performance, design and accessibility gate; AC-18 reproduction; the MriViewer chunk is about 580 KB gzip), then Task 18 deploy (ask before the website push), then Task 19 docs, then the final whole-branch review.
 - **Screenshot helper:** `node scripts/dev-shot.mjs <url> <out.png>`. It waits for the viewer to be ready. `FULL=1` takes a full page, and `CLICK="Gray matter|..."` clicks those texts first.
 - **App commands:**
   - `npm run build` builds into `dist/`. It copies `public/data`, so run `scripts/export_web.py` first.
