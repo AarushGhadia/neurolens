@@ -28,9 +28,29 @@ function rawDataFiles(): Plugin {
   }
 }
 
+/**
+ * The Content Security Policy the live site sends for /neurolens/* (website repo, netlify.toml). Keep the two equal:
+ * tests/e2e/csp.spec.ts runs the app under this copy. NiiVue starts a worker from a data: URL and draws Scans
+ * warmed at startup from blob: URLs; React sets inline style attributes.
+ */
+export const CSP = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "worker-src 'self' blob: data:",
+  "connect-src 'self' blob: data:",
+  "img-src 'self' blob: data:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'self'",
+].join('; ')
+
 export default defineConfig({
   base: '/neurolens/',
   plugins: [react(), rawDataFiles()],
   build: { target: 'es2022', sourcemap: false },
+  preview: { headers: { 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff' } },
   test: { environment: 'jsdom', include: ['src/**/*.test.{ts,tsx}'] },
 })
