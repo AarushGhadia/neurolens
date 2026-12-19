@@ -67,6 +67,12 @@ npx playwright test                      # browser tests (desktop and phone), th
 
 `DEMO_VIDEO=1 npx playwright test demo-video --project desktop` records the walk-through video to `docs/video/neurolens-demo.webm`.
 
+## Poster, video and study guide
+
+- **Poster:** [`docs/poster/poster.pdf`](docs/poster/poster.pdf) (one page), from [`docs/poster/poster.html`](docs/poster/poster.html). It is generated from the results, so no figure on it is typed by hand: `.venv/bin/python scripts/build_poster_images.py && .venv/bin/python scripts/build_poster.py && node scripts/print_poster.mjs`.
+- **Demo video:** [`docs/video/neurolens-demo.webm`](docs/video/neurolens-demo.webm), a 2-minute captioned walk-through with no voiceover.
+- **Study guide:** [`docs/study-guide.md`](docs/study-guide.md) explains every idea, rule and result in plain words, with questions a reviewer may ask.
+
 ## Built with
 
 - React 19, TypeScript and Vite
